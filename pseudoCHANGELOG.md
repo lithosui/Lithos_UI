@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added (0.1.5)
 
+- **Label:** Added a native form label with token-based typography, three sizes, required markers, disabled styling, and native attributes/ref support. Includes documentation without Anatomy, standalone examples, navigation, showcase, package exports, CLI installation, and behavior/accessibility tests. Registered as unreleased.
+
 - **Textarea:** Added a native multiline field matching Input sizing, with plain, outlined, soft, and solid variants, accessible validation, automatic sizing, and manual resize controls.
 - Added Textarea documentation, code-only Anatomy, props reference, lazy route, navigation, component showcase, package exports, CLI installation, and behavior/accessibility tests.
 - Added Field, FieldLabel, and FieldDescription helpers within Textarea for connected labels and descriptions, plus examples with submit buttons, local attachments, emoji insertion, and separate character-count and word-count samples showing used/total and remaining counts with enforced limits.
@@ -22,8 +24,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Added evenly and unevenly distributed stepped examples with labeled stops and snapping.
 - Simplified Slider event/style handling and brightness state updates; app filter cleanup now runs when the brightness demo unmounts instead of resetting on each adjustment.
 
-### Changed (0.1.5)
-
 - Added new icons -> `IconAlertCircle`, `IconBell` and `IconInfo`.
 - Added new `Toast` features:
   - Choose between different transitions: `slide-up`, `slide-down`, `scale`, `face` or `none`.
@@ -35,11 +35,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Added a progress bar that can be enabled by passing `showProgress: true` to the `addToast` function. _(disabled if using an async `Toast`)_
   - `showProgress`, `transition`, `icon` props can be passed to the `ToastProvider` to use them globally. _(these props can also be passed to the `addToast` to override the global values)_
 
+### Changed (0.1.5)
+
+- Renamed the `InputAddonAlign` type to `InputAddonAlignment`, keep `InputAddonAlign` for compability.
+- Renamed the `SliderSelector` type of the `Carousel` primitive to `CarouselSlideSelector`, The `SliderSelector` type was removed to avoid confusion with the `Slider` component.
+- Renamed the `DurationObjType` of the `Toast` primitive to `ToastDurationMap`, keep `DurationObjType` for compability.
+
 ### Fixed (0.1.5)
 
 - `ToastItem` text color resolution failed if you passed a non hex color.
 
 ### Removed (0.1.5)
+
+- `SliderSelector` type (use `CarouselSlideSelector`).
 
 ## [0.1.4]
 
