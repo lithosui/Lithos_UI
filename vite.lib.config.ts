@@ -5,19 +5,12 @@ import { resolve } from 'path'
 
 // eslint-disable-next-line import/no-default-export
 export default defineConfig({
+  publicDir: false,
   plugins: [
     react(),
     dts({
+      tsconfigPath: './tsconfig.lib.json',
       insertTypesEntry: true,
-      include: ['src/index.ts', 'src/components/ui', 'src/core', 'src/utils'],
-      exclude: [
-        'src/main.tsx',
-        'src/App.tsx',
-        'src/components/blocks/**',
-        'src/docs/**',
-        'src/tests/**',
-        '**/*.test.tsx',
-      ],
     }),
   ],
   build: {

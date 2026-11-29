@@ -4,6 +4,45 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.5]
+
+### Added (0.1.5)
+
+- **Label:** Added a native form label with token-based typography, three sizes, required markers, disabled styling, and native attributes/ref support. Includes documentation, standalone examples, navigation, showcase, package exports, CLI installation, and behavior/accessibility tests.
+- **Textarea:** Added a native multiline field matching Input sizing, with plain, outlined, soft, and solid variants, accessible validation, automatic sizing, and manual resize controls.
+  - Added Textarea documentation, code-only Anatomy, props reference, lazy route, navigation, component showcase, package exports, CLI installation, and behavior/accessibility tests.
+  - Added `Field`, `FieldLabel`, and `FieldDescription` helpers within Textarea for connected labels and descriptions, plus examples with submit buttons, local attachments, emoji insertion, and separate character-count and word-count samples showing used/total and remaining counts with enforced limits.
+- **Slider:** Added a native horizontal/vertical range primitive with controlled/uncontrolled values, numeric change callbacks, bounds and steps, disabled state, three thumb sizes, native form support, and theme-token track/thumb styling.
+  - Added Slider documentation, standalone examples, props reference, component showcase, navigation, package exports, CLI registry entry, and behavior/accessibility tests.
+  - Added square and round shapes, filled sliders controlling whole-app brightness with both icons inside or outside, a three-color Easy/Medium/Hard distribution slider with adjustable shares totaling 100%, and optional custom thumb colors with YIQ border contrast.
+  - Added a two-handle range slider example with theme-styled handles, a highlighted selected interval, 1% increments, and keyboard-accessible minimum/maximum values, plus separate horizontal/vertical orientation examples and stepped examples.
+- **Marquee:** Added continuous infinite-scrolling ticker primitive with variants (`default`, `accent`, `warning`, `ghost`, `bordered`), directional scrolling, speed presets/numeric durations, pause-on-hover toggle, edge fade masks, and CLI registry support.
+- **Animations:** Added theme-level motion (`spring`, `snap`, `smooth`, `pop`, `sink`, `lift`, `stamp`, `flip`, `flat`) and surface effect (`gradient`, `glint`, `stripes`, `dots`) tokens, `ThemeProvider` / `MiniThemeEngine` controls, and documentation examples.
+- Added new icons -> `IconAlertCircle`, `IconBell` and `IconInfo`.
+- Added new `Toast` features:
+  - Choose between different transitions: `slide-up`, `slide-down`, `scale`, `fade` or `none`.
+  - `ToastProvider` now accepts a `renderToast` prop used to create a custom `Toast` layout. The element returned by that function is wrapped by the `ToastItem`.
+  - Added swipe-on-dismiss feature.
+  - Now the `Toast` timer is paused when the toast is not visible (e.g., browser tab change).
+  - Added support for icons on the `Toast`; by default they appear on the left of the title and can be customized via a custom layout.
+  - `addToast` now accepts `loading`, `success` and `error` props to manage async `Toast` messages (pass `preserveIntent: true` to keep intent on success/error).
+  - Added a progress bar that can be enabled by passing `showProgress: true` to `addToast` _(disabled for async toasts)_.
+  - `showProgress`, `transition`, and `icon` props can be passed to `ToastProvider` globally _(and overridden per toast via `addToast`)_.
+
+### Changed (0.1.5)
+
+- Renamed the `InputAddonAlign` type to `InputAddonAlignment`, keeping `InputAddonAlign` for compatibility.
+- Renamed the `SliderSelector` type of the `Carousel` primitive to `CarouselSlideSelector`.
+- Renamed the `DurationObjType` of the `Toast` primitive to `ToastDurationMap`, keeping `DurationObjType` for compatibility.
+
+### Fixed (0.1.5)
+
+- `ToastItem` text color resolution failed when given a non-hex color.
+
+### Removed (0.1.5)
+
+- `SliderSelector` type (use `CarouselSlideSelector`).
+
 ## [0.1.4]
 
 ### Added (0.1.4)
