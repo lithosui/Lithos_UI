@@ -21,7 +21,7 @@ export interface DateFieldProps {
   label?: string | undefined
   value?: Date | null | undefined
   defaultValue?: Date | null | undefined
-  onChange?: ((value: Date | null) => void) | undefined
+  onValueChange?: ((value: Date | null) => void) | undefined
   placeholder?: string | undefined
   disabled?: boolean | undefined
   invalid?: boolean | undefined
@@ -37,7 +37,7 @@ export const DateField = ({
   label = 'Controlled picker',
   value: controlledValue,
   defaultValue = null,
-  onChange,
+  onValueChange,
   placeholder = 'DD/MM/YYYY',
   disabled = false,
   invalid = false,
@@ -87,7 +87,7 @@ export const DateField = ({
     if (!isControlled) {
       setLocalValue(date)
     }
-    onChange?.(date)
+    onValueChange?.(date)
     setOpen(false)
   }
 
@@ -100,7 +100,7 @@ export const DateField = ({
       if (!isControlled) {
         setLocalValue(null)
       }
-      onChange?.(null)
+      onValueChange?.(null)
       return
     }
 
@@ -110,7 +110,7 @@ export const DateField = ({
         if (!isControlled) {
           setLocalValue(parsed)
         }
-        onChange?.(parsed)
+        onValueChange?.(parsed)
       }
     }
   }
@@ -122,7 +122,7 @@ export const DateField = ({
         if (!isControlled) {
           setLocalValue(parsed)
         }
-        onChange?.(parsed)
+        onValueChange?.(parsed)
       }
     }
   }
@@ -138,14 +138,14 @@ export const DateField = ({
       if (!isControlled) {
         setLocalValue(null)
       }
-      onChange?.(null)
+      onValueChange?.(null)
     } else {
       const parsed = parseDateString(inputValue)
       if (parsed) {
         if (!isControlled) {
           setLocalValue(parsed)
         }
-        onChange?.(parsed)
+        onValueChange?.(parsed)
       } else if (selectedDate) {
         setInputValue(formattedDisplay)
       } else {
@@ -163,7 +163,7 @@ export const DateField = ({
       if (!isControlled) {
         setLocalValue(null)
       }
-      onChange?.(null)
+      onValueChange?.(null)
       internalInputRef.current?.focus()
     }
   }
@@ -190,7 +190,7 @@ export const DateField = ({
   return (
     <div ref={floating.refs.setReference} className={cn('relative inline-block w-full max-w-xs', className)}>
       <fieldset
-        style={isInvalid ? { borderColor: colors.error } : undefined}
+        style={isInvalid ? { borderColor: colors.danger } : undefined}
         className={cn(
           'border-2 rounded-(--lithos-radius) px-3 py-1 bg-(--lithos-surface) text-(--lithos-text) transition select-none',
           isInvalid
@@ -203,7 +203,7 @@ export const DateField = ({
       >
         {label && (
           <legend
-            style={isInvalid ? { color: colors.error } : undefined}
+            style={isInvalid ? { color: colors.danger } : undefined}
             className={cn(
               'px-1 text-xs font-mono font-bold transition-colors',
               isInvalid ? 'text-red-500' : 'text-(--lithos-text)'
@@ -290,7 +290,7 @@ export const DateField = ({
               <Calendar
                 mode="single"
                 value={selectedDate}
-                onChange={handleDateSelect}
+                onValueChange={handleDateSelect}
                 bordered={false}
                 locale={locale}
                 {...(minDate !== undefined && { minDate })}

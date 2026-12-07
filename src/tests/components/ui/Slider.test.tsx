@@ -45,11 +45,11 @@ describe('Slider', () => {
     expect(input).toHaveAccessibleName('Value: 60')
   })
 
-  it('supports horizontal and vertical modes without leaking mode to the native input', () => {
-    const { rerender } = render(<Slider aria-label="Axis" mode="vertical" />)
+  it('supports horizontal and vertical orientations without leaking orientation to the native input', () => {
+    const { rerender } = render(<Slider aria-label="Axis" orientation="vertical" />)
     expect(screen.getByRole('slider')).toHaveAttribute('aria-orientation', 'vertical')
-    expect(screen.getByRole('slider')).not.toHaveAttribute('mode')
-    rerender(<Slider aria-label="Axis" mode="horizontal" />)
+    expect(screen.getByRole('slider')).not.toHaveAttribute('orientation')
+    rerender(<Slider aria-label="Axis" orientation="horizontal" />)
     expect(screen.getByRole('slider')).toHaveAttribute('aria-orientation', 'horizontal')
     expect(screen.getByRole('slider').className).not.toContain('[writing-mode:vertical-lr]')
   })
@@ -71,9 +71,17 @@ describe('Slider', () => {
   // checks cover actual key-driven stepping; these tests verify React events.
   it.each(['horizontal', 'vertical'] as const)(
     'delegates native arrow actions and handles input events in %s mode',
-    (mode) => {
+    (orientation) => {
       const onValueChange = vi.fn()
-      render(<Slider aria-label="Keyboard" mode={mode} defaultValue={20} step={20} onValueChange={onValueChange} />)
+      render(
+        <Slider
+          aria-label="Keyboard"
+          orientation={orientation}
+          defaultValue={20}
+          step={20}
+          onValueChange={onValueChange}
+        />
+      )
       const input = screen.getByRole('slider')
       for (const key of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End']) {
         expect(fireEvent.keyDown(input, { key })).toBe(true)

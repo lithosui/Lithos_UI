@@ -27,7 +27,9 @@
  *   contiguous selection, not a set of independently colorable dates.
  */
 import { useContext, useMemo, useState } from 'react'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
 import { cn } from '../../../utils/cn'
+import type { LithosSize } from '../../../core/types'
 import { IconChevronLeft } from '../icons/IconChevronLeft'
 import {
   addMonths,
@@ -49,7 +51,26 @@ import { CalendarGrid } from './CalendarGrid'
 import { CalendarContext } from './CalendarContext'
 import { Select } from '../Select'
 
-import type { DateRange, CalendarValue, CalendarProps } from './calendar.types'
+import type { DateRange, CalendarValue, CalendarProps, CalendarLabels } from './calendar.types'
+
+const DEFAULT_LABELS: CalendarLabels = {
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  selectMonth: 'Month',
+  selectYear: 'Year',
+}
+
+const calendarPaddingStyles: Record<LithosSize, string> = {
+  sm: 'p-2',
+  md: 'p-3',
+  lg: 'p-4',
+}
+
+const calendarTextStyles: Record<LithosSize, string> = {
+  sm: 'text-xs',
+  md: 'text-sm',
+  lg: 'text-base',
+}
 
 const NavIcon = ({ direction }: { direction: 'prev' | 'next' }) => (
   <div className="w-4 min-w-4">
@@ -65,10 +86,11 @@ const NavIcon = ({ direction }: { direction: 'prev' | 'next' }) => (
  * @returns Calendar container element.
  */
 export const Calendar = ({
+  size = 'md',
   mode = 'single',
   value,
   defaultValue,
-  onChange,
+  onValueChange,
   month,
   defaultMonth,
   onMonthChange,
@@ -81,10 +103,12 @@ export const Calendar = ({
   locale,
   yearRange,
   classes = {},
+  labels: labelsProp,
   className,
   bordered: propBordered,
   ...rest
 }: CalendarProps) => {
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labelsProp)
   const calendarContext = useContext(CalendarContext)
   const bordered = propBordered ?? calendarContext?.bordered ?? true
   const isValueControlled = value !== undefined
@@ -110,7 +134,7 @@ export const Calendar = ({
 
   const commitValue = (next: CalendarValue) => {
     if (!isValueControlled) setLocalValue(next)
-    onChange?.(next)
+    onValueChange?.(next)
   }
 
   const isDisabled = (date: Date): boolean => {
@@ -208,8 +232,11 @@ export const Calendar = ({
     <div
       className={cn(
         'inline-block w-full',
-        bordered &&
-          'border-2 border-(--lithos-border) bg-(--lithos-surface) shadow-[2px_2px_0_0_var(--lithos-shadow)] p-3 rounded-(--lithos-radius)',
+        calendarTextStyles[size],
+        bordered && [
+          calendarPaddingStyles[size],
+          'border-2 border-(--lithos-border) bg-(--lithos-surface) shadow-[2px_2px_0_0_var(--lithos-shadow)] rounded-(--lithos-radius)',
+        ],
         classes.container,
         className
       )}
@@ -218,7 +245,7 @@ export const Calendar = ({
       <div className={cn('flex items-center justify-between mb-3', classes.header)}>
         <button
           type="button"
-          aria-label="Previous month"
+          aria-label={mergedLabels.previousMonth}
           disabled={isPrevDisabled}
           onClick={() => changeMonth(addMonths(displayedMonth, -1))}
           className={cn(
@@ -231,27 +258,29 @@ export const Calendar = ({
 
         <div className="flex items-center">
           <Select
-            label="Month"
+            label={mergedLabels.selectMonth}
+            size={size}
             value={String(selectedMonth)}
             options={monthLabels.map((label, index) => ({ value: String(index), label }))}
-            onChange={(monthIndex) => changeMonth(new Date(displayedMonth.getFullYear(), +monthIndex, 1))}
-            className={['mr-2 min-w-30 text-sm', classes.monthSelect]}
+            onValueChange={(monthIndex) => changeMonth(new Date(displayedMonth.getFullYear(), +monthIndex, 1))}
+            className={['mr-2 min-w-30', classes.monthSelect]}
             placeholder={monthLabel}
           />
 
           <Select
-            label="Year"
+            label={mergedLabels.selectYear}
+            size={size}
             value={String(selectedYear)}
             options={yearOptions.map((year) => ({ value: String(year), label: String(year) }))}
-            onChange={(year) => changeMonth(new Date(+year, displayedMonth.getMonth(), 1))}
-            className={['min-w-20 text-sm', classes.yearSelect]}
+            onValueChange={(year) => changeMonth(new Date(+year, displayedMonth.getMonth(), 1))}
+            className={['min-w-20', classes.yearSelect]}
             placeholder={String(selectedYear)}
           />
         </div>
 
         <button
           type="button"
-          aria-label="Next month"
+          aria-label={mergedLabels.nextMonth}
           disabled={isNextDisabled}
           onClick={() => changeMonth(addMonths(displayedMonth, 1))}
           className={cn(

@@ -21,7 +21,7 @@ const Hero1 = () => (
 
       <div className="mt-12 flex flex-col sm:flex-row items-center justify-center">
         <Button className="w-full sm:w-auto text-lg px-8 py-4 sm:mr-6 mb-4 sm:mb-0">Start Free Trial</Button>
-        <Button variant="secondary" className="w-full sm:w-auto text-lg px-8 py-4">
+        <Button variant="outlined" intent="default" className="w-full sm:w-auto text-lg px-8 py-4">
           Read Documentation
         </Button>
       </div>

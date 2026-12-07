@@ -20,7 +20,7 @@ export const SliderOrientationExample = () => {
       <Slider
         id={`${id}-horizontal`}
         aria-labelledby={`horizontal ${id}-horizontal-label`}
-        mode="horizontal"
+        orientation="horizontal"
         value={horizontal}
         onValueChange={setHorizontal}
         aria-valuetext={`${horizontal}%`}
@@ -37,7 +37,7 @@ export const SliderOrientationExample = () => {
       <Slider
         id={`${id}-vertical`}
         aria-labelledby={`vertical ${id}-vertical-label`}
-        mode="vertical"
+        orientation="vertical"
         value={vertical}
         onValueChange={setVertical}
         aria-valuetext={`${vertical}%`}

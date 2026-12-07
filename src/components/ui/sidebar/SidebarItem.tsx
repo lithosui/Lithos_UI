@@ -100,7 +100,7 @@ export const SidebarItem = <T extends ElementType = 'button'>({
     itemElement = cloneElement(child, combinedProps as unknown as ComponentPropsWithRef<T>)
   } else {
     itemElement = (
-      <Button onClick={onClick} variant={active ? 'primary' : 'text'} className={computedClassName} {...rest}>
+      <Button onClick={onClick} variant={active ? 'solid' : 'plain'} className={computedClassName} {...rest}>
         {itemContent}
       </Button>
     )

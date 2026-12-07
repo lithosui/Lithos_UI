@@ -15,12 +15,12 @@ export const spinnerProps: PropItem[] = [
     description: 'Custom color for the spinner icon. Overrides the variant color if provided.',
   },
   {
-    name: 'variant',
-    type: 'SpinnerVariant',
-    typeDefinition: "type SpinnerVariant = 'default' | 'accent' | 'inverse'",
+    name: 'intent',
+    type: 'SpinnerIntent',
+    typeDefinition: "type SpinnerIntent = 'default' | 'accent'",
     defaultValue: '"default"',
     required: false,
-    description: 'Dynamic color variant. Default uses primary text color.',
+    description: 'Semantic color intent. Default uses primary text color.',
   },
   {
     name: 'icon',

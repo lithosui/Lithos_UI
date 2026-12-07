@@ -18,10 +18,18 @@ export const kbdPropsData: PropItem[] = [
   {
     name: 'variant',
     type: 'KbdVariant',
-    typeDefinition: "type KbdVariant = 'default' | 'accent' | 'outline' | 'solid' | 'subtle' | 'inverse'",
-    defaultValue: '"default"',
+    typeDefinition: "type KbdVariant = 'solid' | 'outlined' | 'soft' | 'plain'",
+    defaultValue: '"outlined"',
     required: false,
     description: 'Visual style variant representing keycap status, theme, or hierarchy.',
+  },
+  {
+    name: 'intent',
+    type: 'KbdIntent',
+    typeDefinition: "type KbdIntent = 'default' | 'accent'",
+    defaultValue: '"default"',
+    required: false,
+    description: 'Semantic tone accent.',
   },
   {
     name: 'color',

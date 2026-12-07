@@ -119,7 +119,7 @@ const SidebarPreview = () => {
 
             return (
               <Button
-                variant={isActive ? 'primary' : 'text'}
+                variant={isActive ? 'solid' : 'plain'}
                 key={item.id}
                 onClick={() => setActive(item.id)}
                 className={'justify-start space-x-2 py-0.5 px-1'}
@@ -158,7 +158,7 @@ const getComponentPreview = (name: string) => {
     case 'Alert':
       return <AlertPreview />
     case 'Avatar':
-      return <Avatar variant="solid" alt="Jane Doe" />
+      return <Avatar variant="solid" intent="accent" alt="Jane Doe" />
     case 'Badge':
       return (
         <Badge intent="accent" size="md">
@@ -190,7 +190,8 @@ const getComponentPreview = (name: string) => {
     case 'Card':
       return (
         <Card
-          variant="accent"
+          variant="outlined"
+          intent="accent"
           className="pointer-events-none w-32 group-hover/link:bg-(--lithos-accent) group-hover/link:text-(--lithos-accent-text) transition-colors"
         >
           <CardImage src={card1} alt="Preview" className="h-16!" />
@@ -259,7 +260,9 @@ const getComponentPreview = (name: string) => {
       return (
         <Dropdown placement="bottom-start">
           <DropdownTrigger asChild>
-            <Button variant="accent">My account</Button>
+            <Button variant="outlined" intent="accent">
+              My account
+            </Button>
           </DropdownTrigger>
 
           <DropdownContent className="w-56">
@@ -352,7 +355,7 @@ const getComponentPreview = (name: string) => {
     case 'Pagination':
       return (
         <div inert aria-hidden="true">
-          <Pagination count={3} defaultPage={2} size="sm" aria-label="Pagination preview" />
+          <Pagination count={3} defaultValue={2} size="sm" aria-label="Pagination preview" />
         </div>
       )
     case 'Popover':
@@ -379,7 +382,7 @@ const getComponentPreview = (name: string) => {
     case 'Skeleton':
       return (
         <div className="w-full max-w-48 p-2">
-          <Skeleton variant="rectangular" height={44} tone="accent" className="mb-4" />
+          <Skeleton variant="rectangular" height={44} intent="accent" className="mb-4" />
           <SkeletonText lines={2} className="text-xs" />
         </div>
       )
@@ -388,14 +391,14 @@ const getComponentPreview = (name: string) => {
     case 'Spinner':
       return (
         <div className="w-full flex justify-center p-2">
-          <Spinner size={32} variant="accent" />
+          <Spinner size={32} intent="accent" />
         </div>
       )
     case 'Table':
       return (
         <div className="w-full p-3">
           <Table size="sm" aria-label="Example invoices">
-            <TableHeader variant="accent">
+            <TableHeader intent="accent">
               <TableRow>
                 <TableHead scope="col">Invoice</TableHead>
                 <TableHead scope="col" className="text-end">
@@ -436,7 +439,7 @@ const getComponentPreview = (name: string) => {
     case 'Tooltip':
       return (
         <div className="w-full scale-[0.7] origin-center flex justify-center pointer-events-none mt-10">
-          <Tooltip initialOpen={true} placement="top">
+          <Tooltip defaultOpen={true} placement="top">
             <TooltipTrigger asChild>
               <Button>Hover Me</Button>
             </TooltipTrigger>
@@ -474,7 +477,7 @@ const ComponentCard = ({ page }: { page: DocPageConfig }) => {
           </div>
 
           {/* Bottom Zone: Thin Label Strip */}
-          <CardContent spacing="sm" className="grow flex flex-row items-center justify-between bg-(--lithos-strata)">
+          <CardContent size="sm" className="grow flex flex-row items-center justify-between bg-(--lithos-strata)">
             <h2 className="text-xl font-black tracking-tighter leading-none text-(--lithos-text)">{page.label}</h2>
             {isUnreleasedComponent(page.label) && (
               <Badge intent="accent" size="sm" className="font-mono font-black text-[10px] tracking-wider">

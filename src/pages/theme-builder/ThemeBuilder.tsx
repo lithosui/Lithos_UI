@@ -100,8 +100,8 @@ export const ThemeBuilder = () => {
                   <div className="shrink-0">
                     <Toggle
                       checked={previewMode === 'dark'}
-                      onToggle={handleTogglePreviewMode}
-                      label="Toggle dark mode"
+                      onCheckedChange={handleTogglePreviewMode}
+                      labels={{ label: 'Toggle dark mode' }}
                     />
                   </div>
                   <span
@@ -129,7 +129,7 @@ export const ThemeBuilder = () => {
                   value={activePresetId}
                   options={PRESET_THEMES.map((preset) => ({ label: preset.name, value: preset.id }))}
                   placeholder="Select preset..."
-                  onChange={(val) => handlePresetSelect(val)}
+                  onValueChange={(val) => handlePresetSelect(val)}
                   className="w-full border-2 border-(--lithos-border) shadow-[4px_4px_0_0_var(--lithos-shadow)] hover:shadow-[4px_4px_0_0_var(--lithos-shadow)] active:shadow-[4px_4px_0_0_var(--lithos-shadow)] active:translate-x-0 active:translate-y-0 bg-(--lithos-surface) rounded-(--lithos-radius) flex justify-between items-center text-[13px] font-bold cursor-pointer hover:opacity-90 transition-colors px-3 py-2.5"
                 />
               </div>
@@ -140,7 +140,8 @@ export const ThemeBuilder = () => {
                 </div>
                 <div className="flex space-x-3">
                   <Button
-                    variant="secondary"
+                    variant="outlined"
+                    intent="default"
                     onClick={handleUndo}
                     disabled={!canUndo}
                     iconLeft={<IconUndo size={14} strokeWidth={2.5} />}
@@ -151,7 +152,8 @@ export const ThemeBuilder = () => {
                     Undo
                   </Button>
                   <Button
-                    variant="secondary"
+                    variant="outlined"
+                    intent="default"
                     onClick={handleRedo}
                     disabled={!canRedo}
                     iconLeft={<IconRedo size={14} strokeWidth={2.5} />}
@@ -170,7 +172,8 @@ export const ThemeBuilder = () => {
                 </div>
                 <div className="flex flex-col space-y-3">
                   <Button
-                    variant="secondary"
+                    variant="outlined"
+                    intent="default"
                     fullWidth
                     onClick={handleExportJSON}
                     className="justify-between py-2.5 px-3 text-[13px] font-bold hover:bg-(--lithos-bg)"
@@ -182,7 +185,8 @@ export const ThemeBuilder = () => {
                     <span className="text-(--lithos-muted) font-mono text-xs uppercase font-normal">.JSON</span>
                   </Button>
                   <Button
-                    variant="secondary"
+                    variant="outlined"
+                    intent="default"
                     fullWidth
                     onClick={() => fileInputRef.current?.click()}
                     className="justify-between py-2.5 px-3 text-[13px] font-bold hover:bg-(--lithos-bg)"
@@ -199,7 +203,7 @@ export const ThemeBuilder = () => {
 
               <div className="mt-4 pt-8 border-t-2 border-(--lithos-border)">
                 <Button
-                  variant="primary"
+                  variant="solid"
                   fullWidth
                   onClick={handleReset}
                   iconLeft={<IconRotateCcw size={16} strokeWidth={2.5} />}
@@ -279,21 +283,24 @@ export const ThemeBuilder = () => {
                       className="shadow-[2px_2px_0_0_var(--lithos-shadow)] rounded-(--lithos-radius)"
                     >
                       <Button
-                        variant="secondary"
+                        variant="outlined"
+                        intent="default"
                         onClick={() => setViewport('desktop')}
                         className={`px-2.5 py-1.5 shadow-none hover:shadow-none active:shadow-none active:translate-x-0 active:translate-y-0 rounded-r-none hover:bg-(--lithos-bg) ${viewport === 'desktop' ? 'text-(--lithos-text) bg-(--lithos-bg)' : 'text-(--lithos-muted)'}`}
                       >
                         <IconMonitor size={15} strokeWidth={2.5} />
                       </Button>
                       <Button
-                        variant="secondary"
+                        variant="outlined"
+                        intent="default"
                         onClick={() => setViewport('tablet')}
                         className={`px-2.5 py-1.5 shadow-none hover:shadow-none active:shadow-none active:translate-x-0 active:translate-y-0 rounded-none hover:bg-(--lithos-bg) ${viewport === 'tablet' ? 'text-(--lithos-text) bg-(--lithos-bg)' : 'text-(--lithos-muted)'}`}
                       >
                         <IconTablet size={14} strokeWidth={2.5} />
                       </Button>
                       <Button
-                        variant="secondary"
+                        variant="outlined"
+                        intent="default"
                         onClick={() => setViewport('mobile')}
                         className={`px-2.5 py-1.5 shadow-none hover:shadow-none active:shadow-none active:translate-x-0 active:translate-y-0 rounded-l-none hover:bg-(--lithos-bg) ${viewport === 'mobile' ? 'text-(--lithos-text) bg-(--lithos-bg)' : 'text-(--lithos-muted)'}`}
                       >
@@ -304,7 +311,7 @@ export const ThemeBuilder = () => {
                 )}
 
                 <Button
-                  variant="primary"
+                  variant="solid"
                   onClick={() => {
                     navigator.clipboard.writeText(generatedCSS)
                     addToast({

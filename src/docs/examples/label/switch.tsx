@@ -16,8 +16,8 @@ export const SwitchLabel = () => {
           role="switch"
           className="shrink-0"
           checked={notifications}
-          onToggle={() => setNotifications((value) => !value)}
-          label=""
+          onCheckedChange={setNotifications}
+          labels={{ label: '' }}
           aria-labelledby={`${id}-notifications-label`}
           aria-checked={notifications}
           aria-pressed={undefined}
@@ -36,8 +36,8 @@ export const SwitchLabel = () => {
           role="switch"
           className="shrink-0"
           checked={updates}
-          onToggle={() => setUpdates((value) => !value)}
-          label=""
+          onCheckedChange={setUpdates}
+          labels={{ label: '' }}
           aria-labelledby={`${id}-updates-label`}
           aria-checked={updates}
           aria-pressed={undefined}

@@ -2,7 +2,7 @@ import { Card, CardImage, CardContent, CardTitle, CardDescription } from '../../
 import card1 from '../../assets/images/card1.webp'
 
 export const SolidCardExample = () => (
-  <Card variant="solid" interactive className="max-w-sm">
+  <Card variant="solid" intent="accent" interactive className="max-w-sm">
     <CardImage src={card1} alt="Preview" />
     <CardContent>
       <CardTitle>Solid Card</CardTitle>

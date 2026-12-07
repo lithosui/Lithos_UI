@@ -32,7 +32,7 @@ export const CommandDialogExample = () => {
       <Button onClick={() => setOpen(true)}>
         Open Command Palette <CommandShortcut className="ml-2">⌘K</CommandShortcut>
       </Button>
-      <CommandDialog open={open} onClose={onClose}>
+      <CommandDialog open={open} onOpenChange={setOpen}>
         <Command>
           <CommandInput placeholder="Search documentation or components..." />
           <CommandList>

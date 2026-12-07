@@ -10,7 +10,7 @@ export const SelectLabel = () => {
       <Label id={`${id}-label`} htmlFor={id} className="mb-2">
         Country
       </Label>
-      <Select value={country} onChange={setCountry}>
+      <Select value={country} onValueChange={setCountry}>
         <SelectTrigger id={id} aria-labelledby={`${id}-label`} className="w-full">
           {country || 'Choose a country'}
         </SelectTrigger>

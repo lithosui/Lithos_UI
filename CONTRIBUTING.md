@@ -21,7 +21,7 @@ Useful project scripts from `package.json`:
 
 ## Core Architecture Rules
 
-These are required for all contributions:
+All component PRs must conform to **[COMPONENT_STANDARD.md](./COMPONENT_STANDARD.md)**. Core rules required for all contributions:
 
 - Zero-Gap Rule: do not use CSS `gap` for layout structure. Use explicit margin/padding math instead.
 - Contrast integrity: when adding dynamic color behavior, route foreground contrast through the YIQ engine in `src/utils/yiq.ts`.

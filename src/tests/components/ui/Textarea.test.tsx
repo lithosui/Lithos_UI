@@ -7,6 +7,7 @@ import { TextareaGroupExample } from '../../../docs/examples/textarea/group'
 import { AutoSizeTextareaExample } from '../../../docs/examples/textarea/autoSize'
 import { Input } from '../../../components/ui/Input'
 import { Textarea, Field, FieldLabel, FieldDescription } from '../../../components/ui/Textarea'
+import { describeLithosContract } from '../../helpers/componentContract'
 import { TextareaFormExample } from '../../../docs/examples/textarea/form'
 import { colors } from '../../../utils/colors'
 import { CharacterCountTextareaExample } from '../../../docs/examples/textarea/characterCount'
@@ -85,7 +86,7 @@ describe('Textarea', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 
-  it.each(['sm', 'default', 'md', 'lg'] as const)('shares Input padding and typography for %s', (size) => {
+  it.each(['sm', 'md', 'lg'] as const)('shares Input padding and typography for %s', (size) => {
     render(
       <>
         <Input aria-label="Input" size={size} />
@@ -279,4 +280,10 @@ describe('Textarea count examples', () => {
       expect(await axe(container)).toHaveNoViolations()
     }
   )
+
+  describeLithosContract<HTMLTextAreaElement>({
+    name: 'Textarea',
+    renderComponent: (props) => <Textarea aria-label="Notes" {...props} />,
+    supportsDisabled: true,
+  })
 })

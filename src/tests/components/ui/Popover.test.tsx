@@ -10,6 +10,20 @@ import {
   PopoverClose,
   usePopoverContext,
 } from '../../../components/ui/Popover'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'PopoverContent',
+  renderComponent: (props) => (
+    <Popover defaultOpen>
+      <PopoverTrigger>Open</PopoverTrigger>
+      <PopoverContent portaled={false} {...props}>
+        Popover Body
+      </PopoverContent>
+    </Popover>
+  ),
+  getPrimaryElement: (container) => container.querySelector('[data-status]') as HTMLDivElement,
+})
 
 vi.mock('@floating-ui/react', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@floating-ui/react')>()
@@ -82,7 +96,7 @@ describe('Popover Component', () => {
     const user = userEvent.setup()
 
     render(
-      <Popover initialOpen>
+      <Popover defaultOpen>
         <PopoverTrigger>Toggle Popover</PopoverTrigger>
         <PopoverContent portaled={false}>Popover Body Content</PopoverContent>
       </Popover>
@@ -129,7 +143,7 @@ describe('Popover Component', () => {
     const user = userEvent.setup()
 
     render(
-      <Popover initialOpen>
+      <Popover defaultOpen>
         <PopoverTrigger>Open</PopoverTrigger>
         <PopoverContent portaled={false}>
           <p>Inside Popover</p>
@@ -178,7 +192,7 @@ describe('Popover Component', () => {
 
   it('configures flip and shift middleware so content can reposition near a viewport edge', async () => {
     render(
-      <Popover initialOpen>
+      <Popover defaultOpen>
         <PopoverTrigger>Open Popover</PopoverTrigger>
         <PopoverContent portaled={false}>Popover Body Content</PopoverContent>
       </Popover>

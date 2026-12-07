@@ -13,7 +13,7 @@ export const AccentTable = () => (
   <TableContainer aria-label="Invoices with an accent header">
     <Table>
       <TableCaption className="caption-top">The header follows your selected accent color.</TableCaption>
-      <TableHeader variant="accent">
+      <TableHeader intent="accent">
         <TableRow>
           <TableHead scope="col">Invoice</TableHead>
           <TableHead scope="col">Status</TableHead>

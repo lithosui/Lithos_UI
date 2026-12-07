@@ -61,7 +61,7 @@ export const ComingSoon = ({
           <div className="mt-8 flex flex-col sm:flex-row justify-center items-center">
             {/* Return button */}
             <RouteButton
-              variant="primary"
+              variant="solid"
               className="mb-4 sm:mb-0 sm:mr-4"
               to={primaryAction.to}
               importRoute={() => import('../Index')}
@@ -70,7 +70,7 @@ export const ComingSoon = ({
             </RouteButton>
 
             {/* Contribute button */}
-            <Button variant="secondary" onClick={() => window.open(secondaryAction.href, '_blank')}>
+            <Button variant="outlined" intent="default" onClick={() => window.open(secondaryAction.href, '_blank')}>
               {secondaryAction.label}
             </Button>
           </div>

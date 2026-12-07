@@ -2,7 +2,7 @@ import { Card, CardImage, CardContent, CardTitle, CardDescription } from '../../
 import card1 from '../../assets/images/card1.webp'
 
 export const ImageCardExample = () => (
-  <Card variant="image" className="w-full max-w-sm min-h-75">
+  <Card imageOverlay className="w-full max-w-sm min-h-75">
     <CardImage src={card1} alt="Full bleed background" isBackground />
     <CardContent>
       <CardTitle>Full Bleed Overlay</CardTitle>

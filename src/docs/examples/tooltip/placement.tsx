@@ -9,7 +9,7 @@ export const PlacementExample = () => {
       {placements.map((placement) => (
         <Tooltip placement={placement} key={placement}>
           <TooltipTrigger asChild>
-            <Button variant="secondary" className="capitalize">
+            <Button variant="outlined" intent="default" className="capitalize">
               {placement}
             </Button>
           </TooltipTrigger>

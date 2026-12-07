@@ -15,7 +15,7 @@ import { cn } from '../../../utils/cn'
  * @returns Header container element.
  */
 export const DialogHeader = ({ icon, hideClose = false, className, children, ...rest }: DialogHeaderProps) => {
-  const { onClose, scrollable } = useDialog()
+  const { onClose, scrollable, labels } = useDialog()
 
   return (
     <div
@@ -36,7 +36,7 @@ export const DialogHeader = ({ icon, hideClose = false, className, children, ...
       </div>
 
       {!hideClose && (
-        <Button onClick={onClose} variant="text" className="shrink-0 -mr-2 -mt-2" aria-label="Close dialog">
+        <Button onClick={onClose} variant="plain" className="shrink-0 -mr-2 -mt-2" aria-label={labels.closeDialog}>
           <IconClose aria-hidden="true" />
         </Button>
       )}

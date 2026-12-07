@@ -165,11 +165,11 @@ export const CardDoc = () => (
         code={{
           body: `export const SpacingCard = () => (
   <Card className="max-w-sm">
-    <CardContent spacing="lg">
+    <CardContent size="lg">
       <CardTitle>Spacious Card</CardTitle>
       <CardDescription>This card uses the lg spacing token for maximum internal breathing room.</CardDescription>
     </CardContent>
-    <CardFooter spacing="lg">
+    <CardFooter size="lg">
       <Button>Action</Button>
     </CardFooter>
   </Card>

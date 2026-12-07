@@ -11,10 +11,20 @@ import { TbLoader2, TbLoader3 } from 'react-icons/tb'
 import { PiSpinnerGap, PiCircleNotch } from 'react-icons/pi'
 import { RiLoader2Line, RiLoader3Line, RiLoader4Line } from 'react-icons/ri'
 import { cn } from '../../utils/cn'
-import type { LithosElementProps } from '../../core/types'
+import { mergeLabels } from '../../core/utils/mergeLabels'
+import type { IntentProps, LabelsProps, LithosElementProps, LithosIntent } from '../../core/types'
 
 /** Visual intent color variants supported by the spinner component. */
-export type SpinnerVariant = 'default' | 'accent' | 'inverse'
+export type SpinnerIntent = Extract<LithosIntent, 'default' | 'accent'>
+
+/** Overridable ARIA and screen-reader labels for Spinner. */
+export interface SpinnerLabels {
+  loading: string
+}
+
+const DEFAULT_LABELS: SpinnerLabels = {
+  loading: 'Loading',
+}
 
 /** Icon library keys supported for rendering the spinner element. */
 export type SpinnerIconType =
@@ -36,33 +46,28 @@ export type SpinnerIconType =
 /**
  * Props configuration interface for the `Spinner` component.
  */
-export interface SpinnerProps extends LithosElementProps<'div'> {
+export interface SpinnerProps
+  extends LithosElementProps<'div'>, IntentProps<SpinnerIntent>, LabelsProps<SpinnerLabels> {
   /**
    * Dimension size value for the spinner icon (number or CSS string).
    * @default 24
    */
-  size?: number | string
+  size?: number | string | undefined
 
   /** Custom CSS color override value. */
-  color?: string
-
-  /**
-   * Visual intent variant mapping.
-   * @default 'default'
-   * */
-  variant?: SpinnerVariant
+  color?: string | undefined
 
   /**
    * Icon bibliography type key.
    * @default 'FiLoader'
-   * */
-  icon?: SpinnerIconType
+   */
+  icon?: SpinnerIconType | undefined
 
   /**
    * Reverses the rotation animation direction counterclockwise.
    * @default false
-   * */
-  anticlockwise?: boolean
+   */
+  anticlockwise?: boolean | undefined
 }
 
 const iconMap: Record<SpinnerIconType, React.ElementType> = {
@@ -82,44 +87,46 @@ const iconMap: Record<SpinnerIconType, React.ElementType> = {
   RiLoader4Line,
 }
 
-const variantClass: Record<SpinnerVariant, string> = {
+const intentClass: Record<SpinnerIntent, string> = {
   default: 'text-current',
   accent: 'text-(--lithos-accent)',
-  inverse: 'text-(--lithos-bg)',
 }
 
 /**
  * Spinner primitive component rendering animated loading indicators with flexible icon styles and spin directions.
  *
- * @param props - Spinner properties including sizes, variants, icons, colors, and anticlockwise settings. - {@link SpinnerProps}
+ * @param props - Spinner properties including sizes, intents, icons, colors, labels, and anticlockwise settings. - {@link SpinnerProps}
  * @returns Spinner status wrapper div element.
  */
 export const Spinner = ({
   size = 24,
   color,
-  variant = 'default',
+  intent = 'default',
   icon = 'FiLoader',
   anticlockwise = false,
+  labels,
   className,
+  style,
   ...rest
 }: SpinnerProps) => {
   const Icon = iconMap[icon] || FiLoader
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labels)
 
   return (
     <div
       role="status"
-      aria-label="Loading"
+      aria-label={mergedLabels.loading}
       className={cn(
-        'inline-flex items-center justify-center animate-spin',
+        'inline-flex items-center justify-center animate-spin motion-reduce:animate-none',
         anticlockwise && '[animation-direction:reverse]',
-        !color && variantClass[variant],
+        !color && intentClass[intent],
         className
       )}
-      style={{ color }}
+      style={{ color, ...style }}
       {...rest}
     >
       <Icon size={size} strokeWidth={3} />
-      <span className="sr-only">Loading...</span>
+      <span className="sr-only">{mergedLabels.loading}</span>
     </div>
   )
 }

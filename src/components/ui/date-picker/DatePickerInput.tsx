@@ -26,21 +26,29 @@ import { IconCalendar } from '../icons/IconCalendar'
 import { IconClose } from '../icons/IconClose'
 import { colors } from '../../../utils/colors'
 import { cn } from '../../../utils/cn'
-import type { DatePickerInputProps } from './date-picker.types'
+import type { DatePickerInputProps, DatePickerVariant } from './date-picker.types'
+import type { LithosSize } from '../../../core/types'
 import type { DateRange } from '../calendar/calendar.types'
 
-const inputSizeStyles = {
+const inputSizeStyles: Record<LithosSize, string> = {
   sm: 'text-xs h-8 px-2 py-1',
-  default: 'text-sm h-10 px-3 py-2',
-  md: 'text-base h-11 px-3 py-2.5',
+  md: 'text-sm h-11 px-3 py-2.5',
   lg: 'text-lg h-12 px-4 py-3',
-} as const
+}
+
+const inputVariantStyles: Record<DatePickerVariant, string> = {
+  outlined: 'bg-(--lithos-surface) text-(--lithos-text) border-2 border-(--lithos-border)',
+  solid: 'bg-(--lithos-accent) text-(--lithos-accent-text) border-2 border-(--lithos-border)',
+  soft: 'bg-[color-mix(in_srgb,var(--lithos-accent)_12%,var(--lithos-surface))] text-(--lithos-text) border-2 border-(--lithos-border)',
+}
 
 export const DatePickerInput = ({
   placeholder,
   disabled: propDisabled,
   invalid: propInvalid,
-  size = 'default',
+  required: propRequired,
+  size: propSize,
+  variant: propVariant,
   clearable = false,
   dateFormat: propDateFormat,
   startAdornment,
@@ -61,9 +69,16 @@ export const DatePickerInput = ({
     triggerRef,
     disabled: contextDisabled,
     invalid: contextInvalid,
+    required: contextRequired,
+    size: contextSize,
+    variant: contextVariant,
+    labels,
   } = useDatePickerContext()
 
   const isDisabled = propDisabled ?? contextDisabled
+  const isRequired = propRequired ?? contextRequired
+  const size = propSize ?? contextSize
+  const variant = propVariant ?? contextVariant
   const activeDateFormat = propDateFormat ?? contextDateFormat ?? 'numeric'
 
   const internalInputRef = useRef<HTMLInputElement>(null)
@@ -184,7 +199,7 @@ export const DatePickerInput = ({
     }
   }
 
-  const defaultPlaceholder = placeholder ?? (mode === 'range' ? 'DD/MM/YYYY - DD/MM/YYYY' : 'DD/MM/YYYY')
+  const defaultPlaceholder = placeholder ?? (mode === 'range' ? labels.rangePlaceholder : labels.placeholder)
   const isInputInvalid = isDateInputInvalid(inputValue)
   const isValueInvalid = isDateInputInvalid(value)
   const isInvalid = Boolean(propInvalid || contextInvalid || (inputValue ? isInputInvalid : isValueInvalid))
@@ -197,12 +212,13 @@ export const DatePickerInput = ({
   return (
     <div
       ref={triggerRef}
-      style={isInvalid ? { borderColor: colors.error } : undefined}
+      style={isInvalid ? { borderColor: colors.danger } : undefined}
       className={cn(
-        'relative flex w-full items-center justify-between border-2 rounded-(--lithos-radius) bg-(--lithos-surface) text-(--lithos-text) transition',
+        'relative flex w-full items-center justify-between rounded-(--lithos-radius) transition',
+        inputVariantStyles[variant],
         isInvalid
           ? 'border-red-500 shadow-[2px_2px_0_0_#FF0000] hover:shadow-[4px_4px_0_0_#FF0000] focus-within:shadow-[4px_4px_0_0_#FF0000]'
-          : 'border-(--lithos-border) shadow-[2px_2px_0_0_var(--lithos-shadow)] hover:shadow-[4px_4px_0_0_var(--lithos-shadow)] focus-within:shadow-[4px_4px_0_0_var(--lithos-shadow)]',
+          : 'shadow-[2px_2px_0_0_var(--lithos-shadow)] hover:shadow-[4px_4px_0_0_var(--lithos-shadow)] focus-within:shadow-[4px_4px_0_0_var(--lithos-shadow)]',
         inputSizeStyles[size],
         {
           'opacity-50 cursor-not-allowed': isDisabled,
@@ -231,10 +247,12 @@ export const DatePickerInput = ({
             onKeyDown={handleKeyDown}
             onClick={(e) => e.stopPropagation()}
             disabled={isDisabled}
+            required={isRequired}
             placeholder={inputValue ? '' : defaultPlaceholder}
             aria-label={ariaLabel ?? defaultPlaceholder}
             aria-invalid={isInvalid ? 'true' : 'false'}
-            className="relative z-10 w-full bg-transparent outline-none font-mono font-bold text-(--lithos-text) placeholder:text-(--lithos-text)/40 select-text"
+            aria-required={isRequired || undefined}
+            className="relative z-10 w-full bg-transparent outline-none font-mono font-bold placeholder:text-current/40 select-text"
             {...props}
           />
         </div>
@@ -245,9 +263,9 @@ export const DatePickerInput = ({
           <button
             type="button"
             tabIndex={0}
-            aria-label="Clear date"
+            aria-label={labels.clearDate}
             onClick={handleClear}
-            className="p-1 hover:bg-(--lithos-border)/10 rounded-sm cursor-pointer mr-1 text-(--lithos-text) shrink-0 flex items-center justify-center"
+            className="p-1 hover:bg-(--lithos-border)/10 rounded-sm cursor-pointer mr-1 shrink-0 flex items-center justify-center"
           >
             <IconClose className="w-3.5 h-3.5" />
           </button>
@@ -257,7 +275,7 @@ export const DatePickerInput = ({
           type="button"
           disabled={isDisabled}
           tabIndex={isDisabled ? -1 : 0}
-          aria-label="Open calendar"
+          aria-label={labels.openCalendar}
           aria-haspopup="dialog"
           aria-expanded={open}
           data-state={open ? 'open' : 'closed'}

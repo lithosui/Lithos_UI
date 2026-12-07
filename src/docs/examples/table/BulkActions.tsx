@@ -129,7 +129,7 @@ export const BulkActionsTable = ({ data = demoInvoices }: { data?: Invoice[] }) 
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
-                        variant="text"
+                        variant="plain"
                         className="mr-1 p-2"
                         aria-label="Edit selected"
                         disabled={selectedRows.length !== 1}
@@ -143,7 +143,7 @@ export const BulkActionsTable = ({ data = demoInvoices }: { data?: Invoice[] }) 
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
-                        variant="text"
+                        variant="plain"
                         className="mr-1 p-2"
                         aria-label="Delete selected"
                         disabled={validSelection.size === 0}
@@ -160,7 +160,7 @@ export const BulkActionsTable = ({ data = demoInvoices }: { data?: Invoice[] }) 
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
-                        variant="text"
+                        variant="plain"
                         className="mr-1 p-2"
                         aria-label={duplicated.has('bulk') ? 'Duplicated selected' : 'Duplicate selected'}
                         disabled={validSelection.size === 0}
@@ -176,7 +176,7 @@ export const BulkActionsTable = ({ data = demoInvoices }: { data?: Invoice[] }) 
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
-                        variant="text"
+                        variant="plain"
                         className="p-2"
                         aria-label="Clear selection"
                         disabled={validSelection.size === 0}
@@ -214,7 +214,7 @@ export const BulkActionsTable = ({ data = demoInvoices }: { data?: Invoice[] }) 
                 aria-sort={sort?.key === 'customer' ? (sort.descending ? 'descending' : 'ascending') : undefined}
               >
                 <Button
-                  variant="text"
+                  variant="plain"
                   className="text-inherit"
                   iconRight={
                     sort?.key === 'customer' && !sort.descending ? (
@@ -235,7 +235,7 @@ export const BulkActionsTable = ({ data = demoInvoices }: { data?: Invoice[] }) 
                 aria-sort={sort?.key === 'amount' ? (sort.descending ? 'descending' : 'ascending') : undefined}
               >
                 <Button
-                  variant="text"
+                  variant="plain"
                   className="text-inherit"
                   iconRight={
                     sort?.key === 'amount' && !sort.descending ? (
@@ -294,7 +294,7 @@ export const BulkActionsTable = ({ data = demoInvoices }: { data?: Invoice[] }) 
           </span>
           <Select
             value={String(pageSize)}
-            onChange={(value) => {
+            onValueChange={(value) => {
               setPageSize(Number(value))
               setPage(0)
             }}
@@ -316,9 +316,9 @@ export const BulkActionsTable = ({ data = demoInvoices }: { data?: Invoice[] }) 
           aria-label="Invoice pages"
           className="mb-3 w-auto"
           count={pageCount}
-          page={currentPage + 1}
-          onPageChange={(nextPage) => setPage(nextPage - 1)}
-          variant="compact"
+          value={currentPage + 1}
+          onValueChange={(nextPage) => setPage(nextPage - 1)}
+          display="compact"
           position="right"
           size="sm"
           showEdges={false}

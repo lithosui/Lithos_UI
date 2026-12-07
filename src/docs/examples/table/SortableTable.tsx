@@ -34,7 +34,7 @@ export const SortableTable = () => {
             <TableHead scope="col">Invoice</TableHead>
             <TableHead scope="col" aria-sort={direction ?? undefined} className="text-end">
               <Button
-                variant="text"
+                variant="plain"
                 className="text-inherit"
                 iconRight={
                   direction === 'ascending' ? (

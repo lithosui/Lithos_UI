@@ -58,7 +58,8 @@ export const Navbar = () => {
           <div className="hidden items-center justify-end lg:flex lg:flex-1">
             <div className="mr-4 flex items-center">
               <Button
-                variant="secondary"
+                variant="outlined"
+                intent="default"
                 onClick={toggleObsidian}
                 aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={isDarkMode ? 'Light Mode' : 'Dark Mode (Obsidian)'}
@@ -68,7 +69,7 @@ export const Navbar = () => {
               </Button>
             </div>
             <Button
-              variant="primary"
+              variant="solid"
               onClick={() => window.open('https://github.com/lithosui/Lithos_UI', '_blank')}
               aria-label="GitHub Repository"
               title="GitHub Repository"
@@ -81,7 +82,7 @@ export const Navbar = () => {
           {/* - Mobile Action Toggle (Hamburger / X) */}
           <div className="flex lg:hidden items-center">
             <Button
-              variant="primary"
+              variant="solid"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             >
@@ -110,7 +111,7 @@ export const Navbar = () => {
           ))}
           <div className="mt-auto flex items-center justify-between">
             <Button
-              variant="primary"
+              variant="solid"
               onClick={() => {
                 setIsMenuOpen(false)
                 window.open('https://github.com/lithosui/Lithos_UI', '_blank')
@@ -123,7 +124,8 @@ export const Navbar = () => {
             </Button>
             <div className="flex items-center">
               <Button
-                variant="secondary"
+                variant="outlined"
+                intent="default"
                 onClick={toggleObsidian}
                 aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={isDarkMode ? 'Light Mode' : 'Dark Mode (Obsidian)'}

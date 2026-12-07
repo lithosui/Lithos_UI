@@ -120,7 +120,7 @@ export const ResponsiveTable = () => {
                   {hasDetails && (
                     <TableCell>
                       <Button
-                        variant="text"
+                        variant="plain"
                         className="p-1"
                         aria-label={`${expanded.has(row.id) ? 'Hide' : 'Show'} details for ${row.id}`}
                         aria-expanded={expanded.has(row.id)}

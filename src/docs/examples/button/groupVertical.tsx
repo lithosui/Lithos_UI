@@ -1,8 +1,10 @@
 import { Button, ButtonGroup } from '../../../components/ui/Button'
 
 export const VerticalButtonGroupExample = () => (
-  <ButtonGroup mode="vertical">
-    <Button variant="primary">Save Changes</Button>
-    <Button variant="secondary">Cancel</Button>
+  <ButtonGroup orientation="vertical">
+    <Button variant="solid">Save Changes</Button>
+    <Button variant="outlined" intent="default">
+      Cancel
+    </Button>
   </ButtonGroup>
 )

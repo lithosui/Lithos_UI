@@ -3,6 +3,24 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { useToast, ToastProvider, ToastItem, type ToastCancelOptions } from '../../../components/ui/Toast'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'ToastProvider',
+  supportsRef: false,
+  renderComponent: (props) => (
+    <ToastProvider {...props}>
+      <div>Child content</div>
+    </ToastProvider>
+  ),
+  getPrimaryElement: () => document.querySelector('[role="region"]') as HTMLDivElement,
+  labelsCheck: {
+    override: { region: 'Alerts feed' },
+    assertPresent: () => {
+      expect(document.querySelector('[aria-label="Alerts feed"]')).toBeInTheDocument()
+    },
+  },
+})
 
 import { IconHeart } from '../../../components/ui/icons/IconHeart'
 
@@ -102,8 +120,8 @@ describe('Toast Component', () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
 
     render(
-      <ToastProvider duration={{ error: 8000, default: 3000 }}>
-        <TestComponent toastProps={{ title: 'ERROR!', message: 'Error toast', intent: 'error' }} />
+      <ToastProvider duration={{ danger: 8000, default: 3000 }}>
+        <TestComponent toastProps={{ title: 'ERROR!', message: 'Error toast', intent: 'danger' }} />
       </ToastProvider>
     )
 
@@ -171,7 +189,7 @@ describe('Toast Component', () => {
     render(
       <ToastProvider>
         <TestComponent toastProps={{ title: 'Standard!', message: 'Standard status', intent: 'info' }} />
-        <TestComponent toastProps={{ title: 'Critical!', message: 'Critical alert', intent: 'error' }} />
+        <TestComponent toastProps={{ title: 'Critical!', message: 'Critical alert', intent: 'danger' }} />
       </ToastProvider>
     )
 
@@ -193,7 +211,7 @@ describe('Toast Component', () => {
 
     render(
       <ToastProvider>
-        <TestComponent toastProps={{ title: 'Error!', message: 'Error occurred', intent: 'error' }} />
+        <TestComponent toastProps={{ title: 'Error!', message: 'Error occurred', intent: 'danger' }} />
       </ToastProvider>
     )
 

@@ -53,7 +53,7 @@ export const TextareaGroupExample = () => {
                 onChange={(event) => setAttachment(event.target.files?.[0] ?? null)}
               />
               <Button
-                variant="text"
+                variant="plain"
                 aria-label="Attach file"
                 title="Attach file"
                 onClick={() => fileInput.current?.click()}
@@ -61,7 +61,7 @@ export const TextareaGroupExample = () => {
                 <FiPaperclip size={16} strokeWidth={2} aria-hidden="true" />
               </Button>
               <Button
-                variant="text"
+                variant="plain"
                 aria-label="Insert emoji"
                 title="Insert emoji"
                 aria-expanded={showEmoji}
@@ -80,7 +80,7 @@ export const TextareaGroupExample = () => {
               {['😀', '👍', '❤️', '🎉'].map((emoji) => (
                 <Button
                   key={emoji}
-                  variant="text"
+                  variant="plain"
                   aria-label={`Insert ${emoji}`}
                   className="mr-2"
                   onClick={() => {
@@ -105,7 +105,7 @@ export const TextareaGroupExample = () => {
             <div className="flex items-center justify-between px-3 pb-3 text-sm">
               <span className="min-w-0 break-all">Attached locally: {attachment.name}</span>
               <Button
-                variant="text"
+                variant="plain"
                 aria-label="Remove attachment"
                 className="ml-2"
                 onClick={() => {

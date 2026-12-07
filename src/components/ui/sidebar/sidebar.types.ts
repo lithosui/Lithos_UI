@@ -6,9 +6,16 @@
 import type { ReactNode, ElementType, Dispatch, SetStateAction } from 'react'
 import type { LithosClass } from '../../../utils/cn'
 import type { ButtonProps } from '../Button'
-import type { AsChildProps, LithosElementProps } from '../../../core/types'
+import type { AsChildProps, LithosElementProps, OverlayProps, PartialLabels } from '../../../core/types'
 import type { TooltipProps } from '../Tooltip'
 import type { TypographyVariants, TypographyProps } from '../Typography'
+
+/** Overridable UI and screen-reader labels for `Sidebar`. */
+export interface SidebarLabels {
+  resizeHandle: string
+  expand: string
+  collapse: string
+}
 
 /**
  * Defines the behavior mode of the sidebar.
@@ -46,15 +53,9 @@ export type SidebarPlacement = 'left' | 'right'
 /**
  * Props for the root `Sidebar` provider wrapper.
  */
-export interface SidebarProps extends LithosElementProps<'div'> {
-  /** Controls whether the mini sidebar is expanded. */
-  open?: boolean
-
+export interface SidebarProps extends LithosElementProps<'div'>, OverlayProps {
   /** Initial expansion state when used in uncontrolled mode. Default: `true`. */
   defaultOpen?: boolean
-
-  /** State updater callback for `open`. */
-  setOpen?: SidebarSetOpen
 
   /** Layout mode of the sidebar. Default: `'permanent'`. */
   mode?: SidebarMode
@@ -77,6 +78,9 @@ export interface SidebarProps extends LithosElementProps<'div'> {
    * @default [64, 128, 224]
    */
   breakpoints?: number[]
+
+  /** Overridable UI and accessibility strings. */
+  labels?: PartialLabels<SidebarLabels> | undefined
 }
 
 /**

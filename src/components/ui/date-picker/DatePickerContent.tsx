@@ -28,6 +28,8 @@ export const DatePickerContent = ({
     locale,
     minDate,
     maxDate,
+    size,
+    labels,
   } = useDatePickerContext()
 
   const ref = useMergeRefs([floatingRef, propRef])
@@ -39,11 +41,16 @@ export const DatePickerContent = ({
   if (!isMounted) return null
 
   const calendarProps: CalendarProps = {
+    size,
     mode,
     value: value as CalendarValue,
-    onChange: (next) => setValue(next as CalendarValue),
+    onValueChange: (next) => setValue(next as CalendarValue),
     bordered: false,
     className: 'w-full',
+    labels: {
+      previousMonth: labels.previousMonth,
+      nextMonth: labels.nextMonth,
+    },
     ...(locale !== undefined && { locale }),
     ...(minDate !== undefined && { minDate }),
     ...(maxDate !== undefined && { maxDate }),
@@ -55,7 +62,7 @@ export const DatePickerContent = ({
         ref={ref}
         style={{ ...floatingStyles, ...style }}
         data-status={status}
-        aria-label="Choose date"
+        aria-label={labels.chooseDate}
         className={cn(
           'z-(--lithos-z-popover) inline-block border-2 border-(--lithos-border) bg-(--lithos-surface) p-3 shadow-[4px_4px_0_0_var(--lithos-shadow)] text-(--lithos-text) outline-none rounded-(--lithos-radius) w-fit max-w-[calc(100vw-1rem)] overflow-x-auto',
           className

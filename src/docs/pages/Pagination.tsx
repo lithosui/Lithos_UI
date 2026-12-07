@@ -55,7 +55,7 @@ export const PaginationDoc = () => (
         description={
           <>
             Pass the total number of pages directly to <Code text="count" /> (for example, <Code text="count={12}" />
-            ). Control the displayed records with a one-based <Code text="page" /> and <Code text="onPageChange" />.
+            ). Control the displayed records with a one-based <Code text="value" /> and <Code text="onValueChange" />.
             Page groups keep a single ellipsis in the middle, such as <Code text="1 2 ··· 5 6" />. The current page
             group moves as you navigate. Double chevrons jump to the first or last page; single chevrons move one page
             at a time.

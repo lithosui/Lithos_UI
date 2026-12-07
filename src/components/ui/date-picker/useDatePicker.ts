@@ -10,8 +10,27 @@ import {
   useRole,
   useInteractions,
 } from '@floating-ui/react'
-import type { UseDatePickerOptions, DatePickerContextValue, DatePickerValue } from './date-picker.types'
+import type {
+  UseDatePickerOptions,
+  DatePickerContextValue,
+  DatePickerLabels,
+  DatePickerValue,
+} from './date-picker.types'
 import type { DateRange } from '../calendar/calendar.types'
+
+export const DEFAULT_DATE_PICKER_LABELS: DatePickerLabels = {
+  placeholder: 'DD/MM/YYYY',
+  rangePlaceholder: 'DD/MM/YYYY - DD/MM/YYYY',
+  from: 'From',
+  to: 'To',
+  apply: 'Apply',
+  cancel: 'Cancel',
+  clearDate: 'Clear date',
+  openCalendar: 'Open calendar',
+  chooseDate: 'Choose date',
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+}
 
 export const DatePickerContext = createContext<DatePickerContextValue | null>(null)
 
@@ -27,7 +46,7 @@ export const useDatePicker = ({
   mode = 'single',
   value: controlledValue,
   defaultValue,
-  onChange,
+  onValueChange,
   open: controlledOpen,
   defaultOpen = false,
   onOpenChange,
@@ -62,7 +81,7 @@ export const useDatePicker = ({
       if (!isValueControlled) {
         setLocalValue(nextValue)
       }
-      onChange?.(nextValue)
+      onValueChange?.(nextValue)
 
       if (shouldCloseOnSelect) {
         if (mode === 'single' && nextValue !== null) {
@@ -75,7 +94,7 @@ export const useDatePicker = ({
         }
       }
     },
-    [isValueControlled, onChange, shouldCloseOnSelect, mode, setOpen]
+    [isValueControlled, onValueChange, shouldCloseOnSelect, mode, setOpen]
   )
 
   const floating = useFloating({
@@ -109,6 +128,9 @@ export const useDatePicker = ({
       getReferenceProps: interactions.getReferenceProps,
       getFloatingProps: interactions.getFloatingProps,
       modal,
+      size: 'md',
+      variant: 'outlined',
+      labels: DEFAULT_DATE_PICKER_LABELS,
     }),
     [
       mode,

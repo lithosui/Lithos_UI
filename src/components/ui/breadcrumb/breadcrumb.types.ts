@@ -3,10 +3,18 @@
  * - Defines structured item payloads, element properties, and configuration variants for navigation paths.
  */
 import type { MouseEventHandler, ReactNode } from 'react'
-import type { LithosElementProps } from '../../../core/types'
+import type { LithosElementProps, LithosSize, PartialLabels } from '../../../core/types'
 
 /** Available Breadcrumb modes */
 export type BreadcrumbMode = 'default' | 'collapsible'
+
+/** Overridable UI and screen-reader labels for `Breadcrumb`. */
+export interface BreadcrumbLabels {
+  nav: string
+  expand: string
+  collapse: string
+  expandTitle: (count: number) => string
+}
 
 /**
  * Data payload structure defining an individual breadcrumb step item.
@@ -32,6 +40,12 @@ export interface BreadcrumbItemData {
  * Props for the root `Breadcrumb` navigation component.
  */
 export interface BreadcrumbProps extends LithosElementProps<'nav'> {
+  /** Scale step for breadcrumb items. @default 'md' */
+  size?: LithosSize | undefined
+
+  /** Overridable UI and screen-reader labels. */
+  labels?: PartialLabels<BreadcrumbLabels> | undefined
+
   /** Array of structured breadcrumb navigation items. */
   items?: BreadcrumbItemData[]
 
@@ -87,6 +101,9 @@ export interface BreadcrumbEllipsisProps extends LithosElementProps<'button'> {
 
   /** Indicates whether the collapsed section is currently expanded. */
   isExpanded?: boolean
+
+  /** Overridable expand/collapse labels. */
+  labels?: PartialLabels<Pick<BreadcrumbLabels, 'expand' | 'collapse'>> | undefined
 }
 
 /**

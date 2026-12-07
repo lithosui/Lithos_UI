@@ -10,6 +10,23 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../../../components/ui/Breadcrumb'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLElement>({
+  name: 'Breadcrumb',
+  renderComponent: (props) => (
+    <Breadcrumb
+      items={[{ label: 'Home', href: '/' }, { label: 'Products', href: '/products' }, { label: 'Current' }]}
+      {...props}
+    />
+  ),
+  labelsCheck: {
+    override: { nav: 'Trail navigation' },
+    assertPresent: (container) => {
+      expect(container.querySelector('nav[aria-label="Trail navigation"]')).toBeInTheDocument()
+    },
+  },
+})
 
 describe('Breadcrumb', () => {
   it('renders breadcrumb items', () => {

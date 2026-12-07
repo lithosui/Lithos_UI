@@ -4,13 +4,16 @@
  * - Cell padding controls density without CSS gap; interactive behavior is composed with shared controls.
  */
 import { cn } from '../../utils/cn'
-import type { LithosElementProps } from '../../core/types'
+import type { LithosElementProps, LithosSize, LithosVariant } from '../../core/types'
 
 /** Size density scale variant controlling cell padding metrics. */
-export type TableSize = 'sm' | 'md' | 'lg'
+export type TableSize = LithosSize
 
-/** Visual header color theme variant mapping. */
-export type TableHeaderVariant = 'default' | 'accent'
+/** Structural visual shell variant supported by `Table`. */
+export type TableVariant = Extract<LithosVariant, 'outlined' | 'plain'>
+
+/** Semantic color intent mapping for `TableHeader`. */
+export type TableHeaderIntent = 'default' | 'accent'
 
 /** Defines the set of cells associated with a header cell for accessibility. */
 export type TableHeadScope = 'col' | 'row' | 'colgroup' | 'rowgroup'
@@ -37,6 +40,12 @@ export interface TableProps extends TableElementProps<'table'> {
   size?: TableSize
 
   /**
+   * Structural cell border style variant.
+   * @default 'outlined'
+   */
+  variant?: TableVariant
+
+  /**
    * Applies alternating background striping styles to table body rows.
    * @default false
    */
@@ -58,10 +67,10 @@ export interface TableProps extends TableElementProps<'table'> {
 /** Props configuration interface for the `TableHeader` component. */
 export interface TableHeaderProps extends TableElementProps<'thead'> {
   /**
-   * Visual header color theme variant mapping.
+   * Semantic header color intent mapping.
    * @default 'default'
    */
-  variant?: TableHeaderVariant
+  intent?: TableHeaderIntent
 }
 
 /** Props configuration interface for the `TableBody` component. */
@@ -121,6 +130,7 @@ export const TableContainer = ({ className, ...props }: TableContainerProps) => 
  */
 export const Table = ({
   size = 'md',
+  variant = 'outlined',
   striped = false,
   hoverable = false,
   stickyHeader = false,
@@ -134,6 +144,7 @@ export const Table = ({
       size === 'sm' && '[--table-cell-x:0.75rem] [--table-cell-y:0.5rem]',
       size === 'md' && '[--table-cell-x:1rem] [--table-cell-y:0.75rem]',
       size === 'lg' && '[--table-cell-x:1.25rem] [--table-cell-y:1rem]',
+      variant === 'plain' && '[&_td]:border-b-0 [&_th]:border-b [&_th]:border-(--lithos-border)/20',
       striped &&
         '[&>tbody>tr:nth-child(odd):not([data-state=selected])]:bg-[color-mix(in_srgb,var(--lithos-text)_5%,var(--lithos-surface))]',
       hoverable &&
@@ -148,14 +159,14 @@ export const Table = ({
 /**
  * Table header group section component (`<thead>`).
  *
- * @param props - Header properties including color theme variants and custom classes. - {@link TableHeaderProps}
+ * @param props - Header properties including semantic color intents and custom classes. - {@link TableHeaderProps}
  * @returns Native thead element.
  */
-export const TableHeader = ({ variant = 'default', className, ...props }: TableHeaderProps) => (
+export const TableHeader = ({ intent = 'default', className, ...props }: TableHeaderProps) => (
   <thead
     data-slot="table-header"
     className={cn(
-      variant === 'accent'
+      intent === 'accent'
         ? 'bg-(--lithos-accent) text-(--lithos-accent-text)'
         : 'bg-(--lithos-text) text-(--lithos-bg)',
       className

@@ -2,12 +2,19 @@ import type { PropItem } from '../../components/ui/PropsTable'
 
 export const sliderPropsData: PropItem[] = [
   {
-    name: 'mode',
-    type: 'SliderMode',
-    typeDefinition: "type SliderMode = 'horizontal' | 'vertical'",
+    name: 'orientation',
+    type: 'LithosOrientation',
+    typeDefinition: "type LithosOrientation = 'horizontal' | 'vertical'",
     defaultValue: '"horizontal"',
     description:
-      'Layout behavior: horizontal or vertical axis. Vertical values increase from bottom to top; customize height with className or style.',
+      'Layout axis: horizontal or vertical. Vertical values increase from bottom to top; customize height with className or style.',
+  },
+  {
+    name: 'variant',
+    type: 'SliderVariant',
+    typeDefinition: "type SliderVariant = 'solid' | 'outlined'",
+    defaultValue: '"solid"',
+    description: 'Structural surface shell for the slider track and thumb.',
   },
   {
     name: 'shape',

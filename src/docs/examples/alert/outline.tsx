@@ -11,7 +11,7 @@ export const OutlineAlertsExample = () => (
     <Alert className="mb-4" size="lg" intent="warning" variant="outlined" title="Warning">
       Load tolerance nearing limit.
     </Alert>
-    <Alert className="mb-4" size="lg" intent="error" variant="outlined" title="Error">
+    <Alert className="mb-4" size="lg" intent="danger" variant="outlined" title="Error">
       Integrity check failed.
     </Alert>
     <Alert className="mb-4" size="lg" intent="info" variant="outlined" title="Info">

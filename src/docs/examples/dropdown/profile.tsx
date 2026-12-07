@@ -12,7 +12,9 @@ import { Button } from '../../../components/ui/Button'
 export const ProfileDropdownExample = () => (
   <Dropdown placement="bottom-start">
     <DropdownTrigger asChild>
-      <Button variant="accent">My account</Button>
+      <Button variant="outlined" intent="accent">
+        My account
+      </Button>
     </DropdownTrigger>
     <DropdownContent className="w-56 p-1">
       <DropdownGroup label="Settings">

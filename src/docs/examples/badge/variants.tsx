@@ -12,7 +12,7 @@ export const BadgeVariantsExample = () => (
     <Badge className="mb-4" intent="warning">
       Warning
     </Badge>
-    <Badge className="mb-4" intent="error">
+    <Badge className="mb-4" intent="danger">
       Error
     </Badge>
     <Badge intent="info">Info</Badge>

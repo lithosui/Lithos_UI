@@ -9,7 +9,7 @@ export const ScrollableDialogExample = () => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open Terms</Button>
-      <Dialog open={open} onClose={onClose}>
+      <Dialog open={open} onOpenChange={setOpen}>
         <DialogHeader>
           <DialogTitle>Terms of Service</DialogTitle>
         </DialogHeader>

@@ -150,7 +150,7 @@ export const SliderDoc = () => (
     <DocExample
       id="mode"
       title="Mode"
-      description='Choose mode="horizontal" or mode="vertical". Focus the slider, then use Left/Right for horizontal controls or Up/Down for vertical controls. Vertical values increase from bottom to top.'
+      description='Choose orientation="horizontal" or orientation="vertical". Focus the slider, then use Left/Right for horizontal controls or Up/Down for vertical controls. Vertical values increase from bottom to top.'
     >
       <PreviewBlock
         githubUrl={githubUrl}
@@ -248,10 +248,11 @@ export const SliderDoc = () => (
     <DocSection>
       <DocHeading id="api">API Reference</DocHeading>
       <DocCallout>
-        <Code text="mode" /> selects horizontal or vertical layout. Use <Code text="size" />, <Code text="shape" />, and{' '}
-        <Code text="color" /> for their specific appearance settings. The native input <Code text="type" /> is fixed to{' '}
-        <Code text="range" />. Slider has no semantic status states, so it does not expose <Code text="intent" />.
-        Filled, distribution, and range examples compose the primitive; they are not <Code text="variant" /> values.
+        <Code text="orientation" /> selects horizontal or vertical layout. Use <Code text="size" />,{' '}
+        <Code text="shape" />, and <Code text="color" /> for their specific appearance settings. The native input{' '}
+        <Code text="type" /> is fixed to <Code text="range" />. Slider has no semantic status states, so it does not
+        expose <Code text="intent" />. Filled, distribution, and range examples compose the primitive; they are not{' '}
+        <Code text="variant" /> values.
       </DocCallout>
       <PropsAccordion title="Slider Props" data={sliderPropsData} />
     </DocSection>

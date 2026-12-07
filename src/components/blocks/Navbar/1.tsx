@@ -48,10 +48,10 @@ export const Navbar1 = ({ links = defaultLinks }: Navbar1Props = {}) => {
 
           {/* - Action block balances the brand block and keeps the header geometry stable. */}
           <div className="hidden items-center justify-end lg:flex lg:flex-1">
-            <Button variant="secondary" className="mr-3">
+            <Button variant="outlined" intent="default" className="mr-3">
               Log In
             </Button>
-            <Button variant="primary">Sign Up</Button>
+            <Button variant="solid">Sign Up</Button>
           </div>
 
           {/* - Mobile Action Toggle (Hamburger / X) */}
@@ -80,10 +80,10 @@ export const Navbar1 = ({ links = defaultLinks }: Navbar1Props = {}) => {
             </a>
           ))}
           <div className="mt-auto self-start flex flex-col w-full">
-            <Button variant="secondary" fullWidth className="mb-4">
+            <Button variant="outlined" intent="default" fullWidth className="mb-4">
               Log In
             </Button>
-            <Button variant="primary" fullWidth>
+            <Button variant="solid" fullWidth>
               Sign Up
             </Button>
           </div>

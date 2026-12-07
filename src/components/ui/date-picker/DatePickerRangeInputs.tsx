@@ -1,25 +1,19 @@
 import { useState, useEffect, useRef, type ChangeEvent } from 'react'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
 import { useDatePickerContext } from './useDatePicker'
 import { formatDateNumeric, formatDateInput, parseDateString, isDateInputInvalid } from './date-picker.utils'
 import { cn } from '../../../utils/cn'
 import { colors } from '../../../utils/colors'
-import type { LithosClass } from '../../../utils/cn'
+import type { DatePickerRangeInputsProps } from './date-picker.types'
 import type { DateRange } from '../calendar/calendar.types'
 
-export interface DatePickerRangeInputsProps {
-  fromLabel?: string | undefined
-  toLabel?: string | undefined
-  editable?: boolean | undefined
-  className?: LithosClass | undefined
-}
-
 export const DatePickerRangeInputs = ({
-  fromLabel = 'From',
-  toLabel = 'To',
+  labels: labelsProp,
   editable = true,
   className,
 }: DatePickerRangeInputsProps) => {
-  const { value, setValue } = useDatePickerContext()
+  const { value, setValue, labels: contextLabels } = useDatePickerContext()
+  const { from: fromLabel, to: toLabel } = mergeLabels({ from: contextLabels.from, to: contextLabels.to }, labelsProp)
   const range = value && typeof value === 'object' && 'from' in value ? (value as DateRange) : { from: null, to: null }
 
   const [fromText, setFromText] = useState(() => formatDateNumeric(range.from))
@@ -120,7 +114,7 @@ export const DatePickerRangeInputs = ({
     <div className={cn('flex flex-row items-center w-full max-w-[500px] mb-3', className)}>
       <div className="flex-1 min-w-0 mr-3 sm:mr-4">
         <label
-          style={fromYearInvalid ? { color: colors.error } : undefined}
+          style={fromYearInvalid ? { color: colors.danger } : undefined}
           className={cn(
             'block text-xs font-mono font-bold mb-1 transition-colors',
             fromYearInvalid ? 'text-red-500' : 'opacity-80 text-(--lithos-text)'
@@ -129,7 +123,7 @@ export const DatePickerRangeInputs = ({
           {fromLabel}
         </label>
         <div
-          style={fromYearInvalid ? { borderColor: colors.error } : undefined}
+          style={fromYearInvalid ? { borderColor: colors.danger } : undefined}
           className={cn(
             'relative flex items-center w-full rounded-(--lithos-radius) bg-(--lithos-surface) border-2 transition overflow-hidden',
             fromYearInvalid
@@ -162,7 +156,7 @@ export const DatePickerRangeInputs = ({
 
       <div className="flex-1 min-w-0">
         <label
-          style={toYearInvalid ? { color: colors.error } : undefined}
+          style={toYearInvalid ? { color: colors.danger } : undefined}
           className={cn(
             'block text-xs font-mono font-bold mb-1 transition-colors',
             toYearInvalid ? 'text-red-500' : 'opacity-80 text-(--lithos-text)'
@@ -171,7 +165,7 @@ export const DatePickerRangeInputs = ({
           {toLabel}
         </label>
         <div
-          style={toYearInvalid ? { borderColor: colors.error } : undefined}
+          style={toYearInvalid ? { borderColor: colors.danger } : undefined}
           className={cn(
             'relative flex items-center w-full rounded-(--lithos-radius) bg-(--lithos-surface) border-2 transition overflow-hidden',
             toYearInvalid

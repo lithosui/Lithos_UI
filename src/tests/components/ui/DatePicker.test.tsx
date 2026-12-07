@@ -3,6 +3,19 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { DatePicker, DateField } from '../../../components/ui/DatePicker'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'DatePicker',
+  renderComponent: (props) => <DatePicker {...props} />,
+  labelsCheck: {
+    override: { openCalendar: 'Toggle picker', placeholder: 'MM/DD/YYYY' },
+    assertPresent: (container) => {
+      expect(container.querySelector('[aria-label="Toggle picker"]')).toBeInTheDocument()
+      expect(container.querySelector('input')?.getAttribute('placeholder')).toBe('MM/DD/YYYY')
+    },
+  },
+})
 
 describe('DatePicker Component - Single & Toggle', () => {
   const BASE_MONTH = new Date(2026, 7, 1)
@@ -71,7 +84,7 @@ describe('DatePicker Component - Single & Toggle', () => {
   it('allows direct typing in the input and updates value', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DatePicker defaultMonth={BASE_MONTH} onChange={onChange} />)
+    render(<DatePicker defaultMonth={BASE_MONTH} onValueChange={onChange} />)
 
     const input = screen.getByRole('textbox')
     await user.type(input, '15/08/2026')
@@ -88,7 +101,7 @@ describe('DatePicker Component - Single & Toggle', () => {
   it('clearing input text sets value to null', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DatePicker value={new Date(2026, 7, 15)} onChange={onChange} locale="en-US" />)
+    render(<DatePicker value={new Date(2026, 7, 15)} onValueChange={onChange} locale="en-US" />)
 
     const input = screen.getByRole('textbox')
     await user.clear(input)
@@ -99,7 +112,7 @@ describe('DatePicker Component - Single & Toggle', () => {
   it('supports typing and deleting character by character in DatePickerInput', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DatePicker onChange={onChange} />)
+    render(<DatePicker onValueChange={onChange} />)
 
     const input = screen.getByRole('textbox')
     await user.type(input, '25')
@@ -120,7 +133,7 @@ describe('DatePicker Component - Single & Toggle', () => {
   it('selects a date and closes popover in single mode with DD/MM/YYYY format', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DatePicker defaultMonth={BASE_MONTH} locale="en-US" onChange={onChange} />)
+    render(<DatePicker defaultMonth={BASE_MONTH} locale="en-US" onValueChange={onChange} />)
 
     const trigger = screen.getByRole('button', { name: /Open calendar/i })
     await user.click(trigger)
@@ -199,7 +212,7 @@ describe('DatePicker Component - Range, Clear & Presets', () => {
   it('handles date range selection and auto-closes on completion', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DatePicker mode="range" defaultMonth={BASE_MONTH} locale="en-US" onChange={onChange} />)
+    render(<DatePicker mode="range" defaultMonth={BASE_MONTH} locale="en-US" onValueChange={onChange} />)
 
     const trigger = screen.getByRole('button', { name: /Open calendar/i })
     await user.click(trigger)
@@ -221,7 +234,7 @@ describe('DatePicker Component - Range, Clear & Presets', () => {
   it('clears selected date when clear button is clicked', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DatePicker value={new Date(2026, 7, 15)} clearable onChange={onChange} locale="en-US" />)
+    render(<DatePicker value={new Date(2026, 7, 15)} clearable onValueChange={onChange} locale="en-US" />)
 
     const clearBtn = screen.getByRole('button', { name: /Clear date/i })
     await user.click(clearBtn)
@@ -232,7 +245,7 @@ describe('DatePicker Component - Range, Clear & Presets', () => {
   it('renders and applies quick presets', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DatePicker showPresets defaultMonth={BASE_MONTH} onChange={onChange} locale="en-US" />)
+    render(<DatePicker showPresets defaultMonth={BASE_MONTH} onValueChange={onChange} locale="en-US" />)
 
     const trigger = screen.getByRole('button', { name: /Open calendar/i })
     await user.click(trigger)
@@ -301,7 +314,7 @@ describe('DatePicker Component - Dual Month Range Variant', () => {
 
     render(
       <DatePicker
-        variant="dual"
+        display="dual"
         value={{ from: fromDate, to: fromDate }}
         onApply={onApply}
         onCancel={onCancel}
@@ -335,7 +348,7 @@ describe('DatePicker Component - Dual Month Range Variant', () => {
     const fromDate = new Date(2026, 9, 25)
     const toDate = new Date(2026, 9, 30)
 
-    render(<DatePicker variant="dual" value={{ from: fromDate, to: toDate }} onChange={onChange} locale="en-US" />)
+    render(<DatePicker display="dual" value={{ from: fromDate, to: toDate }} onValueChange={onChange} locale="en-US" />)
 
     const trigger = screen.getByRole('button', { name: /Open calendar/i })
     await user.click(trigger)
@@ -352,7 +365,7 @@ describe('DatePicker Component - Dual Month Range Variant', () => {
     const fromDate = new Date(2026, 9, 25)
     const toDate = new Date(2026, 9, 30)
 
-    render(<DatePicker variant="dual" value={{ from: fromDate, to: toDate }} onChange={onChange} locale="en-US" />)
+    render(<DatePicker display="dual" value={{ from: fromDate, to: toDate }} onValueChange={onChange} locale="en-US" />)
 
     const trigger = screen.getByRole('button', { name: /Open calendar/i })
     await user.click(trigger)
@@ -369,7 +382,7 @@ describe('DatePicker Component - Dual Month Range Variant', () => {
     const fromDate = new Date(2026, 9, 25)
     const toDate = new Date(2026, 9, 30)
 
-    render(<DatePicker variant="dual" value={{ from: fromDate, to: toDate }} onChange={onChange} locale="en-US" />)
+    render(<DatePicker display="dual" value={{ from: fromDate, to: toDate }} onValueChange={onChange} locale="en-US" />)
 
     const trigger = screen.getByRole('button', { name: /Open calendar/i })
     await user.click(trigger)
@@ -399,7 +412,7 @@ describe('DateField Component', () => {
   it('allows direct typing in DateField and updates value', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DateField label="Controlled picker" onChange={onChange} />)
+    render(<DateField label="Controlled picker" onValueChange={onChange} />)
 
     const input = screen.getByRole('textbox')
     await user.type(input, '25/10/2026')
@@ -416,7 +429,7 @@ describe('DateField Component', () => {
   it('supports typing and deleting character by character in DateField', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DateField label="Controlled picker" onChange={onChange} />)
+    render(<DateField label="Controlled picker" onValueChange={onChange} />)
 
     const input = screen.getByRole('textbox')
     await user.type(input, '25')
@@ -450,7 +463,7 @@ describe('DateField Component', () => {
   it('updates input immediately when date is clicked in calendar', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
-    render(<DateField label="Controlled picker" onChange={onChange} />)
+    render(<DateField label="Controlled picker" onValueChange={onChange} />)
 
     const trigger = screen.getByRole('button', { name: /Open calendar/i })
     await user.click(trigger)

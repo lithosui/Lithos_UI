@@ -27,7 +27,9 @@ import type { PopoverOptions, PopoverReturn, PopoverContextType } from './popove
  * @returns Popover return state and interaction handlers object.
  */
 export const usePopover = ({
-  initialOpen = false,
+  defaultOpen = false,
+  size: popoverSize = 'md',
+  variant: popoverVariant = 'outlined',
   placement = 'bottom-start',
   modal,
   open: controlledOpen,
@@ -41,7 +43,7 @@ export const usePopover = ({
   matchTriggerWidth = true,
   middlewares,
 }: PopoverOptions = {}): PopoverReturn => {
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(initialOpen)
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const labelId = useId()
   const descriptionId = useId()
 
@@ -112,8 +114,10 @@ export const usePopover = ({
       modal,
       labelId,
       descriptionId,
+      size: popoverSize,
+      variant: popoverVariant,
     }),
-    [open, setOpen, interactions, data, modal, labelId, descriptionId]
+    [open, setOpen, interactions, data, modal, labelId, descriptionId, popoverSize, popoverVariant]
   )
 }
 

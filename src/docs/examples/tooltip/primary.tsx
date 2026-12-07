@@ -5,10 +5,10 @@ export const PrimaryExample = () => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="primary">Primary</Button>
+        <Button variant="solid">Primary</Button>
       </TooltipTrigger>
-      <TooltipContent variant="primary">
-        <p>Primary variant</p>
+      <TooltipContent variant="solid" intent="accent">
+        <p>Accent solid variant</p>
       </TooltipContent>
     </Tooltip>
   )

@@ -2,10 +2,29 @@ import type { PropItem } from '../../components/ui/PropsTable'
 
 export const popoverPropsData: PropItem[] = [
   {
-    name: 'initialOpen',
+    name: 'defaultOpen',
     type: 'boolean',
     defaultValue: 'false',
     description: 'The initial open state of the popover in uncontrolled mode.',
+  },
+  {
+    name: 'size',
+    type: 'LithosSize',
+    typeDefinition: "type LithosSize = 'sm' | 'md' | 'lg'",
+    defaultValue: "'md'",
+    description: 'Scale density for the popover panel.',
+  },
+  {
+    name: 'variant',
+    type: 'PopoverVariant',
+    typeDefinition: "type PopoverVariant = 'solid' | 'outlined'",
+    defaultValue: "'outlined'",
+    description: 'Structural surface shell variant.',
+  },
+  {
+    name: 'trigger',
+    type: 'ReactNode',
+    description: 'Shorthand trigger element for turnkey rendering without PopoverTrigger.',
   },
   {
     name: 'placement',

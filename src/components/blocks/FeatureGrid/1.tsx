@@ -40,7 +40,13 @@ const FeatureGrid1 = () => {
 
         <div className="mt-20 -m-4 flex flex-wrap justify-center">
           {features.map((feature) => (
-            <Card key={feature.title} variant="accent" interactive className="group m-4 w-full sm:w-[calc(50%-2rem)]">
+            <Card
+              key={feature.title}
+              variant="outlined"
+              intent="accent"
+              interactive
+              className="group m-4 w-full sm:w-[calc(50%-2rem)]"
+            >
               <CardContent className="flex flex-col h-full">
                 <div
                   className="flex h-14 w-14 items-center justify-center border-2 border-(--lithos-border) bg-(--lithos-accent) text-3xl text-(--lithos-accent-text) group-hover:bg-(--lithos-text) group-hover:text-(--lithos-surface) transition-colors duration-300"

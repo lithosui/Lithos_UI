@@ -4,13 +4,35 @@ const spacingDef = "type CardSpacing = 'sm' | 'md' | 'lg'"
 
 export const cardPropsData: PropItem[] = [
   {
+    name: 'size',
+    type: 'LithosSize',
+    typeDefinition: spacingDef,
+    defaultValue: "'md'",
+    required: false,
+    description: 'Internal padding scale propagated to CardContent and CardFooter.',
+  },
+  {
     name: 'variant',
     type: 'CardVariants',
-    typeDefinition: "type CardVariants = 'default' | 'accent' | 'image' | 'solid'",
+    typeDefinition: "type CardVariants = 'solid' | 'outlined' | 'soft' | 'plain'",
+    defaultValue: "'outlined'",
+    required: false,
+    description: 'Structural surface shell variant.',
+  },
+  {
+    name: 'intent',
+    type: 'CardIntent',
+    typeDefinition: "type CardIntent = 'default' | 'accent'",
     defaultValue: "'default'",
     required: false,
-    description:
-      'Visual treatment. image drops padding/background for edge-to-edge media; solid permanently fills with the theme accent color.',
+    description: 'Semantic tone accent.',
+  },
+  {
+    name: 'imageOverlay',
+    type: 'boolean',
+    defaultValue: 'false',
+    required: false,
+    description: 'Enables overlay layout for full-bleed CardImage backgrounds.',
   },
   {
     name: 'interactive',

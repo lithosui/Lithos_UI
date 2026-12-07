@@ -66,7 +66,7 @@ export const CodeViewer = ({
         toast.addToast({
           title: 'ERROR',
           message: 'Failed to copy code to clipboard',
-          intent: 'error',
+          intent: 'danger',
         })
       }
     }
@@ -92,7 +92,7 @@ export const CodeViewer = ({
         toast.addToast({
           title: 'ERROR',
           message: 'Failed to copy command to clipboard',
-          intent: 'error',
+          intent: 'danger',
         })
       }
     }
@@ -139,7 +139,8 @@ export const CodeViewer = ({
 
         <Button
           onClick={handleCopy}
-          variant="secondary"
+          variant="outlined"
+          intent="default"
           className="hover:bg-(--lithos-accent) hover:text-(--lithos-accent-text) z-10"
           aria-label="Copy code"
           title="Copy code"

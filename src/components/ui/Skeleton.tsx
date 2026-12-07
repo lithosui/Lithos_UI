@@ -5,7 +5,7 @@
  */
 import type { CSSProperties } from 'react'
 import { cn } from '../../utils/cn'
-import type { LithosElementProps } from '../../core/types'
+import type { IntentProps, LithosElementProps, LithosIntent } from '../../core/types'
 
 /** Animation behavior configurations for skeleton loaders. */
 export type SkeletonAnimation = boolean | 'shimmer' | 'pulse'
@@ -13,11 +13,12 @@ export type SkeletonAnimation = boolean | 'shimmer' | 'pulse'
 /** Structural shape variant styles supported by skeleton components. */
 export type SkeletonVariant = 'text' | 'rectangular' | 'rounded' | 'circular'
 
-/** Color tone themes supported by skeleton components. */
-export type SkeletonTone = 'neutral' | 'accent'
+/** Semantic tone supported by skeleton components. */
+export type SkeletonIntent = Extract<LithosIntent, 'default' | 'accent'>
 
 /** Props configuration interface for the root `Skeleton` component. */
-export interface SkeletonProps extends Omit<LithosElementProps<'span'>, 'children' | 'dangerouslySetInnerHTML'> {
+export interface SkeletonProps
+  extends Omit<LithosElementProps<'span'>, 'children' | 'dangerouslySetInnerHTML'>, IntentProps<SkeletonIntent> {
   /** Children are explicitly disallowed for skeleton placeholders. */
   children?: never
 
@@ -25,25 +26,19 @@ export interface SkeletonProps extends Omit<LithosElementProps<'span'>, 'childre
    * Structural shape variant style.
    * @default 'text'
    */
-  variant?: SkeletonVariant
+  variant?: SkeletonVariant | undefined
 
   /**
    * Animation behavior type or boolean toggle.
    * @default true
    */
-  animation?: SkeletonAnimation
+  animation?: SkeletonAnimation | undefined
 
   /**
    * Disables animations when user system preferences request reduced motion.
-   * @default false
+   * @default true
    */
-  respectReducedMotion?: boolean
-
-  /**
-   * Semantic color tone theme category.
-   * @default 'neutral'
-   */
-  tone?: SkeletonTone
+  respectReducedMotion?: boolean | undefined
 
   /** Custom width dimension style property. */
   width?: CSSProperties['width']
@@ -53,7 +48,8 @@ export interface SkeletonProps extends Omit<LithosElementProps<'span'>, 'childre
 }
 
 /** Props configuration interface for the `SkeletonText` component. */
-export interface SkeletonTextProps extends Omit<LithosElementProps<'div'>, 'children' | 'dangerouslySetInnerHTML'> {
+export interface SkeletonTextProps
+  extends Omit<LithosElementProps<'div'>, 'children' | 'dangerouslySetInnerHTML'>, IntentProps<SkeletonIntent> {
   /** Children are explicitly disallowed for skeleton text blocks. */
   children?: never
 
@@ -61,7 +57,7 @@ export interface SkeletonTextProps extends Omit<LithosElementProps<'div'>, 'chil
    * Total number of placeholder text lines to render.
    * @default 3
    */
-  lines?: number
+  lines?: number | undefined
 
   /**
    * Width dimension style applied specifically to the final text line.
@@ -73,19 +69,13 @@ export interface SkeletonTextProps extends Omit<LithosElementProps<'div'>, 'chil
    * Animation behavior type or boolean toggle.
    * @default true
    */
-  animation?: SkeletonAnimation
+  animation?: SkeletonAnimation | undefined
 
   /**
    * Disables animations when user system preferences request reduced motion.
-   * @default false
+   * @default true
    */
-  respectReducedMotion?: boolean
-
-  /**
-   * Semantic color tone theme category.
-   * @default 'neutral'
-   */
-  tone?: SkeletonTone
+  respectReducedMotion?: boolean | undefined
 }
 
 const variants: Record<SkeletonVariant, string> = {
@@ -95,8 +85,8 @@ const variants: Record<SkeletonVariant, string> = {
   circular: 'w-12 h-auto aspect-square shrink-0 rounded-full',
 }
 
-const tones: Record<SkeletonTone, string> = {
-  neutral: 'bg-[color-mix(in_srgb,var(--lithos-text)_12%,var(--lithos-surface))]',
+const intents: Record<SkeletonIntent, string> = {
+  default: 'bg-[color-mix(in_srgb,var(--lithos-text)_12%,var(--lithos-surface))]',
   accent: 'bg-[color-mix(in_srgb,var(--lithos-accent)_28%,var(--lithos-surface))]',
 }
 
@@ -109,14 +99,14 @@ const animations: Record<Exclude<SkeletonAnimation, boolean>, string> = {
 /**
  * Skeleton placeholder primitive component rendering animated loading shapes with neo-brutalist styling.
  *
- * @param props - Skeleton properties including variants, animations, tones, widths, and heights. - {@link SkeletonProps}
+ * @param props - Skeleton properties including variants, animations, intents, widths, and heights. - {@link SkeletonProps}
  * @returns Skeleton span element.
  */
 export const Skeleton = ({
   variant = 'text',
   animation = true,
-  respectReducedMotion = false,
-  tone = 'neutral',
+  respectReducedMotion = true,
+  intent = 'default',
   width,
   height,
   className,
@@ -128,7 +118,7 @@ export const Skeleton = ({
     className={cn(
       'block overflow-hidden box-border min-w-0 max-w-full border-2 border-(--lithos-border) shadow-[2px_2px_0_var(--lithos-shadow)] pointer-events-none select-none',
       variants[variant],
-      tones[tone],
+      intents[intent],
       animation ? animations[animation === true ? 'shimmer' : animation] : 'animate-none',
       respectReducedMotion && 'motion-reduce:animate-none',
       respectReducedMotion && (animation === true || animation === 'shimmer') && 'motion-reduce:[mask-image:none]',
@@ -138,7 +128,7 @@ export const Skeleton = ({
     style={{ width, height, ...style }}
     data-variant={variant}
     data-animation={animation === true ? 'shimmer' : animation || 'none'}
-    data-tone={tone}
+    data-intent={intent}
     aria-hidden="true"
     inert
   />
@@ -147,15 +137,15 @@ export const Skeleton = ({
 /**
  * SkeletonText layout component rendering multi-line paragraph loading placeholders with custom line counts and trailing widths.
  *
- * @param props - Skeleton text properties including line quantities, last line widths, tones, and animations. - {@link SkeletonTextProps}
+ * @param props - Skeleton text properties including line quantities, last line widths, intents, and animations. - {@link SkeletonTextProps}
  * @returns Skeleton text container div element.
  */
 export const SkeletonText = ({
   lines = 3,
   lastLineWidth = '65%',
   animation = true,
-  respectReducedMotion = false,
-  tone = 'neutral',
+  respectReducedMotion = true,
+  intent = 'default',
   className,
   ...props
 }: SkeletonTextProps) => {
@@ -168,7 +158,7 @@ export const SkeletonText = ({
           key={index}
           animation={animation}
           respectReducedMotion={respectReducedMotion}
-          tone={tone}
+          intent={intent}
           width={count > 1 && index === count - 1 ? lastLineWidth : undefined}
         />
       ))}

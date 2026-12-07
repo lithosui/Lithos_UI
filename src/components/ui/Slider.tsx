@@ -7,7 +7,16 @@
  * - Exception to lithos-click: translating a range input would move its hit target
  *   during a drag. Only the thumb shadow changes on interaction instead.
  */
-import type { LithosElementProps } from '../../core/types'
+import type {
+  ControllableProps,
+  HexColorProps,
+  LithosElementProps,
+  LithosOrientation,
+  LithosSize,
+  LithosVariant,
+  SizeProps,
+  VariantProps,
+} from '../../core/types'
 import { cn } from '../../utils/cn'
 import { getContrastText } from '../../utils/yiq'
 
@@ -15,39 +24,38 @@ import { getContrastText } from '../../utils/yiq'
 export type SliderStep = number | 'any'
 
 /** Visual scale preset for the slider thumb. */
-export type SliderSize = 'sm' | 'md' | 'lg'
+export type SliderSize = LithosSize
+
+/** Visual surface shell for the slider thumb. */
+export type SliderVariant = Extract<LithosVariant, 'solid' | 'outlined'>
 
 /** Orientation axis of the slider. */
-export type SliderMode = 'horizontal' | 'vertical'
+export type SliderOrientation = LithosOrientation
 
 /** Corner geometry for the slider track and thumb. */
 export type SliderShape = 'square' | 'round'
 
 /** Props for a single-value native range input. */
-export interface SliderProps extends Omit<
-  LithosElementProps<'input'>,
-  'type' | 'size' | 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'children'
-> {
-  /** Controlled numeric value. Use with onValueChange or onChange. */
-  value?: number
-  /** Initial uncontrolled value; defaults to the browser's midpoint. */
-  defaultValue?: number
+export interface SliderProps
+  extends
+    Omit<
+      LithosElementProps<'input'>,
+      'type' | 'size' | 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'children' | 'color'
+    >,
+    ControllableProps<number>,
+    SizeProps<SliderSize>,
+    VariantProps<SliderVariant>,
+    HexColorProps {
   /** Lower bound. @default 0 */
-  min?: number
+  min?: number | undefined
   /** Upper bound. @default 100 */
-  max?: number
+  max?: number | undefined
   /** Allowed increment between values. @default 1 */
-  step?: SliderStep
-  /** Thumb size; keeps a 44px hit area along the active axis. @default 'md' */
-  size?: SliderSize
+  step?: SliderStep | undefined
   /** Slider axis; vertical values increase from bottom to top. @default 'horizontal' */
-  mode?: SliderMode
+  orientation?: SliderOrientation | undefined
   /** Track and thumb shape; omits to inherit the global radius token. */
-  shape?: SliderShape
-  /** Custom thumb color. Its border contrast is resolved by the YIQ engine. */
-  color?: string
-  /** Called with the native numeric value on every user change. */
-  onValueChange?: (value: number) => void
+  shape?: SliderShape | undefined
 }
 
 const sizes = {
@@ -67,13 +75,14 @@ const shapes = {
 export const Slider = ({
   className,
   size = 'md',
+  variant = 'solid',
   min = 0,
   max = 100,
   step = 1,
   onChange,
   onValueChange,
   shape,
-  mode = 'horizontal',
+  orientation = 'horizontal',
   color,
   style,
   ...props
@@ -84,16 +93,19 @@ export const Slider = ({
     min={min}
     max={max}
     step={step}
-    aria-orientation={mode}
+    aria-orientation={orientation}
     className={cn(
       'block h-11 w-full min-w-0 cursor-pointer appearance-none bg-transparent rounded-(--lithos-radius) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--lithos-border) disabled:cursor-not-allowed disabled:opacity-50',
       '[&::-webkit-slider-runnable-track]:h-2 [&::-webkit-slider-runnable-track]:rounded-(--lithos-radius) [&::-webkit-slider-runnable-track]:border-2 [&::-webkit-slider-runnable-track]:border-(--lithos-border) [&::-webkit-slider-runnable-track]:bg-(--lithos-surface) [&::-webkit-slider-runnable-track]:shadow-[2px_2px_0_0_var(--lithos-shadow)]',
       '[&::-moz-range-track]:box-border [&::-moz-range-track]:h-2 [&::-moz-range-track]:rounded-(--lithos-radius) [&::-moz-range-track]:border-2 [&::-moz-range-track]:border-(--lithos-border) [&::-moz-range-track]:bg-(--lithos-surface) [&::-moz-range-track]:shadow-[2px_2px_0_0_var(--lithos-shadow)]',
-      '[&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-(--lithos-radius) [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[var(--slider-border,var(--lithos-border))] [&::-webkit-slider-thumb]:bg-[var(--slider-color,var(--lithos-accent))] [&::-webkit-slider-thumb]:shadow-[2px_2px_0_0_var(--lithos-shadow)]',
-      '[&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:rounded-(--lithos-radius) [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[var(--slider-border,var(--lithos-border))] [&::-moz-range-thumb]:bg-[var(--slider-color,var(--lithos-accent))] [&::-moz-range-thumb]:shadow-[2px_2px_0_0_var(--lithos-shadow)]',
+      variant === 'outlined'
+        ? '[&::-webkit-slider-thumb]:bg-(--lithos-surface) [&::-moz-range-thumb]:bg-(--lithos-surface)'
+        : '[&::-webkit-slider-thumb]:bg-[var(--slider-color,var(--lithos-accent))] [&::-moz-range-thumb]:bg-[var(--slider-color,var(--lithos-accent))]',
+      '[&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-(--lithos-radius) [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[var(--slider-border,var(--lithos-border))] [&::-webkit-slider-thumb]:shadow-[2px_2px_0_0_var(--lithos-shadow)]',
+      '[&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:rounded-(--lithos-radius) [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[var(--slider-border,var(--lithos-border))] [&::-moz-range-thumb]:shadow-[2px_2px_0_0_var(--lithos-shadow)]',
       'enabled:active:[&::-webkit-slider-thumb]:shadow-none enabled:active:[&::-moz-range-thumb]:shadow-none',
       sizes[size],
-      mode === 'vertical' && [
+      orientation === 'vertical' && [
         'h-48 w-11 [writing-mode:vertical-lr] [direction:rtl] [&::-webkit-slider-runnable-track]:h-full [&::-webkit-slider-runnable-track]:w-2 [&::-moz-range-track]:h-full [&::-moz-range-track]:w-2 [&::-webkit-slider-thumb]:mt-0',
         size === 'sm'
           ? '[&::-webkit-slider-thumb]:-ml-1.5'

@@ -1,59 +1,76 @@
 import { useState } from 'react'
 import { Button } from './Button'
 import { IconChevronLeft } from './icons/IconChevronLeft'
+import { mergeLabels } from '../../core/utils/mergeLabels'
 import { cn } from '../../utils/cn'
-import type { LithosElementProps } from '../../core/types'
+import type {
+  ControllableProps,
+  LabelsProps,
+  LithosElementProps,
+  LithosSize,
+  LithosVariant,
+  SizeProps,
+  VariantProps,
+} from '../../core/types'
 
-/**
- * Visual structural variants supported by the pagination component.
- */
-export type PaginationVariant = 'classic' | 'dots' | 'bordered' | 'track' | 'compact' | 'progress'
+/** Visual layout display styles supported by the pagination component. */
+export type PaginationDisplay = 'classic' | 'dots' | 'bordered' | 'track' | 'compact' | 'progress'
 
-/**
- * Border radius shape configuration for the pagination buttons.
- */
+/** Structural visual shell variant supported by pagination buttons. */
+export type PaginationVariant = Extract<LithosVariant, 'solid' | 'outlined' | 'plain'>
+
+/** Border radius shape configuration for the pagination buttons. */
 export type PaginationShape = 'square' | 'pill'
 
-/**
- * Flex alignment layout position of the pagination control bar.
- */
+/** Flex alignment layout position of the pagination control bar. */
 export type PaginationPosition = 'left' | 'center' | 'right'
 
-/**
- * Size scale variant for the pagination buttons.
- */
-export type PaginationSize = 'sm' | 'md' | 'lg'
+/** Size scale variant for the pagination buttons. */
+export type PaginationSize = LithosSize
 
-/**
- * Props configuration interface for the `Pagination` component.
- */
-export interface PaginationProps extends Omit<LithosElementProps<'nav'>, 'children' | 'onChange'> {
+/** Overridable UI and screen-reader labels for `Pagination`. */
+export interface PaginationLabels {
+  nav: string
+  first: string
+  previous: string
+  next: string
+  last: string
+  page: (page: number) => string
+  status: (current: number, total: number) => string
+}
+
+const DEFAULT_LABELS: PaginationLabels = {
+  nav: 'Pagination',
+  first: 'First page',
+  previous: 'Previous page',
+  next: 'Next page',
+  last: 'Last page',
+  page: (page) => `Go to page ${page}`,
+  status: (current, total) => `Page ${current} of ${total}`,
+}
+
+/** Props configuration interface for the `Pagination` component. */
+export interface PaginationProps
+  extends
+    Omit<LithosElementProps<'nav'>, 'children' | 'onChange' | 'value' | 'defaultValue'>,
+    ControllableProps<number>,
+    VariantProps<PaginationVariant>,
+    SizeProps<PaginationSize>,
+    LabelsProps<PaginationLabels> {
   /** Total number of pages, not records. */
   count: number
 
-  /** Controlled current page number, starting at 1. */
-  page?: number
+  /** Structural layout display mode. @default 'classic' */
+  display?: PaginationDisplay | undefined
 
-  /** Uncontrolled initial default page number when first mounted. */
-  defaultPage?: number
+  /** Border radius shape configuration for the pagination buttons. @default 'square' */
+  shape?: PaginationShape | undefined
 
-  /** Callback function triggered when the active page changes. */
-  onPageChange?: (page: number) => void
+  /** Flex alignment layout position of the pagination control bar. @default 'left' */
+  position?: PaginationPosition | undefined
 
-  /** Visual variant style mapping. */
-  variant?: PaginationVariant
-
-  /** Border radius shape configuration for the pagination buttons. */
-  shape?: PaginationShape
-
-  /** Flex alignment layout position of the pagination control bar. */
-  position?: PaginationPosition
-
-  /** Size scale variant for the pagination buttons. */
-  size?: PaginationSize
-
-  /** Displays fast backward/forward navigation controls that jump directly to the first or last page. */
-  showEdges?: boolean
+  /** Displays fast backward/forward navigation controls that jump directly to the first or last page. @default true */
+  showEdges?: boolean | undefined
 }
 
 const sizes = {
@@ -87,55 +104,55 @@ const pageItems = (page: number, count: number): (number | string)[] => {
   return [1, 2, 'ellipsis', start, start + 1]
 }
 
-const focusClass =
+const focus =
   'focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--lithos-text) motion-reduce:transition-none'
 
 /**
  * Pagination component for navigating data sets across multiple page intervals.
- *
- * @param props - Pagination configuration properties including counts, active pages, variants, and event handlers. - {@link PaginationProps}
- * @returns Pagination navigation element.
  */
 export const Pagination = ({
   count,
-  page,
-  defaultPage = 1,
-  onPageChange,
-  variant = 'classic',
+  value,
+  defaultValue = 1,
+  onValueChange,
+  display = 'classic',
+  variant = 'outlined',
   shape = 'square',
   position = 'left',
   size = 'md',
   showEdges = true,
+  labels,
   className,
   ...rest
 }: PaginationProps) => {
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labels)
   const total = normalizeCount(count)
-  const [internalPage, setInternalPage] = useState(() => clampPage(defaultPage, total))
-  const current = clampPage(page ?? internalPage, total)
-  if (page === undefined && current !== internalPage) setInternalPage(current)
+  const [internalPage, setInternalPage] = useState(() => clampPage(defaultValue, total))
+  const current = clampPage(value ?? internalPage, total)
+  if (value === undefined && current !== internalPage) setInternalPage(current)
   const items = pageItems(current, total)
   const displayedPage = total === 0 ? 0 : current
-  const summaryOnly = variant === 'compact' || variant === 'progress'
-  const flat = variant === 'dots' || variant === 'track'
+  const summaryOnly = display === 'compact' || display === 'progress'
+  const flat = display === 'dots' || display === 'track'
   const radius = shape === 'pill' ? 'rounded-full' : 'rounded-none'
 
   const selectPage = (next: number) => {
     if (total === 0 || next < 1 || next > total || next === current) return
-    if (page === undefined) setInternalPage(next)
+    if (value === undefined) setInternalPage(next)
 
-    onPageChange?.(next)
+    onValueChange?.(next)
   }
 
   const arrow = (direction: 'first' | 'previous' | 'next' | 'last') => {
     const backward = direction === 'first' || direction === 'previous'
     const fast = direction === 'first' || direction === 'last'
     const target = fast ? (backward ? 1 : total) : current + (backward ? -1 : 1)
-    const label = { first: 'First page', previous: 'Previous page', next: 'Next page', last: 'Last page' }[direction]
+    const label = mergedLabels[direction]
 
     return (
       <li className="m-1 flex shrink-0">
         <Button
-          variant="text"
+          variant="plain"
           aria-label={label}
           disabled={total === 0 || (backward ? current === 1 : current === total)}
           onClick={() => selectPage(target)}
@@ -155,7 +172,7 @@ export const Pagination = ({
 
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={mergedLabels.nav}
       data-slot="pagination"
       className={cn('w-full min-w-0 text-(--lithos-text)', className)}
       {...rest}
@@ -165,7 +182,7 @@ export const Pagination = ({
         {arrow('previous')}
         {summaryOnly ? (
           <li className={cn('m-1 flex flex-wrap items-center font-mono font-bold tabular-nums', sizes[size])}>
-            {variant === 'progress' && (
+            {display === 'progress' && (
               <span
                 aria-hidden="true"
                 className={cn(
@@ -191,34 +208,35 @@ export const Pagination = ({
             return (
               <li
                 key={item}
-                className={cn('relative m-1 flex shrink-0 items-center justify-center', variant === 'track' && 'mx-0')}
+                className={cn('relative m-1 flex shrink-0 items-center justify-center', display === 'track' && 'mx-0')}
               >
                 {typeof item === 'number' ? (
                   <Button
-                    variant={selected ? 'primary' : 'secondary'}
-                    aria-label={`Go to page ${item}`}
+                    variant={selected ? 'solid' : variant}
+                    intent={selected ? 'accent' : 'default'}
+                    aria-label={mergedLabels.page(item)}
                     aria-current={selected ? 'page' : undefined}
                     onClick={() => selectPage(item)}
                     className={cn(
                       'relative px-2 font-mono tabular-nums',
                       sizes[size],
                       radius,
-                      focusClass,
+                      focus,
                       flat && 'shadow-none hover:shadow-none active:translate-none',
                       selected &&
-                        variant !== 'dots' &&
-                        variant !== 'track' &&
+                        display !== 'dots' &&
+                        display !== 'track' &&
                         'underline underline-offset-4 decoration-2',
-                      variant === 'bordered' && 'bg-(--lithos-surface) text-(--lithos-text)',
-                      variant === 'bordered' && selected && 'border-(--lithos-accent) ring-1 ring-(--lithos-accent)',
-                      variant === 'dots' && 'px-1 border-transparent bg-transparent text-(--lithos-text)',
-                      variant === 'track' && 'border-0 bg-transparent text-(--lithos-text)',
-                      variant === 'track' &&
+                      display === 'bordered' && 'bg-(--lithos-surface) text-(--lithos-text)',
+                      display === 'bordered' && selected && 'border-(--lithos-accent) ring-1 ring-(--lithos-accent)',
+                      display === 'dots' && 'px-1 border-transparent bg-transparent text-(--lithos-text)',
+                      display === 'track' && 'border-0 bg-transparent text-(--lithos-text)',
+                      display === 'track' &&
                         selected &&
                         'after:absolute after:-bottom-0.5 after:inset-x-0 after:h-1 after:bg-(--lithos-accent)'
                     )}
                   >
-                    {variant === 'dots' ? (
+                    {display === 'dots' ? (
                       <span
                         aria-hidden="true"
                         className={cn(
@@ -247,7 +265,7 @@ export const Pagination = ({
         {showEdges && arrow('last')}
       </ul>
       <span role="status" aria-atomic="true" className="sr-only">
-        Page {displayedPage} of {total}
+        {mergedLabels.status(displayedPage, total)}
       </span>
     </nav>
   )

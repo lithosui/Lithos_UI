@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { Checkbox, PlainCheckbox, IconCheckbox, CheckboxGroup, useCheckboxGroup } from '../../../components/ui/Checkbox'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Checkbox', () => {
   it('renders unchecked by default', () => {
@@ -86,13 +87,21 @@ describe('Checkbox', () => {
     const results = await axe(container)
     expect(results).toHaveNoViolations()
   })
+
+  describeLithosContract<HTMLInputElement>({
+    name: 'Checkbox',
+    renderComponent: (props) => <Checkbox label="Accept terms" {...props} />,
+    getPrimaryElement: (container) => container.querySelector('input') as HTMLInputElement,
+    supportsClassName: false,
+    supportsDisabled: true,
+  })
 })
 
 describe('CheckboxGroup', () => {
   const Toppings = () => {
     const [value, setValue] = useState<string[]>(['cheese'])
     return (
-      <CheckboxGroup value={value} onChange={setValue} label="Toppings">
+      <CheckboxGroup value={value} onValueChange={setValue} label="Toppings">
         <Checkbox value="cheese" label="Cheese" />
         <Checkbox value="pepperoni" label="Pepperoni" />
         <Checkbox value="olives" label="Olives" />
@@ -128,7 +137,7 @@ describe('CheckboxGroup', () => {
 
   it('disables every item when the group is disabled', () => {
     render(
-      <CheckboxGroup value={[]} onChange={() => {}} disabled>
+      <CheckboxGroup value={[]} onValueChange={() => {}} disabled>
         <Checkbox value="a" label="A" />
         <Checkbox value="b" label="B" />
       </CheckboxGroup>
@@ -155,5 +164,13 @@ describe('CheckboxGroup', () => {
     const { container } = render(<Toppings />)
     const results = await axe(container)
     expect(results).toHaveNoViolations()
+  })
+
+  describeLithosContract<HTMLInputElement>({
+    name: 'Checkbox',
+    renderComponent: (props) => <Checkbox label="Accept terms" {...props} />,
+    getPrimaryElement: (container) => container.querySelector('input') as HTMLInputElement,
+    supportsClassName: false,
+    supportsDisabled: true,
   })
 })

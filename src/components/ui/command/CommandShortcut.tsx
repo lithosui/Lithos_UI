@@ -14,7 +14,7 @@ import type { CommandShortcutProps } from './command.types'
  */
 export const CommandShortcut = ({
   size = 'xs',
-  variant = 'default',
+  variant = 'outlined',
   className,
   children,
   ...rest

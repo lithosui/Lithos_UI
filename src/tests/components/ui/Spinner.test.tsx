@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import { describe, it, expect } from 'vitest'
 import { Spinner } from '../../../components/ui/Spinner'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Spinner Component', () => {
   it('renders correctly with default props', () => {
@@ -13,7 +14,7 @@ describe('Spinner Component', () => {
     expect(spinner).toHaveAttribute('aria-label', 'Loading')
     expect(spinner).toHaveClass('animate-spin')
 
-    const hiddenText = screen.getByText('Loading...')
+    const hiddenText = screen.getByText('Loading')
     expect(hiddenText).toBeInTheDocument()
     expect(hiddenText).toHaveClass('sr-only')
   })
@@ -34,8 +35,8 @@ describe('Spinner Component', () => {
     expect(spinner).toHaveStyle({ color: 'rgb(255, 0, 0)' })
   })
 
-  it('applies the correct variant class when color is not provided', () => {
-    render(<Spinner data-testid="spinner" variant="accent" />)
+  it('applies the correct intent class when color is not provided', () => {
+    render(<Spinner data-testid="spinner" intent="accent" />)
 
     const spinner = screen.getByTestId('spinner')
     expect(spinner).toHaveClass('text-(--lithos-accent)')
@@ -68,5 +69,16 @@ describe('Spinner Component', () => {
     const results = await axe(container)
 
     expect(results).toHaveNoViolations()
+  })
+
+  describeLithosContract<HTMLDivElement>({
+    name: 'Spinner',
+    renderComponent: (props) => <Spinner {...props} />,
+    labelsCheck: {
+      override: { loading: 'Chargement' },
+      assertPresent: () => {
+        expect(screen.getByRole('status', { name: 'Chargement' })).toBeInTheDocument()
+      },
+    },
   })
 })

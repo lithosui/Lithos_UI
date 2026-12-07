@@ -4,7 +4,7 @@ export const alertPropsData: PropItem[] = [
   {
     name: 'intent',
     type: 'AlertIntent',
-    typeDefinition: "type AlertIntent = 'default' | 'success' | 'error' | 'warning' | 'info' | 'accent'",
+    typeDefinition: "type AlertIntent = 'default' | 'success' | 'danger' | 'warning' | 'info' | 'accent'",
     defaultValue: "'default'",
     required: false,
     description: 'Status color palette drawn from the shared color tokens.',
@@ -12,8 +12,8 @@ export const alertPropsData: PropItem[] = [
   {
     name: 'variant',
     type: 'AlertVariant',
-    typeDefinition: "type AlertVariant = 'filled' | 'outlined'",
-    defaultValue: "'filled'",
+    typeDefinition: "type AlertVariant = 'solid' | 'outlined'",
+    defaultValue: "'solid'",
     required: false,
     description: 'Solid fill vs. outline-only border/shadow on the accent color.',
   },
@@ -21,7 +21,7 @@ export const alertPropsData: PropItem[] = [
     name: 'size',
     type: 'AlertSize',
     typeDefinition: "type AlertSize = 'sm' | 'md' | 'lg'",
-    defaultValue: "'lg'",
+    defaultValue: "'md'",
     required: false,
     description: 'Scales padding and typography together.',
   },
@@ -49,6 +49,12 @@ export const alertPropsData: PropItem[] = [
     type: '() => void',
     required: false,
     description: 'Renders an undo button in the header when provided.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<AlertLabels>',
+    required: false,
+    description: 'Overrides internal button labels (close, undo).',
   },
   {
     name: 'children',

@@ -5,6 +5,6 @@ export const AvatarVariantsExample = () => (
     <Avatar src="/example-avatar.webp" alt="Jane Doe" />
     <Avatar alt="Jane Doe" />
     <Avatar alt="Amy" />
-    <Avatar variant="solid" src="https://broken.example/404.png" alt="Jane Doe" />
+    <Avatar variant="solid" intent="accent" src="https://broken.example/404.png" alt="Jane Doe" />
   </div>
 )

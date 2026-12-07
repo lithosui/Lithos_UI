@@ -7,16 +7,34 @@ import { useState, type Ref } from 'react'
 import { getContrastText } from '../../utils/yiq'
 import { useAccentColor } from '../../core/useAccentColor'
 import { cn } from '../../utils/cn'
-import type { LithosElementProps } from '../../core/types'
+import type {
+  HexColorProps,
+  IntentProps,
+  LithosElementProps,
+  LithosIntent,
+  LithosSize,
+  LithosVariant,
+  SizeProps,
+  VariantProps,
+} from '../../core/types'
 
 /** Available sizes for Avatar components. */
-export type AvatarSizes = 'sm' | 'md' | 'lg'
+export type AvatarSizes = LithosSize
 
 /** Available visual variants for Avatar components. */
-export type AvatarVariants = 'default' | 'solid'
+export type AvatarVariants = Extract<LithosVariant, 'solid' | 'outlined' | 'soft'>
+
+/** Semantic tone intents for Avatar components. */
+export type AvatarIntents = Extract<LithosIntent, 'default' | 'accent'>
 
 /** Props for the Avatar component. */
-export interface AvatarProps extends Omit<LithosElementProps<'span'>, 'children' | 'ref'> {
+export interface AvatarProps
+  extends
+    Omit<LithosElementProps<'span'>, 'children' | 'ref' | 'color'>,
+    SizeProps<AvatarSizes>,
+    VariantProps<AvatarVariants>,
+    IntentProps<AvatarIntents>,
+    HexColorProps {
   /** Reference to the underlying span or image element. */
   ref?: Ref<HTMLSpanElement | HTMLImageElement>
 
@@ -28,30 +46,12 @@ export interface AvatarProps extends Omit<LithosElementProps<'span'>, 'children'
    * @default ''
    */
   alt?: string | undefined
-
-  /**
-   * The visual variant of the avatar.
-   * @default 'default'
-   */
-  variant?: AvatarVariants
-
-  /**
-   * The size of the avatar.
-   * @default 'md'
-   */
-  size?: AvatarSizes
 }
 
 /** Props for the AvatarGroupCount component. */
-export interface AvatarGroupCountProps extends Omit<LithosElementProps<'div'>, 'children'> {
+export interface AvatarGroupCountProps extends Omit<LithosElementProps<'div'>, 'children'>, SizeProps<AvatarSizes> {
   /** The remaining overflow count to display. */
   count: number
-
-  /**
-   * The size of the count badge.
-   * @default 'md'
-   */
-  size?: AvatarSizes
 }
 
 /** Represents an individual item within an AvatarGroup. */
@@ -64,7 +64,7 @@ export interface AvatarGroupItem {
 }
 
 /** Props for the AvatarGroup component. */
-export interface AvatarGroupProps extends Omit<LithosElementProps<'div'>, 'children'> {
+export interface AvatarGroupProps extends Omit<LithosElementProps<'div'>, 'children'>, SizeProps<AvatarSizes> {
   /** List of items to display in the group. */
   items: AvatarGroupItem[]
 
@@ -72,13 +72,7 @@ export interface AvatarGroupProps extends Omit<LithosElementProps<'div'>, 'child
    * Maximum number of avatars to display before showing the overflow count.
    * @default 4
    */
-  max?: number
-
-  /**
-   * The size of the avatars in the group.
-   * @default 'md'
-   */
-  size?: AvatarSizes
+  max?: number | undefined
 }
 
 const sizeStyles = {
@@ -98,16 +92,16 @@ const getInitials = (value: string) =>
 
 /**
  * Avatar component used to display user profile pictures or fallback initials.
- *
- * @param props - Avatar properties for image content, initials, visual variant, and size. - {@link AvatarProps}
- * @returns The rendered avatar element.
  */
 export const Avatar = ({
   src,
   alt = '',
-  variant = 'default',
+  variant = 'outlined',
+  intent = 'default',
   size = 'md',
+  color,
   className = '',
+  style: customStyle,
   ref,
   ...props
 }: AvatarProps) => {
@@ -115,17 +109,35 @@ export const Avatar = ({
   const { accentColor } = useAccentColor()
 
   const showImage = !!src && !imgFailed
-  const bgColor = variant === 'solid' ? accentColor : undefined
+  const resolvedHex = color || (intent === 'accent' ? accentColor : undefined)
+  const bgColor = variant === 'solid' ? resolvedHex || '#000000' : undefined
   const contrastedColor = bgColor ? getContrastText(bgColor) : undefined
 
   const classes = cn(
     'relative inline-flex items-center justify-center shrink-0 overflow-hidden rounded-full border-2 border-(--lithos-border) shadow-[2px_2px_0px_0px_var(--lithos-shadow)] font-(--font-mono) font-bold uppercase',
-    variant === 'default' && 'bg-(--lithos-surface) text-(--lithos-text)',
+    variant === 'outlined' && 'bg-(--lithos-surface) text-(--lithos-text)',
+    variant === 'soft' && 'bg-(--lithos-surface-hover) text-(--lithos-text)',
     sizeStyles[size],
     className
   )
 
-  const style = bgColor ? { backgroundColor: bgColor, color: contrastedColor } : undefined
+  const resolvedStyle = bgColor
+    ? { backgroundColor: bgColor, color: contrastedColor, ...customStyle }
+    : variant === 'soft' && resolvedHex
+      ? {
+          backgroundColor: `color-mix(in srgb, ${resolvedHex} 18%, var(--lithos-surface))`,
+          color: 'var(--lithos-text)',
+          borderColor: resolvedHex,
+          ...customStyle,
+        }
+      : variant === 'outlined' && resolvedHex
+        ? {
+            backgroundColor: 'var(--lithos-surface)',
+            color: resolvedHex,
+            borderColor: resolvedHex,
+            ...customStyle,
+          }
+        : customStyle
 
   return showImage ? (
     <img
@@ -133,12 +145,12 @@ export const Avatar = ({
       src={src}
       alt={alt}
       className={cn(classes, 'object-cover')}
-      style={style}
+      style={resolvedStyle}
       onError={() => setImgFailed(true)}
       {...props}
     />
   ) : (
-    <span ref={ref as Ref<HTMLSpanElement>} className={classes} style={style} {...props}>
+    <span ref={ref as Ref<HTMLSpanElement>} className={classes} style={resolvedStyle} {...props}>
       {getInitials(alt)}
     </span>
   )

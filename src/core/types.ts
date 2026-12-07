@@ -45,6 +45,125 @@ export type LithosElementProps<T extends ElementType> = Omit<ComponentPropsWithR
   className?: LithosClass
 }
 
+/**
+ * Standardized physical dimensions supported across Lithos UI primitives.
+ */
+export type LithosSize = 'sm' | 'md' | 'lg'
+
+/**
+ * Standardized structural container shell variants.
+ */
+export type LithosVariant = 'solid' | 'outlined' | 'soft' | 'plain'
+
+/**
+ * Standardized semantic tone intents.
+ */
+export type LithosIntent = 'default' | 'accent' | 'success' | 'warning' | 'danger' | 'info'
+
+/**
+ * Standardized layout axis orientation.
+ */
+export type LithosOrientation = 'horizontal' | 'vertical'
+
+/**
+ * Shared prop contract for components supporting custom hex colors routed through YIQ contrast.
+ */
+export interface HexColorProps {
+  color?: HexColor | string | undefined
+}
+
+/**
+ * Shared prop contract for component dimension scaling.
+ */
+export interface SizeProps<T extends string = LithosSize> {
+  /** Component scale step. @default 'md' */
+  size?: T | undefined
+}
+
+/**
+ * Shared prop contract for structural visual shell variants.
+ */
+export interface VariantProps<T extends string = LithosVariant> {
+  variant?: T | undefined
+}
+
+/**
+ * Shared prop contract for semantic tone intents.
+ */
+export interface IntentProps<T extends string = LithosIntent> {
+  /** Semantic tone intent. @default 'default' */
+  intent?: T | undefined
+}
+
+/**
+ * Shared controlled/uncontrolled value state contract.
+ */
+export interface ControllableProps<T> {
+  /** Controlled value. */
+  value?: T | undefined
+  /** Initial value when uncontrolled. */
+  defaultValue?: T | undefined
+  /** Callback invoked whenever the value changes. */
+  onValueChange?: ((value: T) => void) | undefined
+}
+
+/**
+ * Shared controlled/uncontrolled boolean check state contract for toggle/checkbox controls.
+ */
+export interface CheckableProps {
+  /** Controlled checked state. */
+  checked?: boolean | undefined
+  /** Initial checked state when uncontrolled. */
+  defaultChecked?: boolean | undefined
+  /** Callback invoked whenever the checked state changes. */
+  onCheckedChange?: ((checked: boolean) => void) | undefined
+}
+
+/**
+ * Shared controlled/uncontrolled overlay visibility contract.
+ */
+export interface OverlayProps {
+  /** Controlled open visibility state. */
+  open?: boolean | undefined
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean | undefined
+  /** Callback invoked when open visibility changes. */
+  onOpenChange?: ((open: boolean) => void) | undefined
+}
+
+/**
+ * Shared form and interactive UI state flags using native HTML attribute names.
+ */
+export interface FormStateProps {
+  disabled?: boolean | undefined
+  invalid?: boolean | undefined
+  required?: boolean | undefined
+  readOnly?: boolean | undefined
+}
+
+/**
+ * Partial object type permitting explicit `undefined` values under `exactOptionalPropertyTypes`.
+ */
+export type PartialLabels<TLabels extends object> = {
+  [K in keyof TLabels]?: TLabels[K] | undefined
+}
+
+/**
+ * Shared i18n label override contract.
+ */
+export interface LabelsProps<TLabels extends object> {
+  /** Partial overrides for default English UI and ARIA strings. */
+  labels?: PartialLabels<TLabels> | undefined
+}
+
+/**
+ * Shared slot-level className override contract.
+ */
+export interface SlotsClassesProps<TSlot extends string> {
+  /** Optional class overrides mapped by internal component slot name. */
+  classes?: Partial<Record<TSlot, LithosClass>> | undefined
+}
+
 export type SurfaceHorizontalPlacement = 'left' | 'right'
 export type SurfaceVerticalPlacement = 'top' | 'bottom'
 

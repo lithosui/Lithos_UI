@@ -5,10 +5,23 @@ import { axe } from 'jest-axe'
 import { describe, expect, it, vi } from 'vitest'
 import { Pagination } from '../../../components/ui/Pagination'
 import { BasicPagination } from '../../../docs/examples/pagination/BasicPagination'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLElement>({
+  name: 'Pagination',
+  renderComponent: (props) => <Pagination count={5} defaultValue={2} {...props} />,
+  labelsCheck: {
+    override: { next: 'Next', previous: 'Prev' },
+    assertPresent: (container) => {
+      expect(container.querySelector('[aria-label="Next"]')).toBeInTheDocument()
+      expect(container.querySelector('[aria-label="Prev"]')).toBeInTheDocument()
+    },
+  },
+})
 
 describe('Pagination', () => {
   it('places a centered ellipsis between the first and last page groups', () => {
-    render(<Pagination count={6} defaultPage={2} />)
+    render(<Pagination count={6} defaultValue={2} />)
     const items = screen.getAllByRole('listitem').slice(2, -2)
     expect(items.map((item) => item.textContent)).toEqual(['1', '2', '···', '5', '6'])
     expect(screen.getByText('···')).toHaveAttribute('aria-hidden', 'true')
@@ -16,31 +29,31 @@ describe('Pagination', () => {
   })
 
   it('renders a small page group for a large page count', () => {
-    const { container, rerender } = render(<Pagination count={1000000} page={500000} />)
+    const { container, rerender } = render(<Pagination count={1000000} value={500000} />)
     const nav = container.querySelector('[data-slot="pagination"]')!
     expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent('500000')
     expect(nav.querySelectorAll('button').length).toBeLessThanOrEqual(9)
     expect(nav.querySelectorAll('ul > li > span[aria-hidden="true"]')).toHaveLength(1)
-    rerender(<Pagination count={1000000} page={500001} />)
+    rerender(<Pagination count={1000000} value={500001} />)
     expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent('500001')
   })
 
   it('jumps directly to the last and first pages and respects their boundaries', async () => {
     const user = userEvent.setup()
-    const onPageChange = vi.fn()
-    render(<Pagination count={12} onPageChange={onPageChange} />)
+    const onValueChange = vi.fn()
+    render(<Pagination count={12} onValueChange={onValueChange} />)
     expect(screen.getByRole('button', { name: 'First page' })).toBeDisabled()
     await user.click(screen.getByRole('button', { name: 'Last page' }))
     expect(screen.getByRole('status')).toHaveTextContent('Page 12 of 12')
-    expect(onPageChange).toHaveBeenLastCalledWith(12)
+    expect(onValueChange).toHaveBeenLastCalledWith(12)
     expect(screen.getByRole('button', { name: 'Last page' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled()
     const first = screen.getByRole('button', { name: 'First page' })
     first.focus()
     await user.keyboard('{Enter}')
     expect(screen.getByRole('status')).toHaveTextContent('Page 1 of 12')
-    expect(onPageChange).toHaveBeenLastCalledWith(1)
-    expect(onPageChange).toHaveBeenCalledTimes(2)
+    expect(onValueChange).toHaveBeenLastCalledWith(1)
+    expect(onValueChange).toHaveBeenCalledTimes(2)
   })
 
   it('can hide fast navigation while retaining previous and next controls', () => {
@@ -52,49 +65,49 @@ describe('Pagination', () => {
 
   it('changes pages without passing either boundary', async () => {
     const user = userEvent.setup()
-    const onPageChange = vi.fn()
-    render(<Pagination count={6} onPageChange={onPageChange} />)
+    const onValueChange = vi.fn()
+    render(<Pagination count={6} onValueChange={onValueChange} />)
     expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled()
     await user.click(screen.getByRole('button', { name: 'Next page' }))
-    expect(onPageChange).toHaveBeenLastCalledWith(2)
+    expect(onValueChange).toHaveBeenLastCalledWith(2)
     await user.click(screen.getByRole('button', { name: 'Go to page 6' }))
     expect(screen.getByRole('status')).toHaveTextContent('Page 6 of 6')
     expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled()
     await user.click(screen.getByRole('button', { name: 'Previous page' }))
-    expect(onPageChange).toHaveBeenLastCalledWith(5)
+    expect(onValueChange).toHaveBeenLastCalledWith(5)
   })
 
   it('waits for controlled page updates and ignores repeated selections', async () => {
     const user = userEvent.setup()
-    const onPageChange = vi.fn()
-    const { rerender } = render(<Pagination count={6} page={2} onPageChange={onPageChange} />)
+    const onValueChange = vi.fn()
+    const { rerender } = render(<Pagination count={6} value={2} onValueChange={onValueChange} />)
     await user.click(screen.getByRole('button', { name: 'Next page' }))
-    expect(onPageChange).toHaveBeenCalledWith(3)
+    expect(onValueChange).toHaveBeenCalledWith(3)
     expect(screen.getByRole('button', { current: 'page' })).toHaveTextContent('2')
-    rerender(<Pagination count={6} page={3} onPageChange={onPageChange} />)
+    rerender(<Pagination count={6} value={3} onValueChange={onValueChange} />)
     await user.click(screen.getByRole('button', { current: 'page' }))
-    expect(onPageChange).toHaveBeenCalledTimes(1)
+    expect(onValueChange).toHaveBeenCalledTimes(1)
   })
 
   it('clamps uncontrolled state when count shrinks without restoring a stale page', () => {
-    const onPageChange = vi.fn()
-    const { rerender } = render(<Pagination count={20} defaultPage={18} onPageChange={onPageChange} />)
-    rerender(<Pagination count={3} onPageChange={onPageChange} />)
+    const onValueChange = vi.fn()
+    const { rerender } = render(<Pagination count={20} defaultValue={18} onValueChange={onValueChange} />)
+    rerender(<Pagination count={3} onValueChange={onValueChange} />)
     expect(screen.getByRole('status')).toHaveTextContent('Page 3 of 3')
-    rerender(<Pagination count={20} onPageChange={onPageChange} />)
+    rerender(<Pagination count={20} onValueChange={onValueChange} />)
     expect(screen.getByRole('status')).toHaveTextContent('Page 3 of 20')
-    expect(onPageChange).not.toHaveBeenCalled()
+    expect(onValueChange).not.toHaveBeenCalled()
   })
 
   it.each([0, -1, Number.NaN, Infinity])('handles invalid or empty counts: %s', (count) => {
-    const onPageChange = vi.fn()
-    render(<Pagination count={count} variant="progress" onPageChange={onPageChange} />)
+    const onValueChange = vi.fn()
+    render(<Pagination count={count} display="progress" onValueChange={onValueChange} />)
     expect(screen.getByRole('status')).toHaveTextContent('Page 0 of 0')
     screen.getAllByRole('button').forEach((button) => {
       expect(button).toBeDisabled()
       fireEvent.click(button)
     })
-    expect(onPageChange).not.toHaveBeenCalled()
+    expect(onValueChange).not.toHaveBeenCalled()
   })
 
   it('supports keyboard selection, retains focus, and never submits the form', async () => {
@@ -126,7 +139,7 @@ describe('Pagination', () => {
   })
 
   it('preserves the selected shape in track style', () => {
-    render(<Pagination count={5} variant="track" shape="pill" />)
+    render(<Pagination count={5} display="track" shape="pill" />)
     expect(screen.getByRole('button', { name: 'Go to page 2' })).toHaveClass('rounded-full')
   })
 
@@ -149,9 +162,9 @@ describe('Pagination', () => {
 
   it.each(['classic', 'dots', 'bordered', 'track', 'compact', 'progress'] as const)(
     'supports page changes and accessible markup for %s',
-    async (variant) => {
+    async (display) => {
       const user = userEvent.setup()
-      const { container } = render(<Pagination count={5} variant={variant} shape="pill" defaultPage={2} />)
+      const { container } = render(<Pagination count={5} display={display} shape="pill" defaultValue={2} />)
       await user.click(screen.getByRole('button', { name: 'Next page' }))
       expect(screen.getByRole('status')).toHaveTextContent('Page 3 of 5')
       expect(await axe(container)).toHaveNoViolations()

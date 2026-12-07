@@ -4,9 +4,29 @@
  * - Handles keyboard navigation dispatchers (ArrowUp, ArrowDown, Home, End, Enter).
  */
 import { useState, useId, useCallback, useMemo, useRef, useEffect, type KeyboardEvent } from 'react'
+import { useMergeRefs } from '@floating-ui/react'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
+import { useControllableState } from '../../../core/hooks/useControllableState'
 import { cn } from '../../../utils/cn'
-import type { CommandProps, CommandItemMeta, CommandContextValue } from './command.types'
+import type { LithosSize } from '../../../core/types'
+import type { CommandProps, CommandItemMeta, CommandContextValue, CommandLabels } from './command.types'
 import { CommandContext } from './CommandContext'
+
+const DEFAULT_LABELS: CommandLabels = {
+  inputPlaceholder: 'Type a command or search...',
+  clearSearch: 'Clear search',
+  empty: 'No results found.',
+  navigate: 'Navigate',
+  select: 'Select',
+  close: 'Close',
+  itemCount: (count) => `${count} ${count === 1 ? 'item' : 'items'}`,
+}
+
+const commandSizeStyles: Record<LithosSize, string> = {
+  sm: 'text-xs',
+  md: 'text-sm',
+  lg: 'text-base',
+}
 
 /**
  * Root container component for the command palette suite, establishing context state and keyboard navigation logic.
@@ -15,28 +35,26 @@ import { CommandContext } from './CommandContext'
  * @returns Command container application element.
  */
 export const Command = ({
+  size = 'md',
   value: controlledValue,
+  defaultValue = '',
   onValueChange,
   filter,
   requireSearch = false,
+  labels: labelsProp,
   className,
   children,
+  ref: propRef,
   ...rest
 }: CommandProps) => {
-  const [uncontrolledSearch, setUncontrolledSearch] = useState('')
-  const search = controlledValue !== undefined ? controlledValue : uncontrolledSearch
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labelsProp)
+  const [search, setSearch] = useControllableState({
+    value: controlledValue,
+    defaultValue,
+    onChange: onValueChange,
+  })
   const listId = useId()
   const [isOpen, setIsOpen] = useState(false)
-
-  const setSearch = useCallback(
-    (newSearch: string) => {
-      if (controlledValue === undefined) {
-        setUncontrolledSearch(newSearch)
-      }
-      onValueChange?.(newSearch)
-    },
-    [controlledValue, onValueChange]
-  )
 
   const [items, setItems] = useState<Map<string, CommandItemMeta>>(new Map())
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -131,6 +149,8 @@ export const Command = ({
       requireSearch,
       isOpen,
       setIsOpen,
+      size,
+      labels: mergedLabels,
     }),
     [
       search,
@@ -144,6 +164,8 @@ export const Command = ({
       isGroupVisible,
       requireSearch,
       isOpen,
+      size,
+      mergedLabels,
     ]
   )
 
@@ -187,10 +209,12 @@ export const Command = ({
 
   const classes = cn(
     'flex flex-col w-full overflow-hidden border-2 border-(--lithos-border) bg-(--lithos-surface) text-(--lithos-text) rounded-(--lithos-radius) shadow-[4px_4px_0_0_var(--lithos-shadow)]',
+    commandSizeStyles[size],
     className
   )
 
   const commandRef = useRef<HTMLDivElement>(null)
+  const mergedRef = useMergeRefs([commandRef, propRef])
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -206,7 +230,7 @@ export const Command = ({
   return (
     <CommandContext.Provider value={contextValue}>
       <div
-        ref={commandRef}
+        ref={mergedRef}
         data-slot="command"
         role="application"
         tabIndex={-1}

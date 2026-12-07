@@ -25,7 +25,7 @@ export const SizeDialogExample = () => {
         </Button>
       ))}
 
-      <Dialog open={open} onClose={onClose} size={size}>
+      <Dialog open={open} onOpenChange={setOpen} size={size}>
         <DialogHeader>
           <DialogTitle>size="{size}"</DialogTitle>
         </DialogHeader>

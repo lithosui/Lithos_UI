@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, expect, it, vi } from 'vitest'
 import { Label } from '../../../components/ui/Label'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Label', () => {
   it('names and focuses the associated input through native label activation', async () => {
@@ -140,5 +141,10 @@ describe('Label', () => {
       </main>
     )
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  describeLithosContract<HTMLLabelElement>({
+    name: 'Label',
+    renderComponent: (props) => <Label {...props}>Username</Label>,
   })
 })

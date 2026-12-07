@@ -15,6 +15,14 @@ export const breadcrumbPropsData: PropItem[] = [
     description: 'Array of data objects to dynamically render breadcrumb segments.',
   },
   {
+    name: 'size',
+    type: 'LithosSize',
+    typeDefinition: "type LithosSize = 'sm' | 'md' | 'lg'",
+    defaultValue: "'md'",
+    required: false,
+    description: 'Text and spacing scale for breadcrumb navigation.',
+  },
+  {
     name: 'mode',
     type: 'BreadcrumbMode',
     typeDefinition: "type BreadcrumbMode = 'default' | 'collapsible'",
@@ -61,6 +69,12 @@ export const breadcrumbPropsData: PropItem[] = [
     defaultValue: '1',
     required: false,
     description: 'Number of items to always show at the end when collapsed.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<BreadcrumbLabels>',
+    required: false,
+    description: 'Overridable landmark and ellipsis aria-labels (nav, expand, collapse, expandTitle).',
   },
   {
     name: 'className',

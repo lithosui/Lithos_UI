@@ -4,21 +4,20 @@
  */
 import { useId } from 'react'
 import { cn } from '../../../utils/cn'
+import { useControllableState } from '../../../core/hooks/useControllableState'
 import type { CheckboxGroupProps } from './checkbox.types'
 import { CheckboxGroupContext } from './useCheckboxGroup'
 
 /**
- * Group container component managing multi-select checkbox state coordination.
- *
- * @param props - Group configuration properties including value array, change callback, and layout mode. - {@link CheckboxGroupProps}
- * @returns Checkbox group container element.
+ * Group container component managing controlled and uncontrolled multi-select checkbox state coordination.
  */
 export const CheckboxGroup = ({
-  value,
-  onChange,
+  value: controlledValue,
+  defaultValue = [],
+  onValueChange,
   label,
   description,
-  mode = 'vertical',
+  orientation = 'vertical',
   disabled = false,
   name,
   className,
@@ -26,12 +25,17 @@ export const CheckboxGroup = ({
 }: CheckboxGroupProps) => {
   const groupId = useId()
   const labelId = `${groupId}-label`
+  const [value, setValue] = useControllableState({
+    value: controlledValue,
+    defaultValue,
+    onChange: onValueChange,
+  })
 
   const onToggleValue = (item: string) => {
-    onChange(value.includes(item) ? value.filter((v) => v !== item) : [...value, item])
+    setValue((prev) => (prev.includes(item) ? prev.filter((v) => v !== item) : [...prev, item]))
   }
 
-  const isHorizontal = mode === 'horizontal'
+  const isHorizontal = orientation === 'horizontal'
 
   return (
     <div role="group" aria-labelledby={label ? labelId : undefined} className={cn('flex flex-col', className)}>

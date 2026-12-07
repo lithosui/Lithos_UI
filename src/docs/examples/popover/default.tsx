@@ -13,7 +13,7 @@ export const DefaultPopover = () => {
           <h4 className="font-bold">Settings</h4>
           <p className="text-sm mt-2">Configure your preferences here.</p>
           <PopoverClose asChild>
-            <Button variant="secondary" className="mt-4" fullWidth>
+            <Button variant="outlined" intent="default" className="mt-4" fullWidth>
               Close
             </Button>
           </PopoverClose>

@@ -10,68 +10,60 @@
 import type { CSSProperties } from 'react'
 import { getContrastText } from '../../utils/yiq'
 import { colors } from '../../utils/colors'
-import type { HexColor, LithosElementProps } from '../../core/types'
+import { mergeLabels } from '../../core/utils/mergeLabels'
+import type {
+  HexColorProps,
+  IntentProps,
+  LabelsProps,
+  LithosElementProps,
+  LithosIntent,
+  LithosSize,
+  LithosVariant,
+  SizeProps,
+  VariantProps,
+} from '../../core/types'
 import { cn } from '../../utils/cn'
 import { Button } from './Button'
 import { IconUndo } from './icons/IconUndo'
 import { IconClose } from './icons/IconClose'
 
-/**
- * Semantic tone or intent variant for the alert component.
- */
-export type AlertIntent = 'default' | 'success' | 'error' | 'warning' | 'info' | 'accent'
+/** Semantic tone or intent variant for the alert component. */
+export type AlertIntent = LithosIntent
 
-/**
- * Visual styling variant for the alert background and border presentation.
- */
-export type AlertVariant = 'filled' | 'outlined'
+/** Visual styling variant for the alert background and border presentation. */
+export type AlertVariant = Extract<LithosVariant, 'solid' | 'outlined' | 'soft'>
 
-/**
- * Size scale variant determining padding, title size, and message typography dimensions.
- */
-export type AlertSize = 'sm' | 'md' | 'lg'
+/** Size scale variant determining padding, title size, and message typography dimensions. */
+export type AlertSize = LithosSize
 
-/**
- * Props for the `Alert` component.
- */
-export interface AlertProps extends LithosElementProps<'div'> {
-  /**
-   * Semantic style intent variant.
-   * @default 'default'
-   */
-  intent?: AlertIntent
+/** Overridable ARIA labels for Alert action buttons. */
+export interface AlertLabels {
+  close: string
+  undo: string
+}
 
-  /**
-   * Visual presentation style variant.
-   * @default 'filled'
-   */
-  variant?: AlertVariant
+const DEFAULT_LABELS: AlertLabels = {
+  close: 'Close alert',
+  undo: 'Undo',
+}
 
-  /**
-   * Size scale for spacing and typography.
-   * @default 'lg'
-   */
-  size?: AlertSize
+/** Props for the `Alert` component. */
+export interface AlertProps
+  extends
+    Omit<LithosElementProps<'div'>, 'color'>,
+    IntentProps<AlertIntent>,
+    VariantProps<AlertVariant>,
+    SizeProps<AlertSize>,
+    HexColorProps,
+    LabelsProps<AlertLabels> {
+  /** Optional header title text displayed above the alert message. */
+  title?: string | undefined
 
-  /**
-   * Optional header title text displayed above the alert message.
-   */
-  title?: string
+  /** Callback function triggered when clicking the close button. Renders the close button if provided. */
+  onClose?: (() => void) | undefined
 
-  /**
-   * Custom background or border color override.
-   */
-  color?: HexColor | string
-
-  /**
-   * Callback function triggered when clicking the close button. Renders the close button if provided.
-   */
-  onClose?: () => void
-
-  /**
-   * Callback function triggered when clicking the undo button. Renders the undo button if provided.
-   */
-  onUndo?: () => void
+  /** Callback function triggered when clicking the undo button. Renders the undo button if provided. */
+  onUndo?: (() => void) | undefined
 }
 
 const sizeStyles: Record<AlertSize, { container: string; title: string; headerGap: string; message: string }> = {
@@ -89,47 +81,58 @@ const sizeStyles: Record<AlertSize, { container: string; title: string; headerGa
  */
 export const Alert = ({
   intent = 'default',
-  variant = 'filled',
-  size = 'lg',
+  variant = 'solid',
+  size = 'md',
   title,
   color,
   onClose,
   onUndo,
+  labels,
   className = '',
   style,
   children,
   ...props
 }: AlertProps) => {
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labels)
   const isAccent = intent === 'accent' && !color
   const isDefault = intent === 'default' && !color
   const accentColor = color || (intent === 'accent' ? 'var(--lithos-accent)' : colors[intent])
   const outlineColor = isDefault ? 'var(--lithos-border)' : accentColor
-  const isFilled = variant === 'filled'
-  const textColor = isFilled
+  const isSolid = variant === 'solid'
+  const isSoft = variant === 'soft'
+  const textColor = isSolid
     ? isAccent
       ? 'var(--lithos-accent-text)'
       : getContrastText(accentColor)
     : 'var(--lithos-text)'
   const sizing = sizeStyles[size]
 
-  const actionColor = isFilled ? textColor : outlineColor
+  const actionColor = isSolid ? textColor : outlineColor
 
   const classes = cn(
     'border-2 w-full rounded-(--lithos-radius)',
-    isFilled && 'border-(--lithos-border) shadow-[4px_4px_0px_0px_var(--lithos-shadow)]',
+    isSolid && 'border-(--lithos-border) shadow-[4px_4px_0px_0px_var(--lithos-shadow)]',
     sizing.container,
     className
   )
 
-  const computedStyle: CSSProperties = isFilled
+  const computedStyle: CSSProperties = isSolid
     ? { backgroundColor: accentColor, color: textColor, ...style }
-    : {
-        backgroundColor: 'var(--lithos-bg)',
-        color: textColor,
-        borderColor: outlineColor,
-        boxShadow: `4px 4px 0px 0px ${outlineColor}`,
-        ...style,
-      }
+    : isSoft
+      ? {
+          backgroundColor: `color-mix(in srgb, ${accentColor} 16%, var(--lithos-surface))`,
+          color: textColor,
+          borderColor: outlineColor,
+          boxShadow: `4px 4px 0px 0px ${outlineColor}`,
+          ...style,
+        }
+      : {
+          backgroundColor: 'var(--lithos-bg)',
+          color: textColor,
+          borderColor: outlineColor,
+          boxShadow: `4px 4px 0px 0px ${outlineColor}`,
+          ...style,
+        }
 
   return (
     <div role="alert" className={classes} style={computedStyle} {...props}>
@@ -138,7 +141,7 @@ export const Alert = ({
           {title && (
             <h4
               className={cn('font-black uppercase tracking-tighter leading-none m-0', sizing.title)}
-              style={!isFilled ? { color: outlineColor } : undefined}
+              style={!isSolid ? { color: outlineColor } : undefined}
             >
               {title}
             </h4>
@@ -149,10 +152,10 @@ export const Alert = ({
               {onUndo && (
                 <Button
                   onClick={onUndo}
-                  aria-label="Undo"
+                  aria-label={mergedLabels.undo}
                   className={cn('shrink-0', onClose && 'mr-3')}
                   style={{
-                    backgroundColor: isFilled ? accentColor : 'var(--lithos-bg)',
+                    backgroundColor: isSolid ? accentColor : 'var(--lithos-bg)',
                     borderColor: actionColor,
                     color: actionColor,
                     '--lithos-shadow': actionColor,
@@ -165,10 +168,10 @@ export const Alert = ({
               {onClose && (
                 <Button
                   onClick={onClose}
-                  aria-label="Close alert"
+                  aria-label={mergedLabels.close}
                   className="shrink-0"
                   style={{
-                    backgroundColor: isFilled ? accentColor : 'var(--lithos-bg)',
+                    backgroundColor: isSolid ? accentColor : 'var(--lithos-bg)',
                     borderColor: actionColor,
                     color: actionColor,
                     '--lithos-shadow': actionColor,

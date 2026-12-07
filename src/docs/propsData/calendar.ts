@@ -4,6 +4,13 @@ const calendarValueDefinition = 'type CalendarValue = Date | null | Date[] | Dat
 
 export const calendarPropsData: PropItem[] = [
   {
+    name: 'size',
+    type: 'LithosSize',
+    typeDefinition: "type LithosSize = 'sm' | 'md' | 'lg'",
+    defaultValue: "'md'",
+    description: 'Scale density for calendar padding and typography.',
+  },
+  {
     name: 'mode',
     type: 'CalendarMode',
     typeDefinition: "type CalendarMode = 'single' | 'multiple' | 'range' | 'rainbow'",
@@ -23,9 +30,14 @@ export const calendarPropsData: PropItem[] = [
     description: 'Initial selected date(s).',
   },
   {
-    name: 'onChange',
+    name: 'onValueChange',
     type: '(value: CalendarValue) => void',
     description: 'Callback when selection changes.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<CalendarLabels>',
+    description: 'Overridable navigation and selector accessibility labels.',
   },
   {
     name: 'month',

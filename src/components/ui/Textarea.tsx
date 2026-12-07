@@ -1,4 +1,4 @@
-import type { LithosElementProps } from '../../core/types'
+import type { LithosElementProps, LithosSize, LithosVariant, SizeProps, VariantProps } from '../../core/types'
 import { createContext, useContext, useEffect, useId, useMemo, useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
 import { cn } from '../../utils/cn'
@@ -14,35 +14,32 @@ interface FieldContextValue {
 const FieldContext = createContext<FieldContextValue | null>(null)
 
 /** Visual style treatment for the textarea surface. */
-export type TextareaVariant = 'plain' | 'outlined' | 'soft' | 'solid'
+export type TextareaVariant = LithosVariant
 
 /** Scale preset for textarea typography and spacing. */
-export type TextareaSize = 'sm' | 'default' | 'md' | 'lg'
+export type TextareaSize = LithosSize
 
 /** Allowed resize axes for the textarea element. */
 export type TextareaResize = 'none' | 'vertical' | 'horizontal' | 'both'
 
-export interface TextareaProps extends LithosElementProps<'textarea'> {
-  /** Visual treatment; validation is independent of the variant. */
-  variant?: TextareaVariant
-
-  /** Applies the shared error border and exposes the invalid state to assistive technology. */
-  invalid?: boolean
-
-  /** Controls typography and padding; use native rows to control height. */
-  size?: TextareaSize
+export interface TextareaProps
+  extends LithosElementProps<'textarea'>, SizeProps<TextareaSize>, VariantProps<TextareaVariant> {
+  /** Applies the shared danger border and exposes the invalid state to assistive technology. */
+  invalid?: boolean | undefined
 
   /** Starts at one row and grows with content, up to the CSS max-height. */
-  autoSize?: boolean
+  autoSize?: boolean | undefined
 
   /** Native resize affordance. */
-  resize?: TextareaResize
+  resize?: TextareaResize | undefined
+
+  /** Convenience callback invoked with the updated string value alongside native `onChange`. */
+  onValueChange?: ((value: string) => void) | undefined
 }
 
-// Match Input's one-row heights: 32, 40, 44 and 48px, including borders.
-const sizeClasses = {
+// Match Input's one-row heights: 32, 44 and 48px, including borders.
+const sizeClasses: Record<TextareaSize, string> = {
   sm: 'min-h-8 leading-5 text-xs px-2 py-1',
-  default: 'min-h-10 leading-5 text-sm px-3 py-2',
   md: 'min-h-11 leading-5 text-base px-3 py-2.5',
   lg: 'min-h-12 leading-5 text-lg px-4 py-3',
 }
@@ -71,7 +68,7 @@ export const Textarea = ({
   className,
   variant = 'outlined',
   invalid,
-  size = 'default',
+  size = 'md',
   autoSize = false,
   resize = autoSize ? 'none' : 'vertical',
   rows,
@@ -79,6 +76,8 @@ export const Textarea = ({
   'aria-invalid': ariaInvalid,
   id,
   'aria-describedby': ariaDescribedBy,
+  onChange,
+  onValueChange,
   ...props
 }: TextareaProps) => {
   const field = useContext(FieldContext)
@@ -91,6 +90,10 @@ export const Textarea = ({
       aria-describedby={descriptionIds}
       rows={rows ?? (autoSize ? 1 : 4)}
       aria-invalid={invalid || ariaInvalid}
+      onChange={(e) => {
+        onChange?.(e)
+        onValueChange?.(e.target.value)
+      }}
       className={cn(
         'block w-full min-w-0 rounded-(--lithos-radius) border-2 font-mono font-bold outline-none focus:shadow-[4px_4px_0_0_var(--lithos-shadow)]',
         variantClasses[variant],
@@ -102,7 +105,7 @@ export const Textarea = ({
           : 'transition-shadow motion-reduce:transition-none hover:shadow-[4px_4px_0_0_var(--lithos-shadow)]',
         className
       )}
-      style={invalid ? { borderColor: colors.error, ...style } : style}
+      style={invalid ? { borderColor: colors.danger, ...style } : style}
     />
   )
 }

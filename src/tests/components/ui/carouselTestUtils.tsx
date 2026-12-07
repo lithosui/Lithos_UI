@@ -7,7 +7,7 @@ const createMockContext = (overrides?: Partial<CarouselContextValue>): CarouselC
   scroll: vi.fn(),
   currentIndex: 0,
   totalSlides: 3,
-  mode: 'horizontal',
+  orientation: 'horizontal',
   containerRef: { current: null },
   handleScroll: vi.fn(),
   dragHandlers: {
@@ -26,6 +26,13 @@ const createMockContext = (overrides?: Partial<CarouselContextValue>): CarouselC
   bottomControls: false,
   registerSlide: vi.fn(() => vi.fn()),
   slideIds: [],
+  labels: {
+    region: 'Carousel',
+    previous: 'Previous slide',
+    next: 'Next slide',
+    slideOf: (current, total) => `Slide ${current} of ${total}`,
+    goToSlide: (slide) => `Move to the slide ${slide}`,
+  },
   ...overrides,
 })
 

@@ -3,6 +3,21 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps } from '../../../components/ui/Tabs'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'Tabs',
+  renderComponent: (props) => (
+    <Tabs defaultValue="tab1" {...props}>
+      <TabsList>
+        <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+        <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+      </TabsList>
+      <TabsContent value="tab1">Content 1</TabsContent>
+      <TabsContent value="tab2">Content 2</TabsContent>
+    </Tabs>
+  ),
+})
 
 describe('Tabs Component', () => {
   const renderTabs = (props: Partial<TabsProps> = {}) => {
@@ -55,8 +70,8 @@ describe('Tabs Component', () => {
     expect(screen.getByText('Content 2')).toBeInTheDocument()
   })
 
-  it('applies variant styles correctly (vertical)', () => {
-    renderTabs({ variant: 'vertical' })
+  it('applies orientation styles correctly (vertical)', () => {
+    renderTabs({ orientation: 'vertical' })
 
     const list = screen.getByTestId('tabs-list')
     expect(list).toHaveClass('flex-col')

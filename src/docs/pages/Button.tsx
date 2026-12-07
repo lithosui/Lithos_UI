@@ -200,8 +200,8 @@ export const ButtonDoc = () => (
       title="Vertical"
       description={
         <>
-          Set <Code text='mode="vertical"' /> to stack buttons instead — useful in narrow sidebars, mobile sheets, or
-          anywhere horizontal space is tight.
+          Set <Code text='orientation="vertical"' /> to stack buttons instead — useful in narrow sidebars, mobile
+          sheets, or anywhere horizontal space is tight.
         </>
       }
     >

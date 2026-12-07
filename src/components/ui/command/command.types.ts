@@ -3,10 +3,27 @@
  * - Defines metadata structures, context contracts, and configuration props for command palette primitives.
  */
 import type { ReactNode } from 'react'
-import type { LithosElementProps } from '../../../core/types'
+import type {
+  ControllableProps,
+  LithosElementProps,
+  LithosSize,
+  OverlayProps,
+  PartialLabels,
+} from '../../../core/types'
 import type { DialogProps } from '../Dialog'
 import type { KbdProps, KbdSize, KbdVariant } from '../Kbd'
 import type { BadgeProps } from '../Badge'
+
+/** Overridable UI and screen-reader labels for `Command`. */
+export interface CommandLabels {
+  inputPlaceholder: string
+  clearSearch: string
+  empty: string
+  navigate: string
+  select: string
+  close: string
+  itemCount: (count: number) => string
+}
 
 /**
  * Internal metadata structure representing a registered command item.
@@ -73,6 +90,12 @@ export interface CommandContextValue {
 
   /** Setter function to update open state visibility. */
   setIsOpen: (isOpen: boolean) => void
+
+  /** Scale step for command input and items. */
+  size: LithosSize
+
+  /** Merged UI and screen-reader labels. */
+  labels: CommandLabels
 }
 
 /**
@@ -86,18 +109,19 @@ export interface GroupContextValue {
 /**
  * Props for the root `Command` component.
  */
-export interface CommandProps extends LithosElementProps<'div'> {
-  /** Controlled search query value string. */
-  value?: string
-
-  /** Callback function triggered when search query changes. */
-  onValueChange?: (value: string) => void
+export interface CommandProps
+  extends Omit<LithosElementProps<'div'>, 'value' | 'defaultValue' | 'onChange'>, ControllableProps<string> {
+  /** Scale step for the command palette. @default 'md' */
+  size?: LithosSize | undefined
 
   /** Custom filtering function evaluating items against search queries and keywords. */
   filter?: (value: string, search: string, keywords?: string[]) => boolean
 
   /** Enforces that search query must be present to display items. */
   requireSearch?: boolean
+
+  /** Overridable UI and screen-reader labels. */
+  labels?: PartialLabels<CommandLabels> | undefined
 
   /** Child elements containing command inputs, lists, and items. */
   children?: ReactNode
@@ -218,7 +242,8 @@ export interface CommandFooterProps extends LithosElementProps<'div'> {
 /**
  * Props for the `CommandDialog` component.
  */
-export interface CommandDialogProps extends Omit<DialogProps, 'size' | 'variant'> {
+export interface CommandDialogProps
+  extends Omit<DialogProps, 'size' | 'variant' | 'open' | 'onOpenChange'>, OverlayProps {
   /** Command palette container elements. */
   children?: ReactNode
 }

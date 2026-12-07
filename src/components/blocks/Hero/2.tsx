@@ -23,7 +23,7 @@ const Hero2 = () => (
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-start w-full sm:w-auto">
           <Button className="w-full sm:w-auto text-lg px-8 py-4 sm:mr-4 mb-4 sm:mb-0">Start Free Trial</Button>
-          <Button variant="secondary" className="w-full sm:w-auto text-lg px-8 py-4">
+          <Button variant="outlined" intent="default" className="w-full sm:w-auto text-lg px-8 py-4">
             View Pricing
           </Button>
         </div>
@@ -31,7 +31,7 @@ const Hero2 = () => (
 
       <div className="lg:w-1/2 w-full lg:pl-6">
         <Card
-          variant="default"
+          variant="outlined"
           className="w-full h-full min-h-64 sm:min-h-96 flex items-center justify-center bg-(--lithos-bg)"
         >
           <p className="font-black uppercase tracking-widest text-(--lithos-text) opacity-50 text-center p-8">

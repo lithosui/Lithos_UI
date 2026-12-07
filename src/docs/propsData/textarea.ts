@@ -11,9 +11,14 @@ export const textareaPropsData: PropItem[] = [
   {
     name: 'size',
     type: 'TextareaSize',
-    typeDefinition: "type TextareaSize = 'sm' | 'default' | 'md' | 'lg'",
-    defaultValue: '"default"',
-    description: 'Shared Input typography and padding scale; one-row minimum heights are 32/40/44/48px.',
+    typeDefinition: "type TextareaSize = 'sm' | 'md' | 'lg'",
+    defaultValue: '"md"',
+    description: 'Shared Input typography and padding scale; one-row minimum heights match sm/md/lg.',
+  },
+  {
+    name: 'onValueChange',
+    type: '(value: string) => void',
+    description: 'Callback receiving the string value alongside native onChange.',
   },
   {
     name: 'resize',

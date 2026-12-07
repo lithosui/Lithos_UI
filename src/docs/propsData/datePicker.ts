@@ -18,7 +18,7 @@ export const datePickerPropsData: PropItem[] = [
     description: 'Initial selected value in uncontrolled mode.',
   },
   {
-    name: 'onChange',
+    name: 'onValueChange',
     type: '(value: DatePickerValue) => void',
     description: 'Callback fired when the selected value changes.',
   },
@@ -77,9 +77,26 @@ export const datePickerPropsData: PropItem[] = [
   },
   {
     name: 'size',
-    type: '"sm" | "default" | "md" | "lg"',
-    defaultValue: '"default"',
+    type: '"sm" | "md" | "lg"',
+    defaultValue: '"md"',
     description: 'Size variant controlling trigger height and padding.',
+  },
+  {
+    name: 'variant',
+    type: '"solid" | "outlined" | "soft"',
+    defaultValue: '"outlined"',
+    description: 'Structural surface shell variant for the trigger input.',
+  },
+  {
+    name: 'display',
+    type: '"single" | "dual"',
+    defaultValue: '"single"',
+    description: 'Single calendar vs side-by-side dual range calendar popover.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<DatePickerLabels>',
+    description: 'Overridable input, range, action, and calendar labels.',
   },
   {
     name: 'showPresets',

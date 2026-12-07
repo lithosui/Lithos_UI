@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { Button, ButtonGroup } from '../../../components/ui/Button'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Button', () => {
   it('renders with children', () => {
@@ -20,8 +21,8 @@ describe('Button', () => {
     expect(screen.getByRole('button')).toHaveAttribute('type', 'submit')
   })
 
-  it.each(['primary', 'secondary', 'accent', 'text'] as const)('renders the %s intent variant', (intent) => {
-    render(<Button variant={intent}>Click me</Button>)
+  it.each(['solid', 'outlined', 'soft', 'plain'] as const)('renders the %s variant', (variant) => {
+    render(<Button variant={variant}>Click me</Button>)
     expect(screen.getByRole('button')).toBeInTheDocument()
   })
 
@@ -52,10 +53,10 @@ describe('Button', () => {
     expect(handleClick).not.toHaveBeenCalled()
   })
 
-  it.each(['primary', 'secondary', 'accent', 'text'] as const)(
-    'has no accessibility violations — %s intent',
-    async (intent) => {
-      const { container } = render(<Button variant={intent}>Accessible</Button>)
+  it.each(['solid', 'outlined', 'soft', 'plain'] as const)(
+    'has no accessibility violations — %s variant',
+    async (variant) => {
+      const { container } = render(<Button variant={variant}>Accessible</Button>)
       const results = await axe(container)
       expect(results).toHaveNoViolations()
     }
@@ -129,14 +130,14 @@ describe('ButtonGroup', () => {
     expect(screen.getByRole('group')).toBeInTheDocument()
   })
 
-  it.each(['horizontal', 'vertical'] as const)('applies %s mode layout', (mode) => {
+  it.each(['horizontal', 'vertical'] as const)('applies %s orientation layout', (orientation) => {
     render(
-      <ButtonGroup mode={mode}>
+      <ButtonGroup orientation={orientation}>
         <Button>One</Button>
       </ButtonGroup>
     )
     const group = screen.getByRole('group')
-    expect(group.className).toContain(mode === 'vertical' ? 'flex-col' : 'flex-row')
+    expect(group.className).toContain(orientation === 'vertical' ? 'flex-col' : 'flex-row')
   })
 
   it('has no accessibility violations', async () => {
@@ -160,5 +161,12 @@ describe('ButtonGroup', () => {
     expect(root).toHaveClass('custom-class')
     expect(root).toHaveAttribute('id', 'custom-id')
     expect(root).toHaveAttribute('data-testid', 'custom-group')
+  })
+
+  describeLithosContract<HTMLButtonElement>({
+    name: 'Button',
+    renderComponent: (props) => <Button {...props}>Action</Button>,
+    supportsDisabled: true,
+    contrastCheck: {},
   })
 })

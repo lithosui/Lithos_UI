@@ -3,6 +3,17 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, it, expect } from 'vitest'
 import { Accordion, AccordionGroup } from '../../../components/ui/Accordion'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'Accordion',
+  renderComponent: (props) => (
+    <Accordion title="Contract Title" {...props}>
+      Contract Content
+    </Accordion>
+  ),
+  getPrimaryElement: (container) => container.firstElementChild as HTMLDivElement,
+})
 
 describe('Accordion', () => {
   it('renders title and content', () => {
@@ -41,6 +52,19 @@ describe('Accordion', () => {
     expect(root).toHaveClass('custom-class')
     expect(root).toHaveAttribute('id', 'custom-id')
     expect(root).toHaveAttribute('data-testid', 'custom-accordion')
+  })
+
+  it('disables the trigger button and prevents toggling when disabled={true}', async () => {
+    const user = userEvent.setup()
+    render(
+      <Accordion title="Locked" disabled>
+        Hidden
+      </Accordion>
+    )
+    const button = screen.getByRole('button', { name: /Locked/i })
+    expect(button).toBeDisabled()
+    await user.click(button)
+    expect(button).toHaveAttribute('aria-expanded', 'false')
   })
 })
 

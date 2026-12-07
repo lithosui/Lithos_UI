@@ -10,13 +10,19 @@ export const CompoundDatePicker = () => {
   const [date, setDate] = useState<DatePickerValue>(new Date())
 
   return (
-    <DatePicker value={date} onChange={setDate}>
+    <DatePicker value={date} onValueChange={setDate}>
       <DatePickerTrigger asChild>
-        <Button variant="secondary">Custom Trigger: {date instanceof Date ? formatDate(date) : 'Choose date'}</Button>
+        <Button variant="outlined" intent="default">
+          Custom Trigger: {date instanceof Date ? formatDate(date) : 'Choose date'}
+        </Button>
       </DatePickerTrigger>
       <DatePickerContent>
         <DatePickerPresets />
-        <Calendar mode="single" value={date as CalendarValue} onChange={(next) => setDate(next as DatePickerValue)} />
+        <Calendar
+          mode="single"
+          value={date as CalendarValue}
+          onValueChange={(next) => setDate(next as DatePickerValue)}
+        />
       </DatePickerContent>
     </DatePicker>
   )

@@ -20,8 +20,7 @@ import { IconArrowUp } from '../icons/IconArrowUp'
  * @returns Button navigation element.
  */
 export const CarouselButton = ({ direction = 'forwards', children, label, onClick, ...props }: CarouselButtonProps) => {
-  const { scroll, mode } = useCarousel()
-  const vertical = mode === 'vertical'
+  const { scroll, vertical } = useCarousel()
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     scroll(direction)
@@ -42,18 +41,10 @@ interface ButtonVariantProp extends ComponentPropsWithRef<typeof CarouselButton>
   label?: string
 }
 
-const DEFAULT_PREV_LABEL = 'Previous slide'
-const DEFAULT_NEXT_LABEL = 'Next slide'
-
-/**
- * Previous slide navigation trigger button component.
- *
- * @param props - Button properties. - {@link ButtonVariantProp}
- * @returns Previous navigation button element.
- */
-export const CarouselPrev = (props: ButtonVariantProp) => (
-  <CarouselButton {...props} label={props.label || DEFAULT_PREV_LABEL} direction="backwards" />
-)
+export const CarouselPrev = (props: ButtonVariantProp) => {
+  const { labels } = useCarousel()
+  return <CarouselButton {...props} label={props.label || labels.previous} direction="backwards" />
+}
 
 /**
  * Next slide navigation trigger button component.
@@ -61,6 +52,7 @@ export const CarouselPrev = (props: ButtonVariantProp) => (
  * @param props - Button properties. - {@link ButtonVariantProp}
  * @returns Next navigation button element.
  */
-export const CarouselNext = (props: ButtonVariantProp) => (
-  <CarouselButton {...props} label={props.label || DEFAULT_NEXT_LABEL} />
-)
+export const CarouselNext = (props: ButtonVariantProp) => {
+  const { labels } = useCarousel()
+  return <CarouselButton {...props} label={props.label || labels.next} />
+}

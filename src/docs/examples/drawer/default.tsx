@@ -20,7 +20,7 @@ export const DefaultDrawerExample = () => {
       <div className="flex h-full w-80 flex-col bg-(--lithos-surface) p-6">
         <div className="flex items-center justify-between border-b border-(--lithos-border) pb-4">
           <h2 className="text-lg font-semibold">Menu</h2>
-          <Button variant="text" onClick={() => onOpenChange(false)} aria-label="Close menu">
+          <Button variant="plain" onClick={() => onOpenChange(false)} aria-label="Close menu">
             <IconClose aria-hidden="true" />
           </Button>
         </div>

@@ -6,7 +6,7 @@ const iconConfigDef = `type ToastIconConfig =
 | {
     default?: ReactNode | ((props: IconProps) => ReactNode)
     success?: ReactNode | ((props: IconProps) => ReactNode)
-    error?: ReactNode | ((props: IconProps) => ReactNode)
+    danger?: ReactNode | ((props: IconProps) => ReactNode)
     loading?: ReactNode | ((props: IconProps) => ReactNode)
     warning?: ReactNode | ((props: IconProps) => ReactNode)
     info?: ReactNode | ((props: IconProps) => ReactNode)
@@ -29,7 +29,7 @@ export const toastProviderPropsData: PropItem[] = [
 
 type ToastDurationMap = {
   success?: number
-  error?: number
+  danger?: number
   warning?: number
   info?: number
   default?: number
@@ -44,6 +44,18 @@ type ToastDurationMap = {
     typeDefinition: "type ToastPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
     defaultValue: "'bottom-right'",
     description: 'Corner position on the viewport where toasts will be.',
+  },
+  {
+    name: 'variant',
+    type: 'ToastVariant',
+    typeDefinition: "type ToastVariant = 'solid' | 'outlined'",
+    defaultValue: "'solid'",
+    description: 'Default structural surface shell variant across the provider.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<ToastLabels>',
+    description: 'Overridable UI and screen-reader labels across all toasts.',
   },
   {
     name: 'showProgress',
@@ -90,9 +102,16 @@ export const toastPropsData: PropItem[] = [
   {
     name: 'intent',
     type: 'ToastIntent',
-    typeDefinition: "type ToastIntent = 'default' | 'success' | 'error' | 'warning' | 'info' | 'accent'",
+    typeDefinition: "type ToastIntent = 'default' | 'success' | 'danger' | 'warning' | 'info' | 'accent'",
     defaultValue: '"default"',
-    description: 'Defines the structural intent and default styling variant.',
+    description: 'Defines the semantic intent tone.',
+  },
+  {
+    name: 'variant',
+    type: 'ToastVariant',
+    typeDefinition: "type ToastVariant = 'solid' | 'outlined'",
+    defaultValue: "'solid'",
+    description: 'Structural surface shell variant.',
   },
   {
     name: 'label',
@@ -110,6 +129,18 @@ export const toastPropsData: PropItem[] = [
     type: 'number',
     defaultValue: '5000',
     description: 'Custom lifetime in milliseconds for this specific toast, overriding the provider setting.',
+  },
+  {
+    name: 'variant',
+    type: 'ToastVariant',
+    typeDefinition: "type ToastVariant = 'solid' | 'outlined'",
+    defaultValue: "'solid'",
+    description: 'Default structural surface shell variant across the provider.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<ToastLabels>',
+    description: 'Overridable UI and screen-reader labels across all toasts.',
   },
   {
     name: 'showProgress',
@@ -156,6 +187,6 @@ export const toastPropsData: PropItem[] = [
     name: 'preserveIntent',
     type: 'boolean',
     defaultValue: 'false',
-    description: "Prevents intent from changing to 'success' or 'error' automatically when an async action finishes.",
+    description: "Prevents intent from changing to 'success' or 'danger' automatically when an async action finishes.",
   },
 ]

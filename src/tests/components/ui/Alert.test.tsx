@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { Alert } from '../../../components/ui/Alert'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Alert', () => {
   it('renders the message', () => {
@@ -20,12 +21,12 @@ describe('Alert', () => {
     expect(screen.queryByRole('heading')).not.toBeInTheDocument()
   })
 
-  it.each(['default', 'success', 'error', 'warning', 'info', 'accent'] as const)('renders the %s type', (type) => {
+  it.each(['default', 'success', 'danger', 'warning', 'info', 'accent'] as const)('renders the %s type', (type) => {
     render(<Alert intent={type}>Message</Alert>)
     expect(screen.getByRole('alert')).toBeInTheDocument()
   })
 
-  it.each(['filled', 'outlined'] as const)('renders the %s variant', (variant) => {
+  it.each(['solid', 'outlined', 'soft'] as const)('renders the %s variant', (variant) => {
     render(<Alert variant={variant}>Message</Alert>)
     expect(screen.getByRole('alert')).toBeInTheDocument()
   })
@@ -80,7 +81,7 @@ describe('Alert', () => {
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 
-  it.each(['default', 'success', 'error', 'warning', 'info', 'accent'] as const)(
+  it.each(['default', 'success', 'danger', 'warning', 'info', 'accent'] as const)(
     'has no accessibility violations — %s type',
     async (type) => {
       const { container } = render(
@@ -101,5 +102,21 @@ describe('Alert', () => {
     )
     const results = await axe(container)
     expect(results).toHaveNoViolations()
+  })
+
+  describeLithosContract<HTMLDivElement>({
+    name: 'Alert',
+    renderComponent: (props) => (
+      <Alert title="Notice" onClose={() => {}} {...props}>
+        Alert body
+      </Alert>
+    ),
+    labelsCheck: {
+      override: { close: 'Dismiss plaque' },
+      assertPresent: () => {
+        expect(screen.getByRole('button', { name: 'Dismiss plaque' })).toBeInTheDocument()
+      },
+    },
+    contrastCheck: {},
   })
 })

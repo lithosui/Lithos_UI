@@ -23,7 +23,7 @@ export const DocsRoutes = () => {
                   <>
                     {unreleasedInfo && (
                       <div className="mx-auto max-w-5xl px-6">
-                        <Marquee variant="warning" className="mb-6">
+                        <Marquee variant="solid" intent="warning" className="mb-6">
                           <span className="font-mono font-black text-xs uppercase tracking-wider">
                             {unreleasedInfo.warningMessage}
                           </span>

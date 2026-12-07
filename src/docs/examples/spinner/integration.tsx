@@ -10,12 +10,12 @@ export const SpinnerIntegration = () => {
       {/* Button Examples */}
       <div className="flex flex-wrap justify-center -m-3">
         <div className="p-3">
-          <Button disabled variant="primary" iconLeft={<Spinner size={16} icon="FiSettings" />}>
+          <Button disabled variant="solid" iconLeft={<Spinner size={16} icon="FiSettings" />}>
             Applying Configuration
           </Button>
         </div>
         <div className="p-3">
-          <Button disabled variant="inverse" iconLeft={<Spinner size={16} icon="PiSpinnerGap" />}>
+          <Button disabled variant="solid" intent="default" iconLeft={<Spinner size={16} icon="PiSpinnerGap" />}>
             Authenticating
           </Button>
         </div>

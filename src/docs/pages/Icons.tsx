@@ -347,7 +347,8 @@ export const IconsDoc = () => {
           {!isSearching && filteredIcons.length > 10 && (
             <div className="mt-8 flex justify-center">
               <Button
-                variant="secondary"
+                variant="outlined"
+                intent="default"
                 onClick={() => setIsExpanded(!isExpanded)}
                 className="cursor-pointer text-xs font-mono font-bold uppercase tracking-wider px-5 py-2"
               >

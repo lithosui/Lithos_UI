@@ -8,64 +8,47 @@
 
 import { type ReactNode, Children } from 'react'
 import { cn } from '../../utils/cn'
-import type { LithosElementProps } from '../../core/types'
+import type {
+  IntentProps,
+  LithosElementProps,
+  LithosIntent,
+  LithosSize,
+  LithosVariant,
+  SizeProps,
+  VariantProps,
+} from '../../core/types'
 
-/**
- * Visual styling variants for the Marquee container.
- */
-export type MarqueeVariants = 'default' | 'accent' | 'warning' | 'ghost' | 'bordered'
+/** Visual styling variants for the Marquee container. */
+export type MarqueeVariants = LithosVariant
 
-/**
- * Direction of the continuous scrolling track.
- */
+/** Semantic tone intents for the Marquee container. */
+export type MarqueeIntent = Extract<LithosIntent, 'default' | 'accent' | 'warning'>
+
+/** Direction of the continuous scrolling track. */
 export type MarqueeDirection = 'left' | 'right'
 
-/**
- * Speed preset or numeric duration in seconds for one full loop cycle.
- */
+/** Speed preset or numeric duration in seconds for one full loop cycle. */
 export type MarqueeSpeed = 'slow' | 'normal' | 'fast' | number
 
-export interface MarqueeProps extends LithosElementProps<'div'> {
-  /**
-   * The content items to loop continuously.
-   */
+export interface MarqueeProps
+  extends LithosElementProps<'div'>, SizeProps<LithosSize>, VariantProps<MarqueeVariants>, IntentProps<MarqueeIntent> {
+  /** The content items to loop continuously. */
   children: ReactNode
 
-  /**
-   * Visual theme variant styling.
-   * @default 'default'
-   */
-  variant?: MarqueeVariants
+  /** Direction of horizontal translation. @default 'left' */
+  direction?: MarqueeDirection | undefined
 
-  /**
-   * Direction of horizontal translation.
-   * @default 'left'
-   */
-  direction?: MarqueeDirection
+  /** Scrolling speed preset or numeric duration in seconds for a full cycle. @default 'normal' */
+  speed?: MarqueeSpeed | undefined
 
-  /**
-   * Scrolling speed preset or numeric duration in seconds for a full cycle.
-   * @default 'normal'
-   */
-  speed?: MarqueeSpeed
+  /** Disables the default pause-on-hover behavior, keeping the animation continuously scrolling. @default false */
+  noPause?: boolean | undefined
 
-  /**
-   * Disables the default pause-on-hover behavior, keeping the animation continuously scrolling.
-   * @default false
-   */
-  noPause?: boolean
+  /** Applies horizontal gradient fade masks to the left and right edges. @default false */
+  fadeEdges?: boolean | undefined
 
-  /**
-   * Applies horizontal gradient fade masks to the left and right edges.
-   * @default false
-   */
-  fadeEdges?: boolean
-
-  /**
-   * Number of times the children are cloned within each track to ensure full-width continuity.
-   * @default 3
-   */
-  repeat?: number
+  /** Number of times the children are cloned within each track to ensure full-width continuity. @default 3 */
+  repeat?: number | undefined
 }
 
 const SPEED_PRESETS: Record<'slow' | 'normal' | 'fast', number> = {
@@ -74,15 +57,39 @@ const SPEED_PRESETS: Record<'slow' | 'normal' | 'fast', number> = {
   fast: 18,
 }
 
-const VARIANT_STYLES: Record<MarqueeVariants, string> = {
-  default:
-    'border-2 border-(--lithos-border) bg-(--lithos-surface) text-(--lithos-text) shadow-[4px_4px_0_0_var(--lithos-shadow)] rounded-(--lithos-radius)',
-  accent:
-    'border-2 border-(--lithos-border) bg-(--lithos-accent) text-(--lithos-accent-text) shadow-[4px_4px_0_0_var(--lithos-shadow)] rounded-(--lithos-radius)',
-  warning:
-    'border-2 border-(--lithos-border) bg-[#ffea00] text-[#000000] font-black shadow-[4px_4px_0_0_var(--lithos-shadow)] rounded-(--lithos-radius)',
-  bordered: 'border-y-2 border-(--lithos-border) bg-(--lithos-surface) text-(--lithos-text)',
-  ghost: 'bg-transparent text-(--lithos-text)',
+const SIZE_STYLES: Record<LithosSize, string> = {
+  sm: 'py-1.5 text-xs',
+  md: 'py-2.5 text-sm',
+  lg: 'py-3.5 text-base',
+}
+
+const resolveMarqueeClasses = (variant: MarqueeVariants, intent: MarqueeIntent): string => {
+  if (variant === 'plain') {
+    return 'bg-transparent text-(--lithos-text)'
+  }
+
+  if (variant === 'soft') {
+    const bg =
+      intent === 'warning'
+        ? 'bg-[#ffea00]/25 text-(--lithos-text)'
+        : intent === 'accent'
+          ? 'bg-[color-mix(in_srgb,var(--lithos-accent)_16%,var(--lithos-surface))] text-(--lithos-text)'
+          : 'bg-(--lithos-surface-hover) text-(--lithos-text)'
+    return `border-y-2 border-(--lithos-border) ${bg}`
+  }
+
+  if (variant === 'solid') {
+    if (intent === 'warning') {
+      return 'border-2 border-(--lithos-border) bg-[#ffea00] text-[#000000] font-black shadow-[4px_4px_0_0_var(--lithos-shadow)] rounded-(--lithos-radius)'
+    }
+    if (intent === 'accent') {
+      return 'border-2 border-(--lithos-border) bg-(--lithos-accent) text-(--lithos-accent-text) shadow-[4px_4px_0_0_var(--lithos-shadow)] rounded-(--lithos-radius)'
+    }
+    return 'border-2 border-(--lithos-border) bg-(--lithos-surface) text-(--lithos-text) shadow-[4px_4px_0_0_var(--lithos-shadow)] rounded-(--lithos-radius)'
+  }
+
+  // outlined (default)
+  return 'border-y-2 border-(--lithos-border) bg-(--lithos-surface) text-(--lithos-text)'
 }
 
 /**
@@ -90,7 +97,9 @@ const VARIANT_STYLES: Record<MarqueeVariants, string> = {
  */
 export const Marquee = ({
   children,
-  variant = 'default',
+  size = 'md',
+  variant = 'outlined',
+  intent = 'default',
   direction = 'left',
   speed = 'normal',
   noPause = false,
@@ -105,8 +114,9 @@ export const Marquee = ({
   const animationName = direction === 'right' ? 'lithos-marquee-right' : 'lithos-marquee-left'
 
   const containerClasses = cn(
-    'group relative flex w-full overflow-hidden select-none py-2.5',
-    VARIANT_STYLES[variant],
+    'group relative flex w-full overflow-hidden select-none',
+    SIZE_STYLES[size],
+    resolveMarqueeClasses(variant, intent),
     className
   )
 

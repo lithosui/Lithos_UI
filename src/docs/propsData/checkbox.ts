@@ -77,13 +77,19 @@ export const checkboxGroupPropsData: PropItem[] = [
   {
     name: 'value',
     type: 'string[]',
-    required: true,
-    description: 'Array of the checked child values. CheckboxGroup is always controlled.',
+    required: false,
+    description: 'Controlled array of checked child values.',
   },
   {
-    name: 'onChange',
+    name: 'defaultValue',
+    type: 'string[]',
+    required: false,
+    description: 'Initial array of checked child values in uncontrolled mode.',
+  },
+  {
+    name: 'onValueChange',
     type: '(value: string[]) => void',
-    required: true,
+    required: false,
     description: 'Called with the next array whenever a child Checkbox is toggled.',
   },
   {

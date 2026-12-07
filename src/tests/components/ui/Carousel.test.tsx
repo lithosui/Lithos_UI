@@ -3,6 +3,25 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { Carousel, CarouselSlide } from '../../../components/ui/Carousel'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'Carousel',
+  supportsRef: false,
+  renderComponent: (props) => (
+    <Carousel {...props}>
+      <CarouselSlide>Slide 1</CarouselSlide>
+      <CarouselSlide>Slide 2</CarouselSlide>
+    </Carousel>
+  ),
+  labelsCheck: {
+    override: { region: 'Featured gallery', next: 'Forward slide' },
+    assertPresent: (container) => {
+      expect(container.querySelector('[role="region"][aria-label="Featured gallery"]')).toBeInTheDocument()
+      expect(container.querySelector('button[aria-label="Forward slide"]')).toBeInTheDocument()
+    },
+  },
+})
 
 describe('Carousel', () => {
   it('renders with 2 children (slides)', () => {

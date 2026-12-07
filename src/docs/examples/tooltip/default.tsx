@@ -5,7 +5,9 @@ export const DefaultExample = () => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="secondary">Hover Me</Button>
+        <Button variant="outlined" intent="default">
+          Hover Me
+        </Button>
       </TooltipTrigger>
       <TooltipContent>
         <p>This is a neo-brutalist tooltip.</p>

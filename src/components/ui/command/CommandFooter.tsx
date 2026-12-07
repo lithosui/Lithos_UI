@@ -20,7 +20,7 @@ export const CommandFooter = ({
   children,
   ...rest
 }: CommandFooterProps) => {
-  const { visibleItemsCount, isOpen } = useCommand()
+  const { visibleItemsCount, isOpen, labels } = useCommand()
 
   return (
     <div
@@ -39,31 +39,31 @@ export const CommandFooter = ({
           {showNavigationHints && (
             <div className="flex items-center space-x-2.5">
               <span className="inline-flex items-center space-x-1">
-                <Kbd size="xs" variant="subtle">
+                <Kbd size="xs" variant="soft">
                   ↑
                 </Kbd>
-                <Kbd size="xs" variant="subtle">
+                <Kbd size="xs" variant="soft">
                   ↓
                 </Kbd>
-                <span className="text-[11px] opacity-70">Navigate</span>
+                <span className="text-[11px] opacity-70">{labels.navigate}</span>
               </span>
               <span className="inline-flex items-center space-x-1">
-                <Kbd size="xs" variant="subtle">
+                <Kbd size="xs" variant="soft">
                   ↵
                 </Kbd>
-                <span className="text-[11px] opacity-70">Select</span>
+                <span className="text-[11px] opacity-70">{labels.select}</span>
               </span>
               <span className="inline-flex items-center space-x-1">
-                <Kbd size="xs" variant="subtle">
+                <Kbd size="xs" variant="soft">
                   Esc
                 </Kbd>
-                <span className="text-[11px] opacity-70">Close</span>
+                <span className="text-[11px] opacity-70">{labels.close}</span>
               </span>
             </div>
           )}
           {showItemCount && (
             <div className="ml-auto inline-flex items-center text-[10px] font-bold uppercase tracking-wider opacity-50">
-              {visibleItemsCount} {visibleItemsCount === 1 ? 'item' : 'items'}
+              {labels.itemCount(visibleItemsCount)}
             </div>
           )}
         </>

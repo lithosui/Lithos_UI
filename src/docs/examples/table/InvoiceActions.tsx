@@ -34,7 +34,7 @@ export const InvoiceEditor = ({ actions }: { actions: ReturnType<typeof useInvoi
         <Button className="mr-3" disabled={!actions.editedCustomer.trim()} onClick={actions.saveEdit}>
           Save
         </Button>
-        <Button variant="secondary" onClick={actions.cancelEdit}>
+        <Button variant="outlined" intent="default" onClick={actions.cancelEdit}>
           Cancel
         </Button>
       </div>
@@ -43,7 +43,7 @@ export const InvoiceEditor = ({ actions }: { actions: ReturnType<typeof useInvoi
 }
 
 export const InvoiceDetails = ({ actions }: { actions: ReturnType<typeof useInvoiceActions> }) => (
-  <Dialog open={Boolean(actions.viewing)} onClose={actions.closeView} size="sm">
+  <Dialog open={Boolean(actions.viewing)} onOpenChange={(isOpen) => !isOpen && actions.closeView()} size="sm">
     <DialogHeader>
       <DialogTitle>Invoice {actions.viewing?.id}</DialogTitle>
     </DialogHeader>

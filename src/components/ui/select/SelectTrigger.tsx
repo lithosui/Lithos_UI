@@ -25,7 +25,7 @@ export const SelectTrigger = ({
   placeholder,
   ...rest
 }: SelectTriggerProps) => {
-  const { open: contextOpen } = useSelect()
+  const { open: contextOpen, size, variant, invalid, required } = useSelect()
   const { labelId } = usePopoverContext()
 
   const isOpen = openProp ?? contextOpen
@@ -35,9 +35,13 @@ export const SelectTrigger = ({
     <PopoverTrigger asChild>
       <Button
         id={labelId}
-        variant="secondary"
+        size={size}
+        variant={variant}
+        intent={invalid ? 'danger' : 'default'}
         className={['justify-start', isOpen && 'hover:shadow-[2px_2px_0_0_var(--lithos-shadow)]', className]}
         aria-label={computedAriaLabel}
+        aria-invalid={invalid || undefined}
+        aria-required={required || undefined}
         {...rest}
       >
         {children}

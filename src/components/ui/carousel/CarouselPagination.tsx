@@ -22,10 +22,11 @@ const iconClass = {
  * @param props - Pagination properties including accessibility label templates. - {@link CarouselPaginationProps}
  * @returns Pagination container element.
  */
-export const CarouselPagination = ({ className, label = 'Move to the slide $', ...rest }: CarouselPaginationProps) => {
-  const { currentIndex, totalSlides, scroll, slideSelector, showCounter, bottomControls, mode } = useCarousel()
+export const CarouselPagination = ({ className, label, ...rest }: CarouselPaginationProps) => {
+  const { currentIndex, totalSlides, scroll, slideSelector, showCounter, bottomControls, vertical, labels } =
+    useCarousel()
+
   const selectors = []
-  const vertical = mode === 'vertical'
 
   for (let i = 0; i < totalSlides; i++) {
     const isLast = i === totalSlides - 1
@@ -46,10 +47,10 @@ export const CarouselPagination = ({ className, label = 'Move to the slide $', .
     selectors.push(
       <Button
         className={classes}
-        variant={isSelected ? 'primary' : 'text'}
+        variant={isSelected ? 'solid' : 'plain'}
         onClick={() => scroll(i)}
         key={`slider-selector-${i}`}
-        aria-label={label.replace('$', String(i + 1))}
+        aria-label={label ? label.replace('$', String(i + 1)) : labels.goToSlide(i + 1)}
         aria-current={isSelected ? 'true' : undefined}
         aria-hidden={shouldHide || undefined}
         tabIndex={shouldHide ? -1 : undefined}

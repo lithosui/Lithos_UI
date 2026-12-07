@@ -59,7 +59,7 @@ export const CallToAction = () => {
 
         <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
           <Button
-            variant="primary"
+            variant="solid"
             onClick={() => navigate('/docs/installation')}
             iconRight={<IconArrowRight size={16} />}
             className="w-full sm:w-auto px-8 py-4 text-sm font-black uppercase tracking-wider flex items-center justify-center"
@@ -68,7 +68,8 @@ export const CallToAction = () => {
           </Button>
 
           <Button
-            variant="secondary"
+            variant="outlined"
+            intent="default"
             onClick={() => window.open('https://github.com/lithosui/Lithos_UI', '_blank')}
             className="w-full sm:w-auto px-8 py-4 text-sm font-black uppercase tracking-wider flex items-center justify-center"
           >

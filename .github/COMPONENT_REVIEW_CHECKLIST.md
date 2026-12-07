@@ -1,6 +1,6 @@
 # Component Documentation Review Checklist
 
-Use this checklist when reviewing new component PRs. Copy the template below, fill it out, and share with reviewers for consistent, thorough feedback.
+Use this checklist alongside **[COMPONENT_STANDARD.md](../COMPONENT_STANDARD.md)** when reviewing new or updated component PRs. Copy the template below, fill it out, and share with reviewers for consistent, thorough feedback.
 
 ---
 
@@ -10,12 +10,13 @@ Use this checklist when reviewing new component PRs. Copy the template below, fi
 **Component:** Pagination
 **PR:** #350
 
-### 1. COMPONENT FILE
+### 1. COMPONENT FILE & STANDARD CONTRACT
+- [x] Component conforms to `COMPONENT_STANDARD.md` (`size` defaults `'md'`, `variant` ≠ `intent`, native state flags, `labels` override)
 - [x] Component exported from `src/index.ts`
-- [x] TypeScript types properly defined (Props interface, variants)
-- [x] Default props sensible
+- [x] TypeScript types extend shared contracts from `src/core/types.ts` (`SizeProps`, `VariantProps`, `IntentProps`, `ControllableProps`, `OverlayProps`, `LabelsProps`)
+- [x] Default props sensible and uncontrolled by default
 - [x] Accessibility attributes in place (aria-*, role, etc.)
-- [x] Event handlers follow naming convention (`onEventName`)
+- [x] Event handlers follow naming convention (`onValueChange`, `onCheckedChange`, `onOpenChange`, native `onChange` preserved)
 
 ### 2. REGISTRY & NAVIGATION
 - [x] Entry added to `src/cli/registry.ts` in alphabetical order
@@ -35,7 +36,7 @@ Use this checklist when reviewing new component PRs. Copy the template below, fi
 - [x] All section IDs match TOC entries
 
 ### 4. EXAMPLE FILES (`src/docs/examples/[component]/`)
-- [x] **Basic/Default** example shows simplest usage
+- [x] **Basic/Default** example requires zero `useState` and is ~5 lines of JSX or less
 - [x] **Variant/Style examples** show real consumer code, NOT loops/maps over const arrays
   - ❌ Bad: `{['sm', 'md'].map(size => <Component size={size} />)}`
   - ✅ Good: `<Component size="sm" />` and `<Component size="md" />` as separate JSX
@@ -54,6 +55,7 @@ Use this checklist when reviewing new component PRs. Copy the template below, fi
 - [x] `className / ref / native props` entries are clear (or split into separate rows)
 
 ### 6. TESTS (`src/tests/components/ui/[Component].test.tsx`)
+- [x] Executes `describeLithosContract` (`ref`, `className`, `...props`, `disabled`, `labels`, YIQ contrast, `jest-axe`)
 - [x] Unit tests for core functionality
 - [x] Accessibility tests (axe checks)
 - [x] Keyboard interaction tests

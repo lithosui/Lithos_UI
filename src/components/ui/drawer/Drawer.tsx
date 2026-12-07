@@ -4,18 +4,27 @@
  * - Integrates accessibility features, popovers, portals, and gesture swipe interactions.
  */
 import { useEffect, useRef, useMemo, useId, lazy, Suspense, isValidElement, cloneElement, type MouseEvent } from 'react'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
+import { useControllableState } from '../../../core/hooks/useControllableState'
 import { cn } from '../../../utils/cn'
 import { Popover, PopoverTrigger, PopoverContent } from '../Popover'
 import { FloatingPortal } from '@floating-ui/react'
 
 import { DrawerContext } from './useDrawer'
+import { DrawerHeader } from './DrawerHeader'
+import { DrawerTitle } from './DrawerTitle'
+import { DrawerBody } from './DrawerBody'
 import { getDrawerClasses, getDuration } from './drawer.utils'
-import type { DrawerProps } from './drawer.types'
+import type { DrawerLabels, DrawerProps } from './drawer.types'
 import { useSwipe } from '../../../core/hooks/useSwipe'
 import { DrawerIndicator } from './DrawerIndicator'
 import { useMediaQuery } from '../../../core/hooks/useMediaQuery'
 
 const Dialog = lazy(() => import('../Dialog').then((mod) => ({ default: mod.Dialog })))
+
+const DEFAULT_LABELS: DrawerLabels = {
+  indicator: 'Drag handle',
+}
 
 /**
  * Root overlay drawer component managing temporary slide-out panels, touch gestures, and responsive dialog fallback modes.
@@ -24,12 +33,17 @@ const Dialog = lazy(() => import('../Dialog').then((mod) => ({ default: mod.Dial
  * @returns Drawer portal container element.
  */
 export const Drawer = ({
-  open,
-  onOpenChange,
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange: onOpenChangeProp,
+  size = 'md',
+  variant = 'outlined',
   mode = 'default',
   placement = mode === 'responsive' ? 'bottom' : 'right',
   transition = 'slide',
   transformOrigin,
+  title,
+  description,
   children,
   onEnter,
   onExit,
@@ -44,8 +58,17 @@ export const Drawer = ({
   allowSwipeOnContent = true,
   indicator = placement === 'bottom' || placement === 'top',
   indicatorLabel,
+  labels: labelsProp,
   threshold = 100,
+  ...rest
 }: DrawerProps) => {
+  const [open, setOpen] = useControllableState({
+    value: controlledOpen,
+    defaultValue: defaultOpen,
+    onChange: onOpenChangeProp,
+  })
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labelsProp)
+  const resolvedIndicatorLabel = indicatorLabel ?? mergedLabels.indicator
   const isFirstRender = useRef(true)
   const isDesktop = useMediaQuery('(min-width: 768px)')
 
@@ -68,7 +91,7 @@ export const Drawer = ({
   const { handlers: swipeHandlers, style: swipeStyle } = useSwipe({
     placement,
     open,
-    onDismiss: () => onOpenChange(false),
+    onDismiss: () => setOpen(false),
     threshold,
     allowSwipeOnContent,
   })
@@ -116,7 +139,7 @@ export const Drawer = ({
     ? cloneElement(trigger, {
         onClick: (e: MouseEvent) => {
           ;(trigger.props as { onClick?: (e: MouseEvent) => void }).onClick?.(e)
-          onOpenChange(true)
+          setOpen(true)
         },
       } as Record<string, unknown>)
     : trigger
@@ -124,21 +147,38 @@ export const Drawer = ({
   const contextValue = useMemo(
     () => ({
       open,
-      onOpenChange,
+      onOpenChange: setOpen,
       mode,
       isDesktop,
       titleId,
     }),
-    [open, onOpenChange, mode, isDesktop, titleId]
+    [open, setOpen, mode, isDesktop, titleId]
   )
+
+  const contentBody =
+    title !== undefined || description !== undefined ? (
+      <>
+        {title !== undefined && (
+          <DrawerHeader>
+            <DrawerTitle>{title}</DrawerTitle>
+          </DrawerHeader>
+        )}
+        <DrawerBody>
+          {description !== undefined && <p className="mt-0 mb-3 font-body opacity-80">{description}</p>}
+          {children}
+        </DrawerBody>
+      </>
+    ) : (
+      children
+    )
 
   if (shouldRenderDialog) {
     return (
       <DrawerContext.Provider value={contextValue}>
         {desktopTrigger}
         <Suspense fallback={null}>
-          <Dialog open={open} onClose={() => onOpenChange(false)}>
-            {children}
+          <Dialog open={open} onOpenChange={setOpen} size={size} variant={variant}>
+            {contentBody}
           </Dialog>
         </Suspense>
       </DrawerContext.Provider>
@@ -161,7 +201,7 @@ export const Drawer = ({
   )
 
   return (
-    <Popover matchTriggerWidth={false} open={open} onOpenChange={onOpenChange}>
+    <Popover matchTriggerWidth={false} open={open} onOpenChange={setOpen} size={size} variant={variant}>
       {trigger && <PopoverTrigger asChild>{trigger}</PopoverTrigger>}
 
       <DrawerContext.Provider value={contextValue}>
@@ -172,7 +212,7 @@ export const Drawer = ({
           >
             <div
               aria-hidden="true"
-              onClick={() => onOpenChange(false)}
+              onClick={() => setOpen(false)}
               className={cn(
                 'absolute inset-0 transition-opacity ease-out z-(--lithos-z-overlay)',
                 backdropClass,
@@ -185,6 +225,7 @@ export const Drawer = ({
               portaled={false}
               aria-modal="true"
               {...a11y}
+              {...rest}
               {...handleTarget}
               style={{
                 position: 'fixed',
@@ -199,14 +240,14 @@ export const Drawer = ({
             >
               {indicator && (
                 <DrawerIndicator
-                  aria-label={indicatorLabel}
+                  aria-label={resolvedIndicatorLabel}
                   placement={placement}
                   swipeHandlers={swipeOnlyOnIndicator ? swipeHandlers : undefined}
                 />
               )}
 
               <div data-scrollable className="flex flex-col h-full w-full overflow-y-auto overflow-x-hidden">
-                {children}
+                {contentBody}
               </div>
             </PopoverContent>
           </div>

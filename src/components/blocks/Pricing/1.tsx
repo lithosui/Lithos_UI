@@ -81,14 +81,15 @@ export const Pricing1 = () => {
             return (
               <Card
                 key={tier.key}
-                variant={highlighted ? 'solid' : 'default'}
+                variant={highlighted ? 'solid' : 'outlined'}
+                intent={highlighted ? 'accent' : 'default'}
                 interactive={true}
                 className={cn(
                   'm-4 flex w-[calc(100%-2rem)] md:w-[calc(33.333%-2rem)] flex-col',
                   highlighted && 'border-4 md:scale-105 md:z-10'
                 )}
               >
-                <CardContent spacing="lg" className="flex flex-col h-full">
+                <CardContent size="lg" className="flex flex-col h-full">
                   <h3 className="text-2xl font-black uppercase tracking-tighter leading-none">{tier.title}</h3>
                   <p className="mt-4 text-4xl sm:text-5xl font-black uppercase tracking-tighter leading-none">
                     {tier.price}
@@ -116,7 +117,11 @@ export const Pricing1 = () => {
                   </div>
 
                   <div className="mt-8">
-                    <Button variant={highlighted ? 'secondary' : 'primary'} fullWidth>
+                    <Button
+                      variant={highlighted ? 'outlined' : 'solid'}
+                      intent={highlighted ? 'default' : 'accent'}
+                      fullWidth
+                    >
                       {tier.cta}
                     </Button>
                   </div>

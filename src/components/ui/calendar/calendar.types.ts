@@ -2,8 +2,16 @@
  * @fileoverview Lithos UI calendar type definitions and interfaces.
  * - Defines selection modes, date range payloads, and configuration props for the Calendar primitive.
  */
-import type { HexColor, LithosElementProps } from '../../../core/types'
+import type { HexColor, LithosElementProps, LithosSize, PartialLabels } from '../../../core/types'
 import type { LithosClass } from '../../../utils/cn'
+
+/** Overridable UI and screen-reader labels for `Calendar`. */
+export interface CalendarLabels {
+  previousMonth: string
+  nextMonth: string
+  selectMonth: string
+  selectYear: string
+}
 
 /**
  * Selection mode behavior for the calendar component.
@@ -76,6 +84,12 @@ export interface CalendarClasses {
  */
 export interface CalendarProps extends Omit<LithosElementProps<'div'>, 'defaultValue' | 'onChange'> {
   /**
+   * Calendar scale density step.
+   * @default 'md'
+   */
+  size?: LithosSize | undefined
+
+  /**
    * Selection mode behavior.
    * @default 'single'
    */
@@ -94,7 +108,10 @@ export interface CalendarProps extends Omit<LithosElementProps<'div'>, 'defaultV
   /**
    * Callback function triggered when the selection value changes.
    */
-  onChange?: (value: CalendarValue) => void
+  onValueChange?: (value: CalendarValue) => void
+
+  /** Overridable UI and accessibility strings. */
+  labels?: PartialLabels<CalendarLabels> | undefined
 
   /**
    * Controlled displayed month date.

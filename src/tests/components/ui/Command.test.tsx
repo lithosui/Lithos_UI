@@ -17,6 +17,25 @@ import {
   CommandFooter,
   CommandDialog,
 } from '../../../components/ui/Command'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'Command',
+  renderComponent: (props) => (
+    <Command {...props}>
+      <CommandInput />
+      <CommandList>
+        <CommandItem value="item-1">First Item</CommandItem>
+      </CommandList>
+    </Command>
+  ),
+  labelsCheck: {
+    override: { inputPlaceholder: 'Jump to command...' },
+    assertPresent: (container) => {
+      expect(container.querySelector('input[placeholder="Jump to command..."]')).toBeInTheDocument()
+    },
+  },
+})
 
 describe('Command Component', () => {
   it('renders input, groups, and items correctly', () => {
@@ -183,11 +202,11 @@ describe('Command Component', () => {
   })
 
   it('renders CommandDialog when open and dismisses on Escape', async () => {
-    const handleClose = vi.fn()
+    const handleOpenChange = vi.fn()
     const user = userEvent.setup()
 
     render(
-      <CommandDialog open onClose={handleClose}>
+      <CommandDialog open onOpenChange={handleOpenChange}>
         <Command>
           <CommandInput placeholder="Palette search..." />
           <CommandList>
@@ -202,7 +221,7 @@ describe('Command Component', () => {
     expect(screen.getByText('Documentation')).toBeInTheDocument()
 
     await user.keyboard('{Escape}')
-    expect(handleClose).toHaveBeenCalled()
+    expect(handleOpenChange).toHaveBeenCalledWith(false)
   })
 
   it('renders CommandSeparator without crashing', () => {
@@ -244,7 +263,7 @@ describe('Command Component', () => {
         <CommandList>
           <CommandItem value="item">
             <span>Item</span>
-            <CommandShortcut size="xs" variant="accent">
+            <CommandShortcut size="xs" variant="solid" intent="accent">
               ⌘K
             </CommandShortcut>
           </CommandItem>

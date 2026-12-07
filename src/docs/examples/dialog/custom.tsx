@@ -12,11 +12,11 @@ export const CustomDialogExample = () => {
       <Button onClick={() => setOpen(true)}>Delete Account</Button>
       <CustomDialog
         open={open}
-        onClose={onClose}
+        onOpenChange={setOpen}
         onAction={onClose}
         title="Delete Account"
         message="This action is irreversible. Choose Cancel or Delete to continue."
-        actionLabel="Delete"
+        labels={{ action: 'Delete' }}
         buttonVariant="solid"
         buttonColor="#FF0000"
         offsetColor="#FF0000"

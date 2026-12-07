@@ -65,7 +65,7 @@ export const DropdownSub = ({ children, trigger, placement = 'right-start', disa
       <Popover {...popoverProps}>
         <PopoverTrigger asChild ref={mergedRef}>
           <Button
-            variant="text"
+            variant="plain"
             aria-haspopup="menu"
             role="menuitem"
             data-index={index}

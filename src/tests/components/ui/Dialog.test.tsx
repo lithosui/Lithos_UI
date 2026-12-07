@@ -11,25 +11,42 @@ import {
   CustomDialog,
 } from '../../../components/ui/Dialog'
 import { Button } from '../../../components/ui/Button'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'Dialog',
+  renderComponent: (props) => (
+    <Dialog open onOpenChange={() => {}} title="Contract Dialog" {...props}>
+      Body content
+    </Dialog>
+  ),
+  getPrimaryElement: () => document.querySelector('[role="dialog"]') as HTMLDivElement,
+  labelsCheck: {
+    override: { closeDialog: 'Dismiss modal' },
+    assertPresent: () => {
+      expect(document.querySelector('[aria-label="Dismiss modal"]')).toBeInTheDocument()
+    },
+  },
+})
 
 const DialogHarness = ({
-  onClose = vi.fn(),
+  onOpenChange = vi.fn(),
   intent = undefined,
 }: {
-  onClose?: () => void
-  intent?: 'error' | undefined
+  onOpenChange?: (open: boolean) => void
+  intent?: 'danger' | undefined
 }) => {
   return (
-    <Dialog open onClose={onClose} intent={intent}>
+    <Dialog open onOpenChange={onOpenChange} intent={intent}>
       <DialogHeader>
         <DialogTitle>Edit Profile</DialogTitle>
       </DialogHeader>
       <DialogBody>Body content</DialogBody>
       <DialogFooter>
-        <Button variant="text" onClick={onClose}>
+        <Button variant="plain" onClick={() => onOpenChange(false)}>
           Cancel
         </Button>
-        <Button onClick={onClose}>Save</Button>
+        <Button onClick={() => onOpenChange(false)}>Save</Button>
       </DialogFooter>
     </Dialog>
   )
@@ -38,7 +55,7 @@ const DialogHarness = ({
 describe('Dialog Component', () => {
   it('renders nothing when closed', () => {
     render(
-      <Dialog open={false} onClose={vi.fn()}>
+      <Dialog open={false} onOpenChange={vi.fn()}>
         <DialogBody>Hidden content</DialogBody>
       </Dialog>
     )
@@ -56,8 +73,8 @@ describe('Dialog Component', () => {
     expect(dialog).toHaveAttribute('aria-labelledby', title.id)
   })
 
-  it('uses alertdialog role when intent is error', () => {
-    render(<DialogHarness intent="error" />)
+  it('uses alertdialog role when intent is danger', () => {
+    render(<DialogHarness intent="danger" />)
 
     expect(screen.getByRole('alertdialog')).toBeInTheDocument()
   })
@@ -68,34 +85,34 @@ describe('Dialog Component', () => {
     expect(screen.getByRole('button', { name: 'Close dialog' })).toHaveFocus()
   })
 
-  it('calls onClose on Escape', async () => {
+  it('calls onOpenChange(false) on Escape', async () => {
     const user = userEvent.setup()
-    const onClose = vi.fn()
+    const onOpenChange = vi.fn()
 
-    render(<DialogHarness onClose={onClose} />)
+    render(<DialogHarness onOpenChange={onOpenChange} />)
     await user.keyboard('{Escape}')
 
-    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
   })
 
-  it('calls onClose on backdrop click', async () => {
+  it('calls onOpenChange(false) on backdrop click', async () => {
     const user = userEvent.setup()
-    const onClose = vi.fn()
+    const onOpenChange = vi.fn()
 
-    const { baseElement } = render(<DialogHarness onClose={onClose} />)
+    const { baseElement } = render(<DialogHarness onOpenChange={onOpenChange} />)
     await user.click(baseElement.querySelector('[aria-hidden="true"]')!)
 
-    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
   })
 
-  it('calls onClose when the header close button is clicked', async () => {
+  it('calls onOpenChange(false) when the header close button is clicked', async () => {
     const user = userEvent.setup()
-    const onClose = vi.fn()
+    const onOpenChange = vi.fn()
 
-    render(<DialogHarness onClose={onClose} />)
+    render(<DialogHarness onOpenChange={onOpenChange} />)
     await user.click(screen.getByRole('button', { name: 'Close dialog' }))
 
-    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
   })
 
   it('traps Tab focus within the panel', async () => {
@@ -145,7 +162,7 @@ describe('Dialog Component', () => {
 
   it('applies the size max-width class', () => {
     render(
-      <Dialog open onClose={vi.fn()} size="lg">
+      <Dialog open onOpenChange={vi.fn()} size="lg">
         <DialogBody>Content</DialogBody>
       </Dialog>
     )
@@ -153,16 +170,16 @@ describe('Dialog Component', () => {
     expect(screen.getByRole('dialog')).toHaveClass('max-w-2xl')
   })
 
-  it('simple variant drops the hard shadow that default keeps', () => {
+  it('solid variant drops the hard shadow that outlined keeps', () => {
     const { rerender } = render(
-      <Dialog open onClose={vi.fn()} variant="default">
+      <Dialog open onOpenChange={vi.fn()} variant="outlined">
         <DialogBody>Content</DialogBody>
       </Dialog>
     )
     expect(screen.getByRole('dialog').className).toMatch(/shadow-/)
 
     rerender(
-      <Dialog open onClose={vi.fn()} variant="simple">
+      <Dialog open onOpenChange={vi.fn()} variant="solid">
         <DialogBody>Content</DialogBody>
       </Dialog>
     )
@@ -172,7 +189,7 @@ describe('Dialog Component', () => {
 
   it('hides the close button when DialogHeader hideClose is set', () => {
     render(
-      <Dialog open onClose={vi.fn()}>
+      <Dialog open onOpenChange={vi.fn()}>
         <DialogHeader hideClose>
           <DialogTitle>No Close Icon</DialogTitle>
         </DialogHeader>
@@ -184,29 +201,29 @@ describe('Dialog Component', () => {
   })
 })
 describe('CustomDialog Component', () => {
-  it('calls onClose on Cancel and onAction (not onClose) on action click', async () => {
+  it('calls onOpenChange(false) on Cancel and onAction on action click', async () => {
     const user = userEvent.setup()
-    const onClose = vi.fn()
+    const onOpenChange = vi.fn()
     const onAction = vi.fn()
 
     render(
       <CustomDialog
         open
-        onClose={onClose}
+        onOpenChange={onOpenChange}
         onAction={onAction}
         title="Delete Item"
         message="Are you sure?"
-        actionLabel="Delete"
+        labels={{ action: 'Delete' }}
         offsetColor="#FF0000"
       />
     )
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
-    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
     expect(onAction).not.toHaveBeenCalled()
 
     await user.click(screen.getByRole('button', { name: 'Delete' }))
     expect(onAction).toHaveBeenCalledTimes(1)
-    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledTimes(1)
   })
 })
