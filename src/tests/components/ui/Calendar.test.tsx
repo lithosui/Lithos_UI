@@ -3,6 +3,19 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { Calendar } from '../../../components/ui/Calendar'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'Calendar',
+  renderComponent: (props) => <Calendar locale="en-US" mode="single" defaultMonth={new Date(2026, 7, 1)} {...props} />,
+  labelsCheck: {
+    override: { previousMonth: 'Back', nextMonth: 'Forward' },
+    assertPresent: (container) => {
+      expect(container.querySelector('[aria-label="Back"]')).toBeInTheDocument()
+      expect(container.querySelector('[aria-label="Forward"]')).toBeInTheDocument()
+    },
+  },
+})
 
 describe('Calendar', () => {
   const BASE_MONTH = new Date(2026, 7, 1) // August 2026
@@ -17,7 +30,7 @@ describe('Calendar', () => {
     it('selects a date in single mode', async () => {
       const user = userEvent.setup()
       const onChange = vi.fn()
-      render(<Calendar locale="en-US" mode="single" defaultMonth={BASE_MONTH} onChange={onChange} />)
+      render(<Calendar locale="en-US" mode="single" defaultMonth={BASE_MONTH} onValueChange={onChange} />)
 
       const day15 = screen.getByRole('button', { name: /August 15, 2026/i })
       await user.click(day15)
@@ -29,7 +42,7 @@ describe('Calendar', () => {
     it('selects and deselects multiple dates in multiple mode', async () => {
       const user = userEvent.setup()
       const onChange = vi.fn()
-      render(<Calendar locale="en-US" mode="multiple" defaultMonth={BASE_MONTH} onChange={onChange} />)
+      render(<Calendar locale="en-US" mode="multiple" defaultMonth={BASE_MONTH} onValueChange={onChange} />)
 
       const day15 = screen.getByRole('button', { name: /August 15, 2026/i })
       const day16 = screen.getByRole('button', { name: /August 16, 2026/i })
@@ -48,7 +61,7 @@ describe('Calendar', () => {
     it('handles range selection mode', async () => {
       const user = userEvent.setup()
       const onChange = vi.fn()
-      render(<Calendar locale="en-US" mode="range" defaultMonth={BASE_MONTH} onChange={onChange} />)
+      render(<Calendar locale="en-US" mode="range" defaultMonth={BASE_MONTH} onValueChange={onChange} />)
 
       const day10 = screen.getByRole('button', { name: /August 10, 2026/i })
       const day15 = screen.getByRole('button', { name: /August 15, 2026/i })
@@ -186,7 +199,7 @@ describe('Calendar', () => {
     it('selects focused date when pressing Enter or Space', async () => {
       const user = userEvent.setup()
       const onChange = vi.fn()
-      render(<Calendar locale="en-US" mode="single" defaultMonth={BASE_MONTH} onChange={onChange} />)
+      render(<Calendar locale="en-US" mode="single" defaultMonth={BASE_MONTH} onValueChange={onChange} />)
 
       const day15 = screen.getByRole('button', { name: /August 15, 2026/i })
       day15.focus()
@@ -206,7 +219,13 @@ describe('Calendar', () => {
       const onChange = vi.fn()
 
       render(
-        <Calendar locale="en-US" mode="single" defaultMonth={BASE_MONTH} value={controlledDate} onChange={onChange} />
+        <Calendar
+          locale="en-US"
+          mode="single"
+          defaultMonth={BASE_MONTH}
+          value={controlledDate}
+          onValueChange={onChange}
+        />
       )
 
       const day10 = screen.getByRole('button', { name: /August 10, 2026/i })

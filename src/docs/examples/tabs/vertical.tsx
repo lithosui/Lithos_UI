@@ -2,7 +2,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '../../../components/ui
 
 export const VerticalTabs = () => {
   return (
-    <Tabs defaultValue="account" variant="vertical">
+    <Tabs defaultValue="account" orientation="vertical">
       <TabsList>
         <TabsTrigger value="account">Account</TabsTrigger>
         <TabsTrigger value="password">Password</TabsTrigger>

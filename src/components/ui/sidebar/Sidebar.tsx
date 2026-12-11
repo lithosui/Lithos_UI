@@ -4,9 +4,17 @@
  * - Enforces stable reference memoization via `useMemo` to prevent unnecessary sub-tree re-renders.
  */
 import { useMemo, useState, useCallback } from 'react'
-import type { SidebarProps, SidebarSetOpen } from './sidebar.types'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
+import { useControllableState } from '../../../core/hooks/useControllableState'
+import type { SidebarLabels, SidebarProps, SidebarSetOpen } from './sidebar.types'
 import { cn } from '../../../utils/cn'
 import { SidebarContext } from './useSidebar'
+
+const DEFAULT_LABELS: SidebarLabels = {
+  resizeHandle: 'Resize sidebar',
+  expand: 'Expand sidebar',
+  collapse: 'Collapse sidebar',
+}
 
 /**
  * Root context provider container for the Lithos UI sidebar system.
@@ -18,29 +26,29 @@ import { SidebarContext } from './useSidebar'
 export const Sidebar = ({
   open: openProp,
   defaultOpen = true,
-  setOpen: setOpenProp,
+  onOpenChange,
   mode = 'permanent',
   role = 'complementary',
   placement = 'left',
   breakpoints = [64, 128, 224],
+  labels: labelsProp,
   children,
   className,
   ...rest
 }: SidebarProps) => {
-  const isControlled = openProp !== undefined
-
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
-  const open = isControlled ? openProp : uncontrolledOpen
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labelsProp)
+  const [open, setControllableOpen] = useControllableState({
+    value: openProp,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
+  })
 
   const setOpen = useCallback<SidebarSetOpen>(
     (value) => {
       const nextOpen = typeof value === 'function' ? value(open) : value
-
-      if (!isControlled) setUncontrolledOpen(nextOpen)
-
-      setOpenProp?.(nextOpen)
+      setControllableOpen(nextOpen)
     },
-    [isControlled, open, setOpenProp]
+    [open, setControllableOpen]
   )
 
   const sortedBreakpoints = useMemo(() => [...breakpoints].sort((a, b) => a - b), [breakpoints])
@@ -76,8 +84,20 @@ export const Sidebar = ({
       currentBreakpoint: open ? activeWidth : null,
       isDragging,
       setIsDragging,
+      labels: mergedLabels,
     }),
-    [mode, open, role, setOpen, placement, sortedBreakpoints, activeWidth, activeBreakpointIndex, isDragging]
+    [
+      mode,
+      open,
+      role,
+      setOpen,
+      placement,
+      sortedBreakpoints,
+      activeWidth,
+      activeBreakpointIndex,
+      isDragging,
+      mergedLabels,
+    ]
   )
 
   return (

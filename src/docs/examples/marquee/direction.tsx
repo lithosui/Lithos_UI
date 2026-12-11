@@ -11,7 +11,7 @@ export const MarqueeDirectionExample = () => (
       </Marquee>
     </div>
 
-    <Marquee direction="right" speed="normal" variant="accent">
+    <Marquee direction="right" speed="normal" variant="solid" intent="accent">
       <span className="font-mono font-black text-sm">RIGHT SCROLLING DIRECTION (REVERSE)</span>
       <span className="font-mono text-xs">→</span>
       <span className="font-black text-sm">TRANSLATES FROM LEFT TO RIGHT</span>

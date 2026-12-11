@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import type { Placement, FloatingContext } from '@floating-ui/react'
 import type { DateRange, CalendarProps } from '../calendar/calendar.types'
 import type { LithosClass } from '../../../utils/cn'
+import type { LithosElementProps, LithosSize, LithosVariant, OverlayProps, PartialLabels } from '../../../core/types'
 
 /**
  * Selection mode behavior for the date picker component.
@@ -13,11 +14,31 @@ import type { LithosClass } from '../../../utils/cn'
 export type DatePickerMode = 'single' | 'range' | 'multiple'
 
 /**
- * Visual layout variant for the date picker.
- * - 'default': single calendar popover.
+ * Structural visual surface shell variant for `DatePicker` inputs.
+ */
+export type DatePickerVariant = Extract<LithosVariant, 'solid' | 'outlined' | 'soft'>
+
+/**
+ * Layout display style for the date picker popover.
+ * - 'single': single calendar popover.
  * - 'dual': side-by-side two-month calendars with dedicated range inputs and action controls.
  */
-export type DatePickerVariant = 'default' | 'dual'
+export type DatePickerDisplay = 'single' | 'dual'
+
+/** Overridable UI and screen-reader labels for `DatePicker`. */
+export interface DatePickerLabels {
+  placeholder: string
+  rangePlaceholder: string
+  from: string
+  to: string
+  apply: string
+  cancel: string
+  clearDate: string
+  openCalendar: string
+  chooseDate: string
+  previousMonth: string
+  nextMonth: string
+}
 
 /**
  * Formatting strategy used to render the selected date in the input field.
@@ -45,7 +66,7 @@ export interface DatePickerPreset {
 /**
  * Configuration options interface accepted by the `useDatePicker` headless hook.
  */
-export interface UseDatePickerOptions {
+export interface UseDatePickerOptions extends OverlayProps {
   /**
    * Selection mode behavior.
    * @default 'single'
@@ -59,19 +80,7 @@ export interface UseDatePickerOptions {
   defaultValue?: DatePickerValue | undefined
 
   /** Callback fired when the selected date or range value changes. */
-  onChange?: ((value: DatePickerValue) => void) | undefined
-
-  /** Controlled popover visibility state. */
-  open?: boolean | undefined
-
-  /**
-   * Uncontrolled initial popover visibility state.
-   * @default false
-   */
-  defaultOpen?: boolean | undefined
-
-  /** Callback fired when the popover visibility changes. */
-  onOpenChange?: ((open: boolean) => void) | undefined
+  onValueChange?: ((value: DatePickerValue) => void) | undefined
 
   /**
    * Floating UI placement alignment for the popover overlay relative to the trigger.
@@ -159,8 +168,20 @@ export interface DatePickerContextValue {
   /** Whether the picker is marked invalid with error styling. */
   invalid?: boolean | undefined
 
+  /** Whether the picker is marked required. */
+  required?: boolean | undefined
+
   /** Whether the popover traps focus modally. */
   modal: boolean
+
+  /** Input size scale. */
+  size: LithosSize
+
+  /** Input visual variant. */
+  variant: DatePickerVariant
+
+  /** Merged UI and screen-reader labels. */
+  labels: DatePickerLabels
 }
 
 /**
@@ -180,7 +201,7 @@ export interface DatePickerTriggerProps {
 /**
  * Standard sizing scales supported by date picker input triggers.
  */
-export type DatePickerInputSizes = 'default' | 'sm' | 'md' | 'lg'
+export type DatePickerInputSizes = LithosSize
 
 /**
  * Props for the `DatePickerInput` text input trigger component.
@@ -195,11 +216,20 @@ export interface DatePickerInputProps {
   /** Whether the input is in an invalid error state. */
   invalid?: boolean | undefined
 
+  /** Whether the input is required. */
+  required?: boolean | undefined
+
   /**
    * Sizing scale variant governing height and padding.
-   * @default 'default'
+   * @default 'md'
    */
-  size?: DatePickerInputSizes | undefined
+  size?: LithosSize | undefined
+
+  /**
+   * Structural surface shell variant.
+   * @default 'outlined'
+   */
+  variant?: DatePickerVariant | undefined
 
   /**
    * Whether to render an inline clear button when a date is selected.
@@ -264,17 +294,8 @@ export interface DatePickerPresetsProps {
  * Props for the dual month range input header `DatePickerRangeInputs` component.
  */
 export interface DatePickerRangeInputsProps {
-  /**
-   * Label for the range start input field.
-   * @default 'From'
-   */
-  fromLabel?: string | undefined
-
-  /**
-   * Label for the range end input field.
-   * @default 'To'
-   */
-  toLabel?: string | undefined
+  /** Overridable labels for range fields. */
+  labels?: PartialLabels<Pick<DatePickerLabels, 'from' | 'to'>> | undefined
 
   /**
    * Whether the input fields can be typed into directly.
@@ -299,17 +320,8 @@ export interface DatePickerActionsProps {
   /** Custom CSS classes applied to the action footer container. */
   className?: LithosClass | undefined
 
-  /**
-   * Text label for the Apply button.
-   * @default 'Apply'
-   */
-  applyLabel?: string | undefined
-
-  /**
-   * Text label for the Cancel button.
-   * @default 'Cancel'
-   */
-  cancelLabel?: string | undefined
+  /** Overridable labels for action buttons. */
+  labels?: PartialLabels<Pick<DatePickerLabels, 'apply' | 'cancel'>> | undefined
 }
 
 /**
@@ -338,13 +350,23 @@ export interface DatePickerDualCalendarProps {
 export interface DatePickerProps
   extends
     UseDatePickerOptions,
-    Omit<CalendarProps, 'value' | 'defaultValue' | 'onChange' | 'mode' | 'classes' | 'className' | 'locale'> {
+    Omit<LithosElementProps<'div'>, 'value' | 'defaultValue' | 'onChange' | 'onSelect' | 'className'>,
+    Omit<
+      CalendarProps,
+      'value' | 'defaultValue' | 'onValueChange' | 'mode' | 'classes' | 'className' | 'locale' | 'size' | 'labels'
+    > {
   /** Custom children when using compound composition. If omitted, default input and popover are rendered. */
   children?: ReactNode | undefined
 
   /**
-   * Visual layout variant.
-   * @default 'default'
+   * Layout display style.
+   * @default 'single'
+   */
+  display?: DatePickerDisplay | undefined
+
+  /**
+   * Structural surface shell variant for the trigger input.
+   * @default 'outlined'
    */
   variant?: DatePickerVariant | undefined
 
@@ -357,8 +379,14 @@ export interface DatePickerProps
   /** Whether the date picker is displayed in an invalid error state with alert styling. */
   invalid?: boolean | undefined
 
-  /** Height and padding size scale variant for the input trigger. */
-  size?: DatePickerInputSizes | undefined
+  /** Whether the date picker input is marked required. */
+  required?: boolean | undefined
+
+  /** Height and padding size scale variant for the input trigger. @default 'md' */
+  size?: LithosSize | undefined
+
+  /** Overridable UI and screen-reader labels. */
+  labels?: PartialLabels<DatePickerLabels> | undefined
 
   /** Whether to render an inline clear button inside the input trigger. */
   clearable?: boolean | undefined

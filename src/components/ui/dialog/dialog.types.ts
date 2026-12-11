@@ -3,41 +3,40 @@
  * - Defines variants, intents, sizes, context contracts, and component prop configurations.
  */
 import type { RefObject, ReactNode } from 'react'
-import type { LithosElementProps } from '../../../core/types'
+import type { LithosElementProps, LithosIntent, LithosVariant, OverlayProps, PartialLabels } from '../../../core/types'
 import type { ButtonVariant } from '../Button'
 
 /**
- * Visual structural variants supported by the dialog panel.
+ * Structural visual variants supported by the dialog panel.
  */
-export type DialogVariant = 'default' | 'simple' | 'bare'
+export type DialogVariant = Extract<LithosVariant, 'solid' | 'outlined' | 'plain'>
 
 /**
  * Semantic intent styling categories for dialog accents and borders.
  */
-export type DialogIntent = 'default' | 'success' | 'error' | 'warning' | 'info'
+export type DialogIntent = LithosIntent
 
 /**
  * Maximum width scale options for the dialog container.
  */
 export type DialogSize = 'sm' | 'md' | 'lg' | 'xl'
 
+/** Overridable UI and screen-reader labels for `Dialog`. */
+export interface DialogLabels {
+  closeDialog: string
+}
+
 /**
  * Props configuration interface for the root `Dialog` component.
  */
-export interface DialogProps extends LithosElementProps<'div'> {
-  /** Controls visibility state of the modal overlay. */
-  open: boolean
-
-  /** Callback function triggered when attempting to dismiss or close the dialog. */
-  onClose: () => void
-
-  /** Visual structural variant style. */
+export interface DialogProps extends Omit<LithosElementProps<'div'>, 'title'>, OverlayProps {
+  /** Structural visual variant style. @default 'outlined' */
   variant?: DialogVariant
 
-  /** Semantic accent intent styling category. */
+  /** Semantic accent intent styling category. @default 'default' */
   intent?: DialogIntent | undefined
 
-  /** Maximum width sizing scale for the panel. */
+  /** Maximum width sizing scale for the panel. @default 'md' */
   size?: DialogSize
 
   /** Custom override hex color string for brutalist offset shadows. */
@@ -48,6 +47,21 @@ export interface DialogProps extends LithosElementProps<'div'> {
 
   /** Optional reference to an element that should receive initial focus upon opening. */
   initialFocusRef?: RefObject<HTMLElement | null>
+
+  /** Optional shorthand trigger element for uncontrolled disclosure. */
+  trigger?: ReactNode | undefined
+
+  /** Optional shorthand header title rendered inside `DialogHeader` + `DialogTitle`. */
+  title?: ReactNode | undefined
+
+  /** Optional shorthand description paragraph rendered above dialog body content. */
+  description?: ReactNode | undefined
+
+  /** Optional shorthand footer actions rendered inside `DialogFooter`. */
+  footer?: ReactNode | undefined
+
+  /** Overridable UI and screen-reader labels. */
+  labels?: PartialLabels<DialogLabels> | undefined
 }
 
 /**
@@ -62,6 +76,9 @@ export interface DialogContextType {
 
   /** Indicates whether the dialog layout enforces scrollable container boundaries. */
   scrollable?: boolean
+
+  /** Merged UI labels. */
+  labels: DialogLabels
 }
 
 /**
@@ -90,16 +107,16 @@ export type DialogBodyProps = LithosElementProps<'div'>
  */
 export type DialogFooterProps = LithosElementProps<'div'>
 
+/** Overridable button labels for `CustomDialog`. */
+export interface CustomDialogLabels {
+  action: string
+  cancel: string
+}
+
 /**
  * Props configuration interface for the `CustomDialog` composite component.
  */
-export interface CustomDialogProps {
-  /** Controls visibility state of the composite modal overlay. */
-  open: boolean
-
-  /** Callback function triggered when dismissing or cancelling the dialog. */
-  onClose: () => void
-
+export interface CustomDialogProps extends OverlayProps {
   /** Callback function triggered upon activating the primary action button. */
   onAction: () => void
 
@@ -108,12 +125,6 @@ export interface CustomDialogProps {
 
   /** Message body content string or custom React nodes. */
   message: ReactNode
-
-  /** Custom text label for the primary action button. */
-  actionLabel?: string
-
-  /** Custom text label for the cancel dismissal button. */
-  cancelLabel?: string
 
   /** Visual variant style for the primary action button. */
   buttonVariant?: ButtonVariant
@@ -124,6 +135,9 @@ export interface CustomDialogProps {
   /** Custom override hex color string for brutalist offset shadows. */
   offsetColor?: string
 
+  /** Semantic accent intent styling category. */
+  intent?: DialogIntent | undefined
+
   /** Enables inner scroll boundaries and dividing border separators. */
   scrollable?: boolean
 
@@ -132,4 +146,10 @@ export interface CustomDialogProps {
 
   /** Optional leading icon element rendered inside the header. */
   icon?: ReactNode
+
+  /** Optional trigger element for uncontrolled usage. */
+  trigger?: ReactNode | undefined
+
+  /** Overridable action and cancel labels. */
+  labels?: PartialLabels<CustomDialogLabels> | undefined
 }

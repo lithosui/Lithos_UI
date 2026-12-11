@@ -25,7 +25,7 @@ export const ICONS_MAP = {
   success: IconCheck,
   info: IconInfo,
   warning: IconAlertTriangle,
-  error: IconAlertCircle,
+  danger: IconAlertCircle,
   default: IconBell,
   accent: IconBell,
   loading: FiLoader,

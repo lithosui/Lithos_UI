@@ -8,11 +8,11 @@ export const AlertActionsExample = () => {
   return (
     <div className="flex flex-col w-full">
       {dismissed ? (
-        <Button variant="secondary" className="mb-4 text-sm" onClick={() => setDismissed(false)}>
+        <Button variant="outlined" intent="default" className="mb-4 text-sm" onClick={() => setDismissed(false)}>
           Reset example
         </Button>
       ) : (
-        <Alert className="mb-4" size="md" intent="error" title="Deployment failed" onClose={() => setDismissed(true)}>
+        <Alert className="mb-4" size="md" intent="danger" title="Deployment failed" onClose={() => setDismissed(true)}>
           Build #482 failed structural checks.
         </Alert>
       )}

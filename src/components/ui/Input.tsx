@@ -12,18 +12,22 @@
 import type { ReactNode } from 'react'
 import { colors } from '../../utils/colors'
 import { cn } from '../../utils/cn'
-import type { LithosElementProps } from '../../core/types'
+import type { LithosElementProps, LithosSize, LithosVariant, SizeProps, VariantProps } from '../../core/types'
 
 /** Standard sizing scales supported by input components. */
-export type InputSizes = 'default' | 'sm' | 'md' | 'lg'
+export type InputSizes = LithosSize
+
+/** Visual surface treatment supported by input components. */
+export type InputVariants = LithosVariant
 
 /** Props configuration interface for the root `Input` component. */
-export interface InputProps extends Omit<LithosElementProps<'input'>, 'size'> {
-  /** Triggers invalid error state formatting and applies the shared error intent border color. */
-  invalid?: boolean
+export interface InputProps
+  extends Omit<LithosElementProps<'input'>, 'size'>, SizeProps<InputSizes>, VariantProps<InputVariants> {
+  /** Triggers invalid error state formatting and applies the shared danger border color. */
+  invalid?: boolean | undefined
 
-  /** Height and padding size scale variant. */
-  size?: InputSizes
+  /** Convenience callback invoked with the updated string value alongside native `onChange`. */
+  onValueChange?: ((value: string) => void) | undefined
 }
 
 /** Props configuration interface for the `InputGroup` compound wrapper. */
@@ -50,23 +54,38 @@ export interface InputGroupAddonProps extends LithosElementProps<'div'> {
   align?: InputAddonAlignment
 }
 
-const inputSizeStyles = {
+const inputSizeStyles: Record<InputSizes, string> = {
   sm: 'text-xs h-8 px-2 py-1',
-  default: 'text-sm h-10 px-3 py-2',
   md: 'text-base h-11 px-3 py-2.5',
   lg: 'text-lg h-12 px-4 py-3',
 }
 
+const inputVariantStyles: Record<InputVariants, string> = {
+  plain: 'border-transparent bg-transparent text-(--lithos-text) shadow-none',
+  outlined:
+    'border-(--lithos-border) bg-(--lithos-surface) text-(--lithos-text) shadow-[2px_2px_0_0_var(--lithos-shadow)]',
+  soft: 'border-transparent bg-(--lithos-accent)/15 text-(--lithos-text) shadow-none',
+  solid: 'border-(--lithos-text) bg-(--lithos-text) text-(--lithos-bg) shadow-[2px_2px_0_0_var(--lithos-shadow)]',
+}
+
 /**
  * Root input primitive component featuring brutalist hard-shadow geometry and size scaling.
- *
- * @param props - Input field properties including sizes, invalid states, and native HTML attributes. - {@link InputProps}
- * @returns Native input element.
  */
-export const Input = ({ className, invalid, size = 'default', style, ...props }: InputProps) => {
+export const Input = ({
+  className,
+  invalid,
+  size = 'md',
+  variant = 'outlined',
+  onChange,
+  onValueChange,
+  'aria-invalid': ariaInvalid,
+  style,
+  ...props
+}: InputProps) => {
   const classes = cn(
     'rounded-(--lithos-radius)',
-    'font-mono font-bold w-full outline-none border-2 border-(--lithos-border) shadow-[2px_2px_0_0_var(--lithos-shadow)] focus:shadow-[4px_4px_0_0_var(--lithos-shadow)] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
+    'font-mono font-bold w-full outline-none border-2 focus:shadow-[4px_4px_0_0_var(--lithos-shadow)] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none',
+    inputVariantStyles[variant],
     inputSizeStyles[size],
     {
       'transition hover:shadow-[4px_4px_0_0_var(--lithos-shadow)]': !props.disabled,
@@ -75,7 +94,18 @@ export const Input = ({ className, invalid, size = 'default', style, ...props }:
     className
   )
 
-  return <input className={classes} {...props} style={invalid ? { borderColor: colors.error, ...style } : style} />
+  return (
+    <input
+      className={classes}
+      aria-invalid={invalid || ariaInvalid}
+      onChange={(e) => {
+        onChange?.(e)
+        onValueChange?.(e.target.value)
+      }}
+      {...props}
+      style={invalid ? { borderColor: colors.danger, ...style } : style}
+    />
+  )
 }
 
 /**

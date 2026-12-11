@@ -11,6 +11,25 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '../../../components/ui/Sidebar'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'Sidebar',
+  supportsRef: false,
+  renderComponent: (props) => (
+    <Sidebar mode="mini" {...props}>
+      <SidebarContent>
+        <SidebarItem>Nav item</SidebarItem>
+      </SidebarContent>
+    </Sidebar>
+  ),
+  labelsCheck: {
+    override: { resizeHandle: 'Drag sidebar width' },
+    assertPresent: (container) => {
+      expect(container.querySelector('[aria-label="Drag sidebar width"]')).toBeInTheDocument()
+    },
+  },
+})
 
 describe('useSidebar', () => {
   it('throws an error when used outside of Sidebar provider', () => {
@@ -122,12 +141,12 @@ describe('Sidebar Components', () => {
     })
   })
 
-  it('calls controlled setOpen when trigger is clicked', async () => {
+  it('calls controlled onOpenChange when trigger is clicked', async () => {
     const user = userEvent.setup()
-    const handleSetOpen = vi.fn()
+    const handleOpenChange = vi.fn()
 
     render(
-      <Sidebar mode="mini" open={true} setOpen={handleSetOpen}>
+      <Sidebar mode="mini" open={true} onOpenChange={handleOpenChange}>
         <SidebarContent>
           <SidebarTrigger data-testid="trigger" />
         </SidebarContent>
@@ -136,15 +155,15 @@ describe('Sidebar Components', () => {
 
     await user.click(screen.getByTestId('trigger'))
 
-    expect(handleSetOpen).toHaveBeenCalledTimes(1)
-    expect(handleSetOpen).toHaveBeenCalledWith(false)
+    expect(handleOpenChange).toHaveBeenCalledTimes(1)
+    expect(handleOpenChange).toHaveBeenCalledWith(false)
   })
 
   it('toggles open state via shortcut key (ctrl+b)', async () => {
-    const handleSetOpen = vi.fn()
+    const handleOpenChange = vi.fn()
 
     render(
-      <Sidebar mode="mini" open={true} setOpen={handleSetOpen}>
+      <Sidebar mode="mini" open={true} onOpenChange={handleOpenChange}>
         <SidebarContent>
           <SidebarTrigger shortcutKey="ctrl+b" />
         </SidebarContent>
@@ -153,17 +172,17 @@ describe('Sidebar Components', () => {
 
     fireEvent.keyDown(window, { key: 'b', ctrlKey: true })
 
-    expect(handleSetOpen).toHaveBeenCalledTimes(1)
-    expect(handleSetOpen).toHaveBeenCalledWith(false)
+    expect(handleOpenChange).toHaveBeenCalledTimes(1)
+    expect(handleOpenChange).toHaveBeenCalledWith(false)
   })
 
   it('does not trigger shortcut key when typing inside an input', async () => {
-    const handleSetOpen = vi.fn()
+    const handleOpenChange = vi.fn()
 
     render(
       <div>
         <input data-testid="test-input" />
-        <Sidebar mode="mini" open={true} setOpen={handleSetOpen}>
+        <Sidebar mode="mini" open={true} onOpenChange={handleOpenChange}>
           <SidebarContent>
             <SidebarTrigger shortcutKey="ctrl+b" />
           </SidebarContent>
@@ -176,7 +195,7 @@ describe('Sidebar Components', () => {
 
     fireEvent.keyDown(input, { key: 'b', ctrlKey: true })
 
-    expect(handleSetOpen).not.toHaveBeenCalled()
+    expect(handleOpenChange).not.toHaveBeenCalled()
   })
 
   it('renders SidebarItem active state and handles clicks', async () => {
@@ -261,10 +280,10 @@ describe('Sidebar Resizer & Gesture Interactivity', () => {
   })
 
   it('snaps width to the nearest breakpoint on pointer gesture finish', () => {
-    const handleSetOpen = vi.fn()
+    const handleOpenChange = vi.fn()
 
     render(
-      <Sidebar mode="mini" defaultOpen={true} setOpen={handleSetOpen} breakpoints={[64, 128, 224]}>
+      <Sidebar mode="mini" defaultOpen={true} onOpenChange={handleOpenChange} breakpoints={[64, 128, 224]}>
         <SidebarContent data-testid="sidebar-content">
           <div>Content</div>
         </SidebarContent>
@@ -286,10 +305,10 @@ describe('Sidebar Resizer & Gesture Interactivity', () => {
   })
 
   it('triggers dismiss (collapses) when snapped to or below minWidthPx boundary', () => {
-    const handleSetOpen = vi.fn()
+    const handleOpenChange = vi.fn()
 
     render(
-      <Sidebar mode="mini" defaultOpen={true} setOpen={handleSetOpen} breakpoints={[64, 128, 224]}>
+      <Sidebar mode="mini" defaultOpen={true} onOpenChange={handleOpenChange} breakpoints={[64, 128, 224]}>
         <SidebarContent data-testid="sidebar-content">
           <div>Content</div>
         </SidebarContent>
@@ -303,7 +322,7 @@ describe('Sidebar Resizer & Gesture Interactivity', () => {
     fireEvent.pointerMove(content, { clientX: 70, clientY: 0 })
     fireEvent.pointerUp(content, { clientX: 70, clientY: 0 })
 
-    expect(handleSetOpen).toHaveBeenCalledWith(false)
+    expect(handleOpenChange).toHaveBeenCalledWith(false)
   })
 
   it('disables gesture dragging when interacting with input elements inside content', () => {

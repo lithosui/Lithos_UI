@@ -12,8 +12,8 @@ import { useCommand } from './CommandContext'
  * @param props - Empty container properties including custom message children and styling classes. - {@link CommandEmptyProps}
  * @returns Empty status feedback element or null if results exist or palette is closed.
  */
-export const CommandEmpty = ({ className, children = 'No results found.', ...rest }: CommandEmptyProps) => {
-  const { search, visibleItemsCount, isOpen } = useCommand()
+export const CommandEmpty = ({ className, children, ...rest }: CommandEmptyProps) => {
+  const { search, visibleItemsCount, isOpen, labels } = useCommand()
 
   if (!isOpen || !search.trim() || visibleItemsCount > 0) return null
 
@@ -25,7 +25,7 @@ export const CommandEmpty = ({ className, children = 'No results found.', ...res
       className={cn('py-8 text-center text-sm font-medium opacity-60 text-(--lithos-text)', className)}
       {...rest}
     >
-      {children}
+      {children ?? labels.empty}
     </div>
   )
 }

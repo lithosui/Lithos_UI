@@ -54,7 +54,7 @@ export const RowActionsTable = ({ data = rowActionInvoices }: { data?: Invoice[]
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button
-                            variant="text"
+                            variant="plain"
                             className="mr-1 p-2"
                             aria-label={`View ${row.id}`}
                             onClick={() => actions.view(row.id)}
@@ -67,7 +67,7 @@ export const RowActionsTable = ({ data = rowActionInvoices }: { data?: Invoice[]
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button
-                            variant="text"
+                            variant="plain"
                             className="mr-1 p-2"
                             aria-label={`Edit ${row.id}`}
                             onClick={(event) => actions.startEdit(row, event.currentTarget)}
@@ -80,7 +80,7 @@ export const RowActionsTable = ({ data = rowActionInvoices }: { data?: Invoice[]
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button
-                            variant="text"
+                            variant="plain"
                             className="mr-1 p-2"
                             aria-label={`Delete ${row.id}`}
                             onClick={() => actions.deleteRows(new Set([row.id]))}
@@ -93,7 +93,7 @@ export const RowActionsTable = ({ data = rowActionInvoices }: { data?: Invoice[]
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button
-                            variant="text"
+                            variant="plain"
                             className="p-2"
                             aria-label={`${actions.duplicated.has(row.id) ? 'Duplicated' : 'Duplicate'} ${row.id}`}
                             onClick={() => void actions.duplicateRows([row], row.id)}

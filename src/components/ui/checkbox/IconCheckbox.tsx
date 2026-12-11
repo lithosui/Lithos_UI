@@ -19,12 +19,16 @@ import { CheckboxGroupContext } from './useCheckboxGroup'
 export const IconCheckbox = ({
   color,
   indeterminate = false,
+  invalid = false,
+  size: _size,
+  variant: _variant,
   label,
   description,
   disabled,
   checked,
   defaultChecked,
   onChange,
+  onCheckedChange,
   value,
   id,
   name,
@@ -33,8 +37,11 @@ export const IconCheckbox = ({
   ref,
   icon: Icon = IconHeartOutline,
   checkedIcon: CheckedIcon = IconHeart,
+  'aria-invalid': ariaInvalid,
   ...rest
 }: IconCheckboxProps) => {
+  void _size
+  void _variant
   const group = useContext(CheckboxGroupContext)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const generatedId = useId()
@@ -52,6 +59,7 @@ export const IconCheckbox = ({
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (isGroupItem) group!.onToggleValue(value!)
     onChange?.(event)
+    onCheckedChange?.(event.target.checked)
   }
 
   const fillColor = color || 'var(--lithos-accent)'
@@ -91,6 +99,7 @@ export const IconCheckbox = ({
           defaultChecked={isGroupItem ? undefined : defaultChecked}
           onChange={handleChange}
           disabled={resolvedDisabled}
+          aria-invalid={invalid || ariaInvalid}
           value={value}
           name={resolvedName}
           className="peer sr-only"

@@ -10,7 +10,7 @@ export const DefaultDialogExample = () => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open Dialog</Button>
-      <Dialog open={open} onClose={onClose}>
+      <Dialog open={open} onOpenChange={setOpen}>
         <DialogHeader icon={<IconSettings className="w-5 h-5" />}>
           <DialogTitle>Edit Profile</DialogTitle>
         </DialogHeader>
@@ -20,7 +20,7 @@ export const DefaultDialogExample = () => {
           </p>
         </DialogBody>
         <DialogFooter>
-          <Button variant="text" onClick={onClose} className="mr-2">
+          <Button variant="plain" onClick={onClose} className="mr-2">
             Cancel
           </Button>
           <Button onClick={onClose}>Save</Button>

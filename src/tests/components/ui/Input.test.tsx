@@ -4,6 +4,7 @@ import { axe } from 'jest-axe'
 import { describe, it, expect } from 'vitest'
 import { Input, InputGroup, InputGroupAddon, InputGroupInput } from '../../../components/ui/Input'
 import { colors } from '../../../utils/colors'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Input Component', () => {
   it('renders a native input element', () => {
@@ -18,7 +19,7 @@ describe('Input Component', () => {
     render(<Input data-testid="input" />)
 
     const input = screen.getByTestId('input')
-    expect(input).toHaveClass('border-2', 'px-3', 'py-2', 'text-sm', 'outline-none', 'font-bold')
+    expect(input).toHaveClass('border-2', 'px-3', 'py-2.5', 'text-base', 'outline-none', 'font-bold')
   })
 
   it('forwards native attributes to the element', () => {
@@ -78,9 +79,9 @@ describe('Input Component', () => {
     expect(screen.getByTestId('input')).toHaveClass('h-12', 'text-lg', 'px-4', 'py-3')
   })
 
-  it('defaults to size=default with h-10', () => {
+  it('defaults to size=md with h-11', () => {
     render(<Input data-testid="input" />)
-    expect(screen.getByTestId('input')).toHaveClass('h-10', 'text-sm', 'px-3', 'py-2')
+    expect(screen.getByTestId('input')).toHaveClass('h-11', 'text-base', 'px-3', 'py-2.5')
   })
 
   it('should have no accessibility violations', async () => {
@@ -88,6 +89,12 @@ describe('Input Component', () => {
 
     const results = await axe(container)
     expect(results).toHaveNoViolations()
+  })
+
+  describeLithosContract<HTMLInputElement>({
+    name: 'Input',
+    renderComponent: (props) => <Input aria-label="Name" {...props} />,
+    supportsDisabled: true,
   })
 })
 
@@ -245,5 +252,11 @@ describe('InputGroup Component', () => {
 
     const results = await axe(container)
     expect(results).toHaveNoViolations()
+  })
+
+  describeLithosContract<HTMLInputElement>({
+    name: 'Input',
+    renderComponent: (props) => <Input aria-label="Name" {...props} />,
+    supportsDisabled: true,
   })
 })

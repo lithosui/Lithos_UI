@@ -6,55 +6,117 @@
  */
 import { Button } from './Button'
 import { cn } from '../../utils/cn'
-import type { LithosElementProps } from '../../core/types'
+import { useControllableState } from '../../core/hooks/useControllableState'
+import { mergeLabels } from '../../core/utils/mergeLabels'
+import type {
+  CheckableProps,
+  LabelsProps,
+  LithosElementProps,
+  LithosSize,
+  LithosVariant,
+  SizeProps,
+  VariantProps,
+} from '../../core/types'
+
+/** Dimensions supported by `Toggle`. */
+export type ToggleSize = LithosSize
+
+/** Visual shell variants supported by `Toggle`. */
+export type ToggleVariant = Extract<LithosVariant, 'solid' | 'outlined'>
+
+/** Overridable ARIA labels for `Toggle`. */
+export interface ToggleLabels {
+  label: string
+}
+
+const DEFAULT_LABELS: ToggleLabels = {
+  label: 'Toggle switch',
+}
 
 /** Props configuration interface for the `Toggle` component. */
-export interface ToggleProps extends LithosElementProps<'button'> {
-  /** Checked boolean state controlling the toggle activation status. */
-  checked: boolean
+export interface ToggleProps
+  extends
+    Omit<LithosElementProps<'button'>, 'color'>,
+    CheckableProps,
+    SizeProps<ToggleSize>,
+    VariantProps<ToggleVariant>,
+    LabelsProps<ToggleLabels> {
+  /** Applies invalid validation semantics. @default false */
+  invalid?: boolean | undefined
+  /** Marks toggle as required for accessibility. @default false */
+  required?: boolean | undefined
+}
 
-  /** Callback function triggered when toggling the active state. */
-  onToggle: () => void
-
-  /**
-   * Accessible label string for screen reader announcements.
-   * @default 'Theme Changed'
-   */
-  label?: string
+const trackSizeStyles: Record<ToggleSize, { track: string; thumb: string; translate: string }> = {
+  sm: { track: 'h-2.5 w-5', thumb: 'h-1.5 w-1.5', translate: 'translate-x-2' },
+  md: { track: 'h-3 w-6', thumb: 'h-2 w-2', translate: 'translate-x-2' },
+  lg: { track: 'h-4 w-8', thumb: 'h-2.5 w-2.5', translate: 'translate-x-3' },
 }
 
 /**
- * Kinetic toggle switch primitive component featuring neo-brutalist track and thumb physics.
- *
- * @param props - Toggle properties including checked states, onToggle handlers, labels, and custom classes. - {@link ToggleProps}
- * @returns Toggle switch button element.
+ * Kinetic toggle switch primitive supporting controlled (`checked`/`onCheckedChange`) and uncontrolled (`defaultChecked`) modes.
  */
-export const Toggle = ({ checked, onToggle, label = 'Theme Changed', className, ...rest }: ToggleProps) => {
-  // - Stationary shell: only the shadow changes, so surrounding layout never shifts.
+export const Toggle = ({
+  checked: controlledChecked,
+  defaultChecked = false,
+  onCheckedChange,
+  size = 'md',
+  variant = 'solid',
+  invalid = false,
+  required = false,
+  disabled = false,
+  labels,
+  onClick,
+  className,
+  'aria-label': ariaLabel,
+  ...rest
+}: ToggleProps) => {
+  const [checked, setChecked] = useControllableState({
+    value: controlledChecked,
+    defaultValue: defaultChecked,
+    onChange: onCheckedChange,
+  })
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labels)
+  const resolvedLabel = ariaLabel ?? mergedLabels.label
+  const sizing = trackSizeStyles[size]
+
   return (
     <Button
-      onClick={onToggle}
+      variant={variant}
+      intent="default"
+      disabled={disabled}
       aria-pressed={checked}
-      aria-label={label}
-      className={cn('bg-white px-1 py-1 shadow-none active:translate-none rounded-(--lithos-radius)', className)}
+      aria-label={resolvedLabel}
+      aria-invalid={invalid || undefined}
+      aria-required={required || undefined}
+      onClick={(e) => {
+        onClick?.(e)
+        setChecked((prev) => !prev)
+      }}
+      className={cn(
+        'bg-white px-1 py-1 shadow-none active:translate-none rounded-(--lithos-radius)',
+        invalid && 'border-[#ff0000]',
+        className
+      )}
       {...rest}
     >
-      {/* Track math (reduced ~1/3): previously 80x40; now approx 24x13 with border/padding scaled down. */}
       <span
-        className={`flex h-3 w-6 items-center border-2 border-black p-0.5 transition-colors duration-150 ease-out rounded-[inherit] ${
-          checked ? 'bg-black' : 'bg-white'
-        }`}
+        className={cn(
+          'flex items-center border-2 border-black p-0.5 transition-colors duration-150 ease-out rounded-[inherit]',
+          sizing.track,
+          checked ? (variant === 'outlined' ? 'bg-(--lithos-accent)' : 'bg-black') : 'bg-white'
+        )}
       >
-        {/* Thumb math (reduced ~1/3): previously 24px -> now ~8px (h-2 w-2) */}
         <span
-          className={`block h-2 w-2 border-2 transition-transform duration-150 ease-out rounded-[inherit] ${
-            checked ? 'translate-x-2 border-white bg-white' : 'translate-x-0 border-black bg-black'
-          }`}
+          className={cn(
+            'block border-2 transition-transform duration-150 ease-out rounded-[inherit]',
+            sizing.thumb,
+            checked ? `${sizing.translate} border-white bg-white` : 'translate-x-0 border-black bg-black'
+          )}
         />
       </span>
 
-      {/* Screen-reader label stays outside the visual math. */}
-      <span className="sr-only">{label}</span>
+      <span className="sr-only">{resolvedLabel}</span>
     </Button>
   )
 }

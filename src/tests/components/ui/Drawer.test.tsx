@@ -6,6 +6,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { Drawer } from '../../../components/ui/drawer/Drawer'
 import { useDrawer } from '../../../components/ui/drawer/useDrawer'
 import { getDrawerClasses, getDuration } from '../../../components/ui/drawer/drawer.utils'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 const axeOptions = {
   rules: {
@@ -13,6 +14,18 @@ const axeOptions = {
     'aria-command-name': { enabled: false },
   },
 }
+
+describeLithosContract<HTMLDivElement>({
+  name: 'Drawer',
+  supportsRef: false,
+  axeOptions,
+  renderComponent: (props) => (
+    <Drawer open onOpenChange={() => {}} aria-label="Contract drawer" {...props}>
+      <p>Drawer Content</p>
+    </Drawer>
+  ),
+  getPrimaryElement: () => document.querySelector('[role="dialog"]') as HTMLDivElement,
+})
 
 const ConsumerComponent = () => {
   const { open, onOpenChange } = useDrawer()

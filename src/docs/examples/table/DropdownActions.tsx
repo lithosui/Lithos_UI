@@ -58,7 +58,7 @@ export const DropdownActionsTable = ({ data = dropdownInvoices }: { data?: Invoi
                           else triggers.current.delete(row.id)
                         }}
                       >
-                        <Button variant="secondary" aria-label={`Actions for ${row.id}`}>
+                        <Button variant="outlined" intent="default" aria-label={`Actions for ${row.id}`}>
                           {actions.duplicated.has(row.id) ? (
                             <IconCheck aria-hidden="true" />
                           ) : (

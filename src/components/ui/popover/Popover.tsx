@@ -1,9 +1,12 @@
 /**
  * @fileoverview Lithos UI popover root container primitive.
  * - Instantiates the popover state via `usePopover` and exposes it down the tree through Context.
- * - Accepts both controlled and uncontrolled open options alongside positioning configurations.
+ * - Supports both compound subcomponents and progressive-disclosure `trigger` shorthand.
  */
+import { isValidElement } from 'react'
 import { usePopover, PopoverContext } from './usePopover'
+import { PopoverTrigger } from './PopoverTrigger'
+import { PopoverContent } from './PopoverContent'
 import type { PopoverProps } from './popover.types'
 
 /**
@@ -12,7 +15,19 @@ import type { PopoverProps } from './popover.types'
  * @param props - Popover options and child elements. - {@link PopoverProps}
  * @returns Popover context provider element.
  */
-export const Popover = ({ children, modal = false, ...restOptions }: PopoverProps) => {
+export const Popover = ({ trigger, children, modal = false, ...restOptions }: PopoverProps) => {
   const popover = usePopover({ modal, ...restOptions })
-  return <PopoverContext.Provider value={popover}>{children}</PopoverContext.Provider>
+
+  return (
+    <PopoverContext.Provider value={popover}>
+      {trigger !== undefined ? (
+        <>
+          <PopoverTrigger asChild={isValidElement(trigger)}>{trigger}</PopoverTrigger>
+          <PopoverContent>{children}</PopoverContent>
+        </>
+      ) : (
+        children
+      )}
+    </PopoverContext.Provider>
+  )
 }

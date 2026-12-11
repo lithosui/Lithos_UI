@@ -1,6 +1,9 @@
-import { useState, useRef, useEffect, type ReactNode } from 'react'
+import { useRef, useEffect, type ReactNode, type Ref } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { mergeLabels } from '../../core/utils/mergeLabels'
+import { useControllableState } from '../../core/hooks/useControllableState'
 import { useTheme } from '../../core/hooks/useTheme'
+import { cn } from '../../utils/cn'
 import { Button } from './Button'
 import { IconRadius } from './icons/IconRadius'
 import { IconSettings } from './icons/IconSettings'
@@ -8,8 +11,47 @@ import { IconClose } from './icons/IconClose'
 import { IconMoon } from './icons/IconMoon'
 import { IconSun } from './icons/IconSun'
 import { IconArrowRight } from './icons/IconArrowRight'
-import type { HexColor } from '../../core/types'
+import type { HexColor, OverlayProps, PartialLabels } from '../../core/types'
 import type { LithosEffect, LithosMotion } from '../../core/ThemeProviderContext'
+
+export interface MiniThemeEngineLabels {
+  title: string
+  palette: string
+  custom: string
+  picker: string
+  radius: string
+  motion: string
+  effect: string
+  lightMode: string
+  darkMode: string
+  close: string
+  toggle: string
+  openBuilder: string
+}
+
+const DEFAULT_LABELS: MiniThemeEngineLabels = {
+  title: 'THEME ENGINE',
+  palette: 'Palette',
+  custom: 'Custom',
+  picker: 'Picker',
+  radius: 'Radius',
+  motion: 'Motion',
+  effect: 'Effect',
+  lightMode: 'Switch to light mode',
+  darkMode: 'Switch to dark mode',
+  close: 'Close theme engine',
+  toggle: 'Toggle theme engine',
+  openBuilder: 'Open Full Theme Builder',
+}
+
+export interface MiniThemeEngineProps extends OverlayProps {
+  /** Overridable UI and screen-reader labels. */
+  labels?: PartialLabels<MiniThemeEngineLabels> | undefined
+  /** Custom CSS classes applied to the outer container. */
+  className?: string | undefined
+  /** Forwarded ref to the outer floating widget container. */
+  ref?: Ref<HTMLDivElement> | undefined
+}
 
 const ARTISTIC_PALETTES = [
   { label: 'Lime', hex: '#00ff00' },
@@ -124,8 +166,20 @@ const SegmentedSection = <T extends string | number>({
   )
 }
 
-export const MiniThemeEngine = () => {
-  const [isOpen, setIsOpen] = useState(false)
+export const MiniThemeEngine = ({
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+  labels: labelsProp,
+  className,
+  ref,
+}: MiniThemeEngineProps = {}) => {
+  const [isOpen, setIsOpen] = useControllableState({
+    value: controlledOpen,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
+  })
+  const labels = mergeLabels(DEFAULT_LABELS, labelsProp)
   const {
     accentColor,
     radius,
@@ -175,7 +229,7 @@ export const MiniThemeEngine = () => {
       window.removeEventListener('pointerdown', handlePointerDown)
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isOpen])
+  }, [isOpen, setIsOpen])
 
   // Hide the floating widget if user is already inside the full Theme Studio
   if (location.pathname === '/theme') {
@@ -192,13 +246,13 @@ export const MiniThemeEngine = () => {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div ref={ref} className={cn('fixed bottom-6 right-6 z-50', className)}>
       {/* Popover Panel */}
       {isOpen && (
         <div
           ref={panelRef}
           role="dialog"
-          aria-label="Theme Engine"
+          aria-label={labels.title}
           className="absolute bottom-16 right-0 w-72 max-h-[calc(100vh-6.5rem)] overflow-y-auto bg-(--lithos-surface) text-(--lithos-text) border-2 border-(--lithos-border) shadow-[6px_6px_0px_0px_var(--lithos-shadow)] flex flex-col animate-[brutalist-pop_0.12s_ease-out] rounded-(--lithos-radius)"
         >
           {/* Header */}
@@ -206,7 +260,7 @@ export const MiniThemeEngine = () => {
             <div className="flex items-center space-x-2">
               <span className="w-2.5 h-2.5 bg-(--lithos-accent) border border-(--lithos-border) rounded-(--lithos-radius) inline-block animate-pulse" />
               <h3 className="font-mono font-black text-xs tracking-wider uppercase text-(--lithos-text)">
-                THEME ENGINE
+                {labels.title}
               </h3>
             </div>
 
@@ -215,7 +269,7 @@ export const MiniThemeEngine = () => {
                 type="button"
                 onClick={toggleObsidian}
                 className="p-1 hover:bg-(--lithos-surface-hover) cursor-pointer transition-colors rounded-(--lithos-radius)"
-                aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-label={isDarkMode ? labels.lightMode : labels.darkMode}
                 title={isDarkMode ? 'Light Mode' : 'Dark Mode (Obsidian)'}
               >
                 {isDarkMode ? <IconSun size={16} /> : <IconMoon size={16} />}
@@ -224,7 +278,7 @@ export const MiniThemeEngine = () => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 className="p-1 hover:bg-(--lithos-surface-hover) cursor-pointer transition-colors rounded-(--lithos-radius)"
-                aria-label="Close theme engine"
+                aria-label={labels.close}
               >
                 <IconClose size={16} />
               </button>
@@ -234,7 +288,7 @@ export const MiniThemeEngine = () => {
           {/* Color Palettes List */}
           <div className="p-2 flex flex-col">
             <div className="flex items-center justify-between px-2 pt-1 pb-1.5 text-[10px] font-black uppercase tracking-wider text-(--lithos-text) opacity-70">
-              <span>Palette</span>
+              <span>{labels.palette}</span>
               <span className="font-mono text-[9px]">{accentColor.toUpperCase()}</span>
             </div>
 
@@ -274,9 +328,9 @@ export const MiniThemeEngine = () => {
                   <span className="w-5 h-5 rounded-(--lithos-radius) border-2 border-(--lithos-border) shrink-0 shadow-[1px_1px_0px_0px_var(--lithos-shadow)] bg-(--lithos-bg) flex items-center justify-center text-xs font-black text-(--lithos-text)">
                     +
                   </span>
-                  <span className="text-sm text-(--lithos-text)">Custom</span>
+                  <span className="text-sm text-(--lithos-text)">{labels.custom}</span>
                 </div>
-                <span className="font-mono text-[11px] opacity-50 uppercase text-(--lithos-text)">Picker</span>
+                <span className="font-mono text-[11px] opacity-50 uppercase text-(--lithos-text)">{labels.picker}</span>
                 <input
                   type="color"
                   value={accentColor}
@@ -289,7 +343,7 @@ export const MiniThemeEngine = () => {
           </div>
 
           <SegmentedSection
-            heading="Radius"
+            heading={labels.radius}
             badge={`${radius}PX`}
             value={radius}
             onSelect={updateRadius}
@@ -303,7 +357,7 @@ export const MiniThemeEngine = () => {
           />
 
           <SegmentedSection
-            heading="Motion"
+            heading={labels.motion}
             badge={motion}
             value={motion}
             rowSizes={[4, 3]}
@@ -317,7 +371,7 @@ export const MiniThemeEngine = () => {
           />
 
           <SegmentedSection
-            heading="Effect"
+            heading={labels.effect}
             badge={effect}
             value={effect}
             rowSizes={[3, 2]}
@@ -333,13 +387,13 @@ export const MiniThemeEngine = () => {
           {/* Bottom Action: Open Full Theme Builder via Lithos UI Button primitive */}
           <div className="p-3 border-t-2 border-(--lithos-border) bg-(--lithos-surface)">
             <Button
-              variant="primary"
+              variant="solid"
               fullWidth
               onClick={handleOpenFullBuilder}
               iconRight={<IconArrowRight size={14} />}
               className="py-2.5 text-xs font-black uppercase tracking-wider flex items-center justify-center"
             >
-              Open Full Theme Builder
+              {labels.openBuilder}
             </Button>
           </div>
         </div>
@@ -348,9 +402,9 @@ export const MiniThemeEngine = () => {
       {/* Floating Trigger Settings Button via Lithos UI Button primitive */}
       <div ref={triggerContainerRef}>
         <Button
-          variant="primary"
+          variant="solid"
           onClick={() => setIsOpen((prev) => !prev)}
-          aria-label="Toggle theme engine"
+          aria-label={labels.toggle}
           aria-expanded={isOpen}
           className="w-12 h-12 p-0 flex items-center justify-center"
         >

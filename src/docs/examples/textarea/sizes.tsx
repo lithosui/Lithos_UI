@@ -8,10 +8,6 @@ export const TextareaSizesExample = () => {
         <Textarea size="sm" rows={1} placeholder="Write something..." />
       </Field>
       <Field>
-        <FieldLabel>Default</FieldLabel>
-        <Textarea size="default" rows={1} placeholder="Write something..." />
-      </Field>
-      <Field>
         <FieldLabel>Medium</FieldLabel>
         <Textarea size="md" rows={1} placeholder="Write something..." />
       </Field>

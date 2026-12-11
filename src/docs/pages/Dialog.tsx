@@ -180,7 +180,8 @@ export const DialogDoc = () => (
     <DocSection>
       <DocHeading id="anatomy">Anatomy</DocHeading>
       <p className="mb-4 text-lg md:text-xl text-(--lithos-text) max-w-3xl font-body">
-        Dialog is controlled: pair it with consumer-owned <Code text="open" /> and <Code text="onClose" /> state.
+        Dialog supports both controlled (<Code text="open" /> and <Code text="onOpenChange" />) and uncontrolled (
+        <Code text="trigger" /> + <Code text="defaultOpen" />) modes.
       </p>
       <CodeViewer
         language="tsx"

@@ -49,13 +49,15 @@ export const SetupGuide = ({
         <div className="flex space-x-4 mb-4">
           <Button
             onClick={() => updateInstallTab('package')}
-            variant={installTab !== 'package' ? 'secondary' : 'primary'}
+            variant={installTab !== 'package' ? 'outlined' : 'solid'}
+            intent={installTab !== 'package' ? 'default' : 'accent'}
           >
             Package
           </Button>
           <Button
             onClick={() => updateInstallTab('source')}
-            variant={installTab !== 'source' ? 'secondary' : 'primary'}
+            variant={installTab !== 'source' ? 'outlined' : 'solid'}
+            intent={installTab !== 'source' ? 'default' : 'accent'}
           >
             Source
           </Button>
@@ -69,7 +71,7 @@ export const SetupGuide = ({
               {(Object.keys(commands) as PackageManager[]).map((command) => (
                 <Button
                   key={`commands-${command}`}
-                  variant={command === packageManager ? 'primary' : 'text'}
+                  variant={command === packageManager ? 'solid' : 'plain'}
                   onClick={() => updatePackageManager(command)}
                 >
                   {command}
@@ -88,7 +90,7 @@ export const SetupGuide = ({
               {(Object.keys(commands) as PackageManager[]).map((command) => (
                 <Button
                   key={`commands-${command}`}
-                  variant={command === packageManager ? 'primary' : 'text'}
+                  variant={command === packageManager ? 'solid' : 'plain'}
                   onClick={() => updatePackageManager(command)}
                 >
                   {command}

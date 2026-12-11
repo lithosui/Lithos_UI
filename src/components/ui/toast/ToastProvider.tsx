@@ -6,12 +6,27 @@
  */
 import { useState, useCallback, useMemo } from 'react'
 import { createPortal } from 'react-dom'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
 import { ToastContext } from './useToast'
 import { cn } from '../../../utils/cn'
-import type { ToastProps, ToastProviderProps, IdentifiedToastProps, ToastActionContext } from './toast.types'
+import type {
+  ToastProps,
+  ToastProviderProps,
+  IdentifiedToastProps,
+  ToastActionContext,
+  ToastLabels,
+} from './toast.types'
 import { DEFAULT_DURATION, ERROR_DURATION, positionStyles } from './toast.utils'
 import { ToastItem } from './ToastItem'
 import './toast.css'
+
+const DEFAULT_LABELS: ToastLabels = {
+  closeNotification: 'Close notification',
+  region: 'Notifications',
+  loading: 'Processing...',
+  success: 'Done!',
+  error: 'Failed',
+}
 
 /**
  * Context provider and floating portal container for managing toast notifications.
@@ -25,29 +40,35 @@ export const ToastProvider = ({
   children,
   duration,
   position = 'bottom-right',
+  variant = 'solid',
   icon: defaultIcon,
   showProgress: globalShowProgress = false,
   transition: globalTransition,
   renderToast,
+  labels: labelsProp,
   className,
   ...props
 }: ToastProviderProps) => {
   const [toasts, setToasts] = useState<IdentifiedToastProps[]>([])
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labelsProp)
 
-  const durationConfig =
-    (typeof duration == 'object' &&
-      Object.assign(
-        {
-          success: DEFAULT_DURATION,
-          error: ERROR_DURATION,
-          warning: DEFAULT_DURATION,
-          info: DEFAULT_DURATION,
-          default: DEFAULT_DURATION,
-          accent: DEFAULT_DURATION,
-        },
-        duration
-      )) ||
-    null
+  const durationConfig = useMemo(
+    () =>
+      (typeof duration == 'object' &&
+        Object.assign(
+          {
+            success: DEFAULT_DURATION,
+            danger: ERROR_DURATION,
+            warning: DEFAULT_DURATION,
+            info: DEFAULT_DURATION,
+            default: DEFAULT_DURATION,
+            accent: DEFAULT_DURATION,
+          },
+          duration
+        )) ||
+      null,
+    [duration]
+  )
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((toast) => toast.id !== id))
@@ -61,14 +82,15 @@ export const ToastProvider = ({
     ({
       message,
       intent = 'default',
+      variant: toastVariant,
       color,
       title,
       duration: customDuration,
       showProgress = globalShowProgress,
       transition = globalTransition,
-      loading = 'Processing...',
-      success = 'Done!',
-      error = 'Failed',
+      loading = mergedLabels.loading,
+      success = mergedLabels.success,
+      error = mergedLabels.error,
       action,
       icon: customIcon,
       preserveIntent = false,
@@ -103,6 +125,7 @@ export const ToastProvider = ({
           id,
           message: initialMessage,
           intent: initialIntent,
+          variant: toastVariant ?? variant,
           color,
           title,
           duration: toastDuration,
@@ -138,18 +161,13 @@ export const ToastProvider = ({
             message: options?.message,
             title: options?.title,
             duration: cancelDuration,
-            status: targetIntent === 'success' || targetIntent === 'error' ? targetIntent : undefined,
+            status: targetIntent === 'success' || targetIntent === 'danger' ? targetIntent : undefined,
           })
         },
       }
 
       if (!action) return id
 
-      // duration priority:
-      // 1º provider duration if passed as number.
-      // 2º provider duration if passed as object; (success or error)
-      // 3º success (5000) and error (8000) if not customDuration passed (via the addToast)
-      // 4º the duration (customDuration) passed via the addToast
       action(controls)
         .then(() => {
           if (isCancelled) return
@@ -174,27 +192,27 @@ export const ToastProvider = ({
         .catch(() => {
           if (isCancelled) return
 
-          let errorDuration =
+          let dangerDuration =
             (typeof duration === 'number' && duration) ||
-            (typeof durationConfig === 'object' && durationConfig?.error) ||
+            (typeof durationConfig === 'object' && durationConfig?.danger) ||
             ERROR_DURATION
 
           if (typeof customDuration === 'number') {
-            errorDuration = customDuration
+            dangerDuration = customDuration
           }
 
           updateToast(id, {
             message: error,
-            intent: preserveIntent ? initialIntent : 'error',
-            duration: errorDuration,
+            intent: preserveIntent ? initialIntent : 'danger',
+            duration: dangerDuration,
             action: undefined,
-            status: 'error',
+            status: 'danger',
           })
         })
 
       return id
     },
-    [durationConfig, duration, updateToast, defaultIcon, globalShowProgress, globalTransition]
+    [durationConfig, duration, updateToast, defaultIcon, globalShowProgress, globalTransition, variant, mergedLabels]
   )
 
   const contextValue = useMemo(
@@ -203,9 +221,11 @@ export const ToastProvider = ({
       removeToast,
       updateToast,
       position,
+      variant,
       duration: duration || DEFAULT_DURATION,
+      labels: mergedLabels,
     }),
-    [addToast, removeToast, updateToast, position, duration]
+    [addToast, removeToast, updateToast, position, variant, duration, mergedLabels]
   )
 
   return (
@@ -215,7 +235,7 @@ export const ToastProvider = ({
         createPortal(
           <div
             role="region"
-            aria-label="Notifications"
+            aria-label={mergedLabels.region}
             className={cn(
               'fixed p-4 sm:p-6 md:p-8 z-50 pointer-events-none flex flex-col w-full max-w-xs',
               positionStyles[position],

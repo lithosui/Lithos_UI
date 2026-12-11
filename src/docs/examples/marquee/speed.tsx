@@ -42,7 +42,7 @@ export const MarqueeSpeedExample = () => (
         </Badge>
         <span className="text-xs font-mono font-bold uppercase opacity-70 text-(--lithos-text)">Brisk & Urgent</span>
       </div>
-      <Marquee speed="fast" variant="accent">
+      <Marquee speed="fast" variant="solid" intent="accent">
         <span className="font-mono font-black text-sm">FAST VELOCITY PRESET</span>
         <span className="font-mono text-xs">▲</span>
         <span className="text-sm font-bold">HIGH-ENERGY BREAKING ANNOUNCEMENTS</span>

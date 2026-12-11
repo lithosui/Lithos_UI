@@ -4,6 +4,7 @@ import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { Badge } from '../../../components/ui/Badge'
 import { colors } from '../../../utils/colors'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 // Mock de las utilidades y hooks dependientes
 vi.mock('../../../core/useAccentColor', () => ({
@@ -21,7 +22,7 @@ describe('Badge Component', () => {
     render(<Badge>Default Badge</Badge>)
 
     const badge = screen.getByText('Default Badge')
-    expect(badge).toHaveClass('text-xs', 'px-1.75', 'uppercase', 'font-bold')
+    expect(badge).toHaveClass('text-sm', 'px-2', 'uppercase', 'font-bold')
     expect(badge).toHaveStyle({
       backgroundColor: '#ffffff',
       color: '#000000',
@@ -51,12 +52,12 @@ describe('Badge Component', () => {
     })
   })
 
-  it('resolves color for predefined variants (e.g. success, error)', () => {
+  it('resolves color for predefined intents (e.g. success, danger)', () => {
     const { rerender } = render(<Badge intent="success">Success</Badge>)
     expect(screen.getByText('Success')).toHaveStyle({ backgroundColor: colors.success })
 
-    rerender(<Badge intent="error">Error</Badge>)
-    expect(screen.getByText('Error')).toHaveStyle({ backgroundColor: colors.error })
+    rerender(<Badge intent="danger">Danger</Badge>)
+    expect(screen.getByText('Danger')).toHaveStyle({ backgroundColor: colors.danger })
   })
 
   it('prioritizes custom color prop over variant color', () => {
@@ -104,5 +105,11 @@ describe('Badge Component', () => {
     const results = await axe(container)
 
     expect(results).toHaveNoViolations()
+  })
+
+  describeLithosContract<HTMLSpanElement>({
+    name: 'Badge',
+    renderComponent: (props) => <Badge {...props}>Status</Badge>,
+    contrastCheck: {},
   })
 })

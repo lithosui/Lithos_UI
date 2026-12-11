@@ -25,7 +25,7 @@ const containersMap = {
  */
 export const SidebarContent = <T extends SidebarContainerElement = 'aside'>({
   allowSwipeOnContent = true,
-  resizerAriaLabel = 'Resize sidebar',
+  resizerAriaLabel,
   resizerClass,
   resizerIndicatorClass,
   resizer,
@@ -35,7 +35,9 @@ export const SidebarContent = <T extends SidebarContainerElement = 'aside'>({
   openThresholdOffset = 8,
   ...rest
 }: SidebarContentProps<T>) => {
-  const { role, mode, open, setOpen, placement, breakpoints, activeWidth, setActiveWidth, setIsDragging } = useSidebar()
+  const { role, mode, open, setOpen, placement, breakpoints, activeWidth, setActiveWidth, setIsDragging, labels } =
+    useSidebar()
+  const resolvedResizerLabel = resizerAriaLabel ?? labels.resizeHandle
 
   // Minimum and maximum thresholds dynamically derived from sorted breakpoints
   const minWidthPx = breakpoints[0] ?? 64
@@ -115,7 +117,7 @@ export const SidebarContent = <T extends SidebarContainerElement = 'aside'>({
           <div
             role="separator"
             aria-orientation="vertical"
-            aria-label={resizerAriaLabel}
+            aria-label={resolvedResizerLabel}
             className={cn(
               'absolute top-0 bottom-0 z-10 w-3 cursor-col-resize touch-none select-none group',
               'flex items-center justify-center transition-colors',

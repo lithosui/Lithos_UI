@@ -5,20 +5,30 @@
  * - Accessible auto-rotation loop with focus/hover pausing and dynamic `aria-live` politeness management.
  */
 import { useEffect, useRef, useCallback, useState, useMemo, type KeyboardEvent, type UIEvent } from 'react'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
+import { useControllableState } from '../../../core/hooks/useControllableState'
 import { cn } from '../../../utils/cn'
 import { scrollTo } from '../../../utils/scrollTo'
-import type { ScrollFuncProp, CarouselProps } from './carousel.types'
+import type { ScrollFuncProp, CarouselProps, CarouselLabels } from './carousel.types'
 import { CarouselControls } from './CarouselControls'
 import { CarouselPagination } from './CarouselPagination'
 import { useCarouselDrag } from './useCarouselDrag'
 import { CarouselContext } from './useCarousel'
 import { CarouselTrack } from './CarouselTrack'
 
+const DEFAULT_LABELS: CarouselLabels = {
+  region: 'Carousel',
+  previous: 'Previous slide',
+  next: 'Next slide',
+  slideOf: (current, total) => `Slide ${current} of ${total}`,
+  goToSlide: (slide) => `Move to the slide ${slide}`,
+}
+
 /**
  * Carousel slide presentation container component supporting multi-axis scrolling,
  * touch gestures, auto-play rotation, and accessible keyboard navigation.
  *
- * @param props - Carousel configuration properties including mode, loop settings, and intervals. - {@link CarouselProps}
+ * @param props - Carousel configuration properties including orientation, loop settings, and intervals. - {@link CarouselProps}
  * @returns Carousel region container element.
  */
 export const Carousel = ({
@@ -26,23 +36,34 @@ export const Carousel = ({
   title = '',
   children,
   className,
+  value: controlledValue,
+  defaultValue = 0,
+  onValueChange,
   hidePagination = false,
   hideControls = false,
   slideSelector = 'dots',
   showCounter = true,
+  autoplay,
   playInfinite = false,
   playInterval = 5000,
   playDirection = 'forwards',
   stopOnHover = true,
   loop = false,
-  mode = 'horizontal',
+  orientation = 'horizontal',
   asChild = false,
+  labels: labelsProp,
   ...rest
 }: CarouselProps) => {
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labelsProp)
+  const isAutoplay = autoplay ?? playInfinite
   const containerRef = useRef<HTMLDivElement | null>(null)
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useControllableState({
+    value: controlledValue,
+    defaultValue,
+    onChange: onValueChange,
+  })
   const [isPaused, setIsPaused] = useState(false)
-  const vertical = mode === 'vertical'
+  const vertical = orientation === 'vertical'
 
   const [slideIds, setSlideIds] = useState<string[]>([])
 
@@ -137,11 +158,11 @@ export const Carousel = ({
 
       setIndex(newIndex)
     },
-    [index, loop, normalizedSlides, totalSlides, vertical]
+    [index, loop, normalizedSlides, totalSlides, vertical, setIndex]
   )
 
   useEffect(() => {
-    if (!playInfinite || isPaused || totalSlides <= 1) return
+    if (!isAutoplay || isPaused || totalSlides <= 1) return
 
     const timer = setInterval(() => {
       const carousel = containerRef.current
@@ -166,7 +187,7 @@ export const Carousel = ({
     }, playInterval)
 
     return () => clearInterval(timer)
-  }, [playInfinite, isPaused, playInterval, playDirection, normalizedSlides, totalSlides, vertical])
+  }, [isAutoplay, isPaused, playInterval, playDirection, normalizedSlides, totalSlides, vertical, setIndex])
 
   const { isDragging, ...dragHandlers } = useCarouselDrag({ containerRef, scroll, vertical })
 
@@ -185,7 +206,7 @@ export const Carousel = ({
         setIndex(newIndex)
       }
     },
-    [index, isDragging, vertical]
+    [index, isDragging, vertical, setIndex]
   )
 
   const classes = cn(
@@ -213,14 +234,14 @@ export const Carousel = ({
   const pauseRotation = () => stopOnHover && setIsPaused(true)
   const continueRotation = () => stopOnHover && setIsPaused(false)
 
-  const liveRegionPoliteness = playInfinite && !isPaused ? 'off' : 'polite'
+  const liveRegionPoliteness = isAutoplay && !isPaused ? 'off' : 'polite'
 
   const contextValue = useMemo(
     () => ({
       scroll,
       currentIndex: index,
       totalSlides,
-      mode,
+      orientation,
       containerRef,
       handleScroll,
       dragHandlers,
@@ -229,17 +250,18 @@ export const Carousel = ({
       slideSelector,
       showCounter,
       isPaused,
-      playInfinite,
+      playInfinite: isAutoplay,
       vertical,
       bottomControls: !isTop,
       registerSlide,
       slideIds,
+      labels: mergedLabels,
     }),
     [
       scroll,
       index,
       totalSlides,
-      mode,
+      orientation,
       containerRef,
       handleScroll,
       dragHandlers,
@@ -248,11 +270,12 @@ export const Carousel = ({
       slideSelector,
       showCounter,
       isPaused,
-      playInfinite,
+      isAutoplay,
       vertical,
       isTop,
       registerSlide,
       slideIds,
+      mergedLabels,
     ]
   )
 
@@ -268,11 +291,11 @@ export const Carousel = ({
         onBlur={continueRotation}
         role="region"
         aria-roledescription="carousel"
-        aria-label={title || 'Carousel'}
+        aria-label={title || mergedLabels.region}
         {...rest}
       >
         <div className="sr-only" aria-live={liveRegionPoliteness} aria-atomic="true">
-          {`Slide ${index + 1} of ${totalSlides}`}
+          {mergedLabels.slideOf(index + 1, totalSlides)}
         </div>
 
         {asChild ? (

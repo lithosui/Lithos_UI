@@ -4,10 +4,21 @@
  * - Includes layout variants (`TabsVariants`), context configuration, and element props.
  */
 
-import type { LithosElementProps } from '../../../core/types'
+import type {
+  ControllableProps,
+  LithosElementProps,
+  LithosOrientation,
+  LithosSize,
+  LithosVariant,
+  SizeProps,
+  VariantProps,
+} from '../../../core/types'
 
 /** Available visual layout variants for the Tabs system. */
-export type TabsVariants = 'default' | 'underline' | 'vertical'
+export type TabsVariants = Extract<LithosVariant, 'solid' | 'outlined' | 'plain'> | 'underline'
+
+/** Dimension scale for tab triggers. */
+export type TabsSize = LithosSize
 
 /** Context value interface for sharing tab state and configuration across subcomponents. */
 export interface TabsContextValue {
@@ -17,29 +28,25 @@ export interface TabsContextValue {
   /** Function to update the active tab value. */
   onValueChange: (value: string) => void
 
-  /**
-   * The visual layout variant of the tabs system.
-   * @default 'default'
-   */
-  variant?: TabsVariants
+  /** Visual layout variant of the tabs system. @default 'outlined' */
+  variant: TabsVariants
+
+  /** Layout axis orientation. @default 'horizontal' */
+  orientation: LithosOrientation
+
+  /** Trigger dimension scale. @default 'md' */
+  size: TabsSize
 }
 
 /** Props for the Tabs root container component. */
-export interface TabsProps extends LithosElementProps<'div'> {
-  /** The initial active tab value for uncontrolled usage. */
-  defaultValue?: string
-
-  /** The active tab value for controlled usage. */
-  value?: string
-
-  /** Event handler triggered when the active tab value changes. */
-  onValueChange?: (value: string) => void
-
-  /**
-   * The visual layout variant of the tabs system.
-   * @default 'default'
-   */
-  variant?: TabsVariants
+export interface TabsProps
+  extends
+    Omit<LithosElementProps<'div'>, 'value' | 'defaultValue'>,
+    ControllableProps<string>,
+    VariantProps<TabsVariants>,
+    SizeProps<TabsSize> {
+  /** Layout axis orientation. @default 'horizontal' */
+  orientation?: LithosOrientation | undefined
 }
 
 /** Props for the TabsList component. */

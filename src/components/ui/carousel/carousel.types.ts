@@ -2,8 +2,17 @@
  * @fileoverview Lithos UI carousel type definitions and interfaces.
  * - Defines layout orientations, navigation directions, scroll handlers, and component props for the Carousel primitive suite.
  */
-import type { LithosElementProps } from '../../../core/types'
+import type { ControllableProps, LithosElementProps, LithosOrientation, PartialLabels } from '../../../core/types'
 import type { RefObject } from 'react'
+
+/** Overridable UI and screen-reader labels for `Carousel`. */
+export interface CarouselLabels {
+  region: string
+  previous: string
+  next: string
+  slideOf: (current: number, total: number) => string
+  goToSlide: (slide: number) => string
+}
 
 /**
  * Navigation movement direction for scrolling.
@@ -28,7 +37,7 @@ export type CarouselSlideSelector = 'dots' | 'numbers'
 /**
  * Scroll layout orientation mode for the carousel track.
  */
-export type CarouselMode = 'horizontal' | 'vertical'
+export type CarouselMode = LithosOrientation
 
 /**
  * Position placement of the navigation controls relative to the carousel track.
@@ -38,7 +47,8 @@ export type CarouselControlsPosition = 'top' | 'bottom'
 /**
  * Props for the `Carousel` component.
  */
-export interface CarouselProps extends LithosElementProps<'div'> {
+export interface CarouselProps
+  extends Omit<LithosElementProps<'div'>, 'value' | 'defaultValue' | 'onChange' | 'title'>, ControllableProps<number> {
   /**
    * Position of the navigation controls relative to the carousel track.
    * @default 'top'
@@ -78,6 +88,12 @@ export interface CarouselProps extends LithosElementProps<'div'> {
    * Enables automatic continuous infinite slide rotation.
    * @default false
    */
+  autoplay?: boolean
+
+  /**
+   * Enables automatic continuous infinite slide rotation.
+   * @default false
+   */
   playInfinite?: boolean
 
   /**
@@ -105,16 +121,19 @@ export interface CarouselProps extends LithosElementProps<'div'> {
   loop?: boolean
 
   /**
-   * Scroll layout orientation mode.
+   * Scroll layout orientation axis.
    * @default 'horizontal'
    */
-  mode?: CarouselMode
+  orientation?: LithosOrientation
 
   /**
    * Renders raw children directly without default compound layout wrappers.
    * @default false
    */
   asChild?: boolean
+
+  /** Overridable UI and accessibility labels. */
+  labels?: PartialLabels<CarouselLabels> | undefined
 }
 
 /**

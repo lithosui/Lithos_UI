@@ -6,7 +6,19 @@
 import { useTransitionStatus, useMergeRefs, FloatingFocusManager, FloatingPortal } from '@floating-ui/react'
 import { cn } from '../../../utils/cn'
 import { usePopoverContext } from './usePopover'
-import type { PopoverContentProps } from './popover.types'
+import type { PopoverContentProps, PopoverVariant } from './popover.types'
+import type { LithosSize } from '../../../core/types'
+
+const popoverSizeStyles: Record<LithosSize, string> = {
+  sm: 'p-2.5 text-xs',
+  md: 'p-4 text-sm',
+  lg: 'p-5 text-base',
+}
+
+const popoverVariantStyles: Record<PopoverVariant, string> = {
+  outlined: 'bg-(--lithos-surface) text-(--lithos-text)',
+  solid: 'bg-(--lithos-text) text-(--lithos-bg)',
+}
 
 /**
  * Floating surface panel component rendering popover content with transitions and portaling.
@@ -31,6 +43,8 @@ export const PopoverContent = ({
     refs,
     getFloatingProps,
     modal,
+    size,
+    variant,
   } = usePopoverContext()
   const ref = useMergeRefs([refs.setFloating, propRef])
 
@@ -48,7 +62,9 @@ export const PopoverContent = ({
       aria-labelledby={labelId}
       aria-describedby={descriptionId}
       className={cn(
-        'z-(--lithos-z-popover) min-w-40 border-2 border-(--lithos-border) bg-(--lithos-surface) p-4 shadow-[4px_4px_0_0_var(--lithos-shadow)] text-(--lithos-text) outline-none rounded-(--lithos-radius)',
+        'z-(--lithos-z-popover) min-w-40 border-2 border-(--lithos-border) shadow-[4px_4px_0_0_var(--lithos-shadow)] outline-none rounded-(--lithos-radius)',
+        popoverSizeStyles[size],
+        popoverVariantStyles[variant],
         className
       )}
       {...getFloatingProps(props)}

@@ -77,7 +77,7 @@ export const CheckboxDoc = () => {
         </DocLeadText>
         <DocCallout>
           A standalone Checkbox works uncontrolled with <Code text="defaultChecked" />. CheckboxGroup is controlled and
-          receives its selected values through <Code text="value" /> and <Code text="onChange" />.
+          receives its selected values through <Code text="value" /> and <Code text="onValueChange" />.
         </DocCallout>
       </DocSection>
 
@@ -151,7 +151,7 @@ export const CheckboxDoc = () => {
                 className="max-w-30 border-2 border-(--lithos-border) p-1.5 text-sm outline-none shadow-[2px_2px_0_0_var(--lithos-shadow)]"
                 onChange={() => setColorError('')}
               />
-              <Button variant="primary" className="ml-6 text-sm" onClick={handleCustomColor}>
+              <Button variant="solid" className="ml-6 text-sm" onClick={handleCustomColor}>
                 Use color
               </Button>
             </div>

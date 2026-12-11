@@ -2,7 +2,7 @@ import { AccordionGroup, Accordion } from '../../../components/ui/Accordion'
 
 export const GroupedMultiple = () => {
   return (
-    <AccordionGroup defaultActive={['faq-1', 'faq-3']} allowMultiple>
+    <AccordionGroup defaultValue={['faq-1', 'faq-3']} allowMultiple>
       <Accordion title="Is Lithos UI really free forever?" value="faq-1">
         Yes. Absolutely free, forever. There is no paid tier, no 'Pro' version, and no locked features. The entire
         architecture and all components are open-source.

@@ -137,7 +137,8 @@ export const PreviewBlock = ({
           )}
           {slug && (
             <Button
-              variant="secondary"
+              variant="outlined"
+              intent="default"
               onClick={() => window.open(`${previewBaseUrl}/${slug}`, '_blank')}
               aria-label="Open"
               className="inline-flex items-center justify-center hover:bg-(--lithos-accent) hover:text-(--lithos-accent-text)"
@@ -147,7 +148,8 @@ export const PreviewBlock = ({
           )}
           {githubUrl ? (
             <Button
-              variant="secondary"
+              variant="outlined"
+              intent="default"
               onClick={() => window.open(githubUrl, '_blank')}
               aria-label={typeof githubLabel === 'string' ? githubLabel : 'Source'}
               className="inline-flex items-center justify-center hover:bg-(--lithos-accent) hover:text-(--lithos-accent-text)"
@@ -174,7 +176,7 @@ export const PreviewBlock = ({
                   <Skeleton
                     variant="rectangular"
                     animation="shimmer"
-                    tone="accent"
+                    intent="accent"
                     className="absolute inset-0 w-full h-full z-10 rounded-none border-0 shadow-none"
                   />
                 )}

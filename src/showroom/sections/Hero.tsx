@@ -64,13 +64,14 @@ export const Hero = () => {
               <RouteButton
                 to="/docs"
                 className="mb-4 sm:mb-0 sm:mr-6 px-4 py-2"
-                variant="primary"
+                variant="solid"
                 importRoute={() => import('../../docs/pages/Introduction')}
               >
                 Documentation
               </RouteButton>
               <Button
-                variant="secondary"
+                variant="outlined"
+                intent="default"
                 onClick={() => window.open('https://github.com/lithosui/Lithos_UI', '_blank')}
                 className="mb-4 sm:mb-0 px-4 py-2"
               >
@@ -174,7 +175,7 @@ export const Hero = () => {
                 fullWidth
                 className="py-2.5 text-xs font-black uppercase tracking-wider flex items-center justify-center"
                 iconRight={<IconArrowRight size={14} />}
-                variant="primary"
+                variant="solid"
                 importRoute={() => import('../../pages/ThemeBuilder')}
                 rootMargin="50px"
               >

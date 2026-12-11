@@ -7,38 +7,39 @@
  */
 import { cn } from '../../utils/cn'
 import { getContrastText } from '../../utils/yiq'
-import type { HexColor, LithosElementProps } from '../../core/types'
+import type {
+  HexColorProps,
+  IntentProps,
+  LithosElementProps,
+  LithosIntent,
+  LithosSize,
+  LithosVariant,
+  SizeProps,
+  VariantProps,
+} from '../../core/types'
 
-/**
- * Standard sizing scales supported by keycap components.
- */
-export type KbdSize = 'xs' | 'sm' | 'md' | 'lg'
+/** Standard sizing scales supported by keycap components. */
+export type KbdSize = 'xs' | LithosSize
 
-/**
- * Visual structural variants supported by keycap components.
- */
-export type KbdVariant = 'default' | 'accent' | 'outline' | 'solid' | 'subtle' | 'inverse'
+/** Visual structural variants supported by keycap components. */
+export type KbdVariant = Extract<LithosVariant, 'solid' | 'outlined' | 'soft'>
 
-/**
- * Props configuration interface for the root `Kbd` component.
- */
-export interface KbdProps extends LithosElementProps<'kbd'> {
-  /** Size scale variant for the keycap. */
-  size?: KbdSize
+/** Semantic tone intent supported by keycap components. */
+export type KbdIntent = Extract<LithosIntent, 'default' | 'accent'>
 
-  /** Visual variant style mapping. */
-  variant?: KbdVariant
+/** Props configuration interface for the root `Kbd` component. */
+export interface KbdProps
+  extends
+    Omit<LithosElementProps<'kbd'>, 'color'>,
+    SizeProps<KbdSize>,
+    VariantProps<KbdVariant>,
+    IntentProps<KbdIntent>,
+    HexColorProps {}
 
-  /** Custom hexadecimal or color string for solid background styling. */
-  color?: HexColor | string
-}
-
-/**
- * Props configuration interface for the `KbdGroup` compound component.
- */
+/** Props configuration interface for the `KbdGroup` compound component. */
 export interface KbdGroupProps extends LithosElementProps<'div'> {
   /** Merges neighboring keycaps closely together into an attached strip. */
-  attached?: boolean
+  attached?: boolean | undefined
 }
 
 const sizeStyles: Record<KbdSize, string> = {
@@ -48,33 +49,46 @@ const sizeStyles: Record<KbdSize, string> = {
   lg: 'text-sm min-w-8 h-8 px-2.5 pt-0.5 pb-0',
 }
 
-const variantStyles: Record<KbdVariant, string> = {
-  default:
-    'bg-(--lithos-surface) text-(--lithos-text) border-2 border-(--lithos-border) shadow-[1px_2px_0px_0px_var(--lithos-shadow)]',
-  accent:
-    'bg-(--lithos-accent) text-(--lithos-accent-text) border-2 border-(--lithos-border) shadow-[1px_2px_0px_0px_var(--lithos-shadow)]',
-  outline: 'bg-transparent text-(--lithos-text) border-2 border-(--lithos-border) shadow-none',
-  solid: 'border-2 border-(--lithos-border) shadow-[1px_2px_0px_0px_var(--lithos-shadow)]',
-  subtle:
-    'bg-(--lithos-surface) text-(--lithos-text) border border-(--lithos-border)/50 shadow-[1px_1px_0px_0px_var(--lithos-border)]',
-  inverse:
-    'bg-(--lithos-text) text-(--lithos-bg) border-2 border-(--lithos-border) shadow-[1px_2px_0px_0px_var(--lithos-shadow)]',
+const resolveKbdClasses = (variant: KbdVariant, intent: KbdIntent): string => {
+  if (variant === 'soft') {
+    const bg =
+      intent === 'accent'
+        ? 'bg-[color-mix(in_srgb,var(--lithos-accent)_18%,var(--lithos-surface))]'
+        : 'bg-(--lithos-surface)'
+    return `${bg} text-(--lithos-text) border border-(--lithos-border)/50 shadow-[1px_1px_0px_0px_var(--lithos-border)]`
+  }
+
+  if (variant === 'solid') {
+    if (intent === 'accent') {
+      return 'bg-(--lithos-accent) text-(--lithos-accent-text) border-2 border-(--lithos-border) shadow-[1px_2px_0px_0px_var(--lithos-shadow)]'
+    }
+    return 'bg-(--lithos-text) text-(--lithos-bg) border-2 border-(--lithos-border) shadow-[1px_2px_0px_0px_var(--lithos-shadow)]'
+  }
+
+  // outlined (default)
+  return intent === 'accent'
+    ? 'bg-transparent text-(--lithos-accent) border-2 border-(--lithos-accent) shadow-none'
+    : 'bg-(--lithos-surface) text-(--lithos-text) border-2 border-(--lithos-border) shadow-[1px_2px_0px_0px_var(--lithos-shadow)]'
 }
 
 /**
  * Keyboard key primitive component featuring neo-brutalist mechanical keycap styling and YIQ contrast integrity.
- *
- * @param props - Keycap properties including sizes, variants, custom colors, and children. - {@link KbdProps}
- * @returns Kbd element.
  */
-export const Kbd = ({ children, size = 'md', variant = 'default', color, className, style, ...rest }: KbdProps) => {
-  const isSolid = variant === 'solid'
-  const customBg = color || (isSolid ? '#00FF00' : undefined)
-  const customContrast = customBg ? getContrastText(customBg) : undefined
+export const Kbd = ({
+  children,
+  size = 'md',
+  variant = 'outlined',
+  intent = 'default',
+  color,
+  className,
+  style,
+  ...rest
+}: KbdProps) => {
+  const customContrast = color ? getContrastText(color) : undefined
 
-  const customStyle = customBg
+  const customStyle = color
     ? {
-        backgroundColor: customBg,
+        backgroundColor: color,
         color: customContrast,
       }
     : undefined
@@ -82,7 +96,7 @@ export const Kbd = ({ children, size = 'md', variant = 'default', color, classNa
   const classes = cn(
     'inline-flex items-center justify-center font-(--font-mono) font-bold text-center leading-none select-none rounded-(--lithos-radius) box-border',
     sizeStyles[size],
-    variantStyles[variant],
+    resolveKbdClasses(variant, intent),
     className
   )
 

@@ -43,10 +43,11 @@ export const SelectContent = ({
     options,
     setOpen,
     emptyMessage: contextEmptyMessage,
+    labels,
   } = useSelect()
   const { refs } = usePopoverContext()
 
-  const emptyMessage = propEmptyMessage ?? contextEmptyMessage ?? 'No options available'
+  const emptyMessage = propEmptyMessage ?? contextEmptyMessage ?? labels.empty
   const hasChildren = Children.toArray(children).length > 0
   const isEmpty = options !== undefined ? options.length === 0 && !hasChildren : !hasChildren
 

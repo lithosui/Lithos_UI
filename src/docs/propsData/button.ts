@@ -2,12 +2,35 @@ import type { PropItem } from '../../components/ui/PropsTable'
 
 export const buttonPropsData: PropItem[] = [
   {
+    name: 'size',
+    type: 'LithosSize',
+    typeDefinition: "type LithosSize = 'sm' | 'md' | 'lg'",
+    defaultValue: "'md'",
+    required: false,
+    description: 'Scale step controlling height, padding, and typography.',
+  },
+  {
     name: 'variant',
     type: 'ButtonVariant',
-    typeDefinition: "type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'text' | 'solid' | 'inverse'",
-    defaultValue: "'primary'",
+    typeDefinition: "type ButtonVariant = 'solid' | 'outlined' | 'soft' | 'plain'",
+    defaultValue: "'solid'",
     required: false,
-    description: 'Visual emphasis variant.',
+    description: 'Structural surface shell variant.',
+  },
+  {
+    name: 'intent',
+    type: 'ButtonIntent',
+    typeDefinition: "type ButtonIntent = 'default' | 'accent' | 'success' | 'danger' | 'warning' | 'info'",
+    defaultValue: "'accent'",
+    required: false,
+    description: 'Semantic color intent.',
+  },
+  {
+    name: 'loading',
+    type: 'boolean',
+    defaultValue: 'false',
+    required: false,
+    description: 'Displays loading indicator and disables clicks.',
   },
   {
     name: 'color',
@@ -58,12 +81,19 @@ export const buttonPropsData: PropItem[] = [
 
 export const buttonGroupPropsData: PropItem[] = [
   {
-    name: 'mode',
-    type: 'ButtonGroupMode',
-    typeDefinition: "type ButtonGroupMode = 'horizontal' | 'vertical'",
+    name: 'orientation',
+    type: 'LithosOrientation',
+    typeDefinition: "type LithosOrientation = 'horizontal' | 'vertical'",
     defaultValue: "'horizontal'",
     required: false,
     description: 'Lays buttons out side by side or stacked.',
+  },
+  {
+    name: 'size',
+    type: 'LithosSize',
+    typeDefinition: "type LithosSize = 'sm' | 'md' | 'lg'",
+    required: false,
+    description: 'Shared size scale forwarded to child buttons.',
   },
   {
     name: 'attached',

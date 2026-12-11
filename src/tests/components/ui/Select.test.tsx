@@ -1,9 +1,10 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { flip, shift } from '@floating-ui/react'
 import { Select, SelectTrigger, SelectContent, SelectItem } from '../../../components/ui/Select'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 vi.mock('@floating-ui/react', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@floating-ui/react')>()
@@ -19,6 +20,18 @@ const mockOptions = [
   { label: 'Option 2', value: 'opt-2' },
   { label: 'Option 3', value: 'opt-3', disabled: true },
 ]
+
+describeLithosContract<HTMLButtonElement>({
+  name: 'Select',
+  supportsDisabled: true,
+  renderComponent: (props) => <Select options={mockOptions} {...props} />,
+  labelsCheck: {
+    override: { placeholder: 'Pick an item' },
+    assertPresent: (container) => {
+      expect(container).toHaveTextContent('Pick an item')
+    },
+  },
+})
 
 describe('Select Component', () => {
   it('should render trigger with placeholder by default', () => {
@@ -46,7 +59,7 @@ describe('Select Component', () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
 
-    render(<Select options={mockOptions} onChange={onChange} />)
+    render(<Select options={mockOptions} onValueChange={onChange} />)
 
     const trigger = screen.getByRole('combobox')
     await user.click(trigger)
@@ -63,7 +76,7 @@ describe('Select Component', () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
 
-    const { rerender } = render(<Select options={mockOptions} value="opt-1" onChange={onChange} />)
+    const { rerender } = render(<Select options={mockOptions} value="opt-1" onValueChange={onChange} />)
 
     const trigger = screen.getByRole('combobox')
     expect(trigger).toHaveTextContent('Option 1')
@@ -74,7 +87,7 @@ describe('Select Component', () => {
     expect(onChange).toHaveBeenCalledWith('opt-2', expect.anything())
     expect(trigger).toHaveTextContent('Option 1')
 
-    rerender(<Select options={mockOptions} value="opt-2" onChange={onChange} />)
+    rerender(<Select options={mockOptions} value="opt-2" onValueChange={onChange} />)
     expect(trigger).toHaveTextContent('Option 2')
   })
 
@@ -82,7 +95,7 @@ describe('Select Component', () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
 
-    render(<Select options={mockOptions} onChange={onChange} />)
+    render(<Select options={mockOptions} onValueChange={onChange} />)
 
     await user.click(screen.getByRole('combobox'))
     const disabledOption = screen.getByRole('option', { name: 'Option 3' })
@@ -97,7 +110,7 @@ describe('Select Component', () => {
     const onChange = vi.fn()
 
     render(
-      <Select value="val-2" onChange={onChange}>
+      <Select value="val-2" onValueChange={onChange}>
         <SelectTrigger>Custom Trigger</SelectTrigger>
         <SelectContent>
           <SelectItem value="val-1" index={0}>
@@ -155,10 +168,11 @@ describe('Select Component', () => {
       const user = userEvent.setup()
       const onChange = vi.fn()
 
-      render(<Select options={mockOptions} onChange={onChange} />)
+      render(<Select options={mockOptions} onValueChange={onChange} />)
 
       // (Floating UI positions the initial focus on the first option)
       await user.click(screen.getByRole('combobox'))
+      await waitFor(() => expect(screen.getByRole('listbox').contains(document.activeElement)).toBe(true))
       await user.keyboard('{Enter}')
 
       expect(onChange).toHaveBeenCalledWith('opt-1', expect.anything())
@@ -172,6 +186,7 @@ describe('Select Component', () => {
 
       await user.click(trigger)
       const options = screen.getAllByRole('option')
+      await waitFor(() => expect(screen.getByRole('listbox').contains(document.activeElement)).toBe(true))
 
       // opt-3 is disabled, so opt-2 (index 1) is the last enabled option
       await user.keyboard('{ArrowDown}') // -> index 1 (opt-2)
@@ -188,6 +203,7 @@ describe('Select Component', () => {
 
       await user.click(trigger)
       const options = screen.getAllByRole('option')
+      await waitFor(() => expect(screen.getByRole('listbox').contains(document.activeElement)).toBe(true))
 
       await user.keyboard('{End}')
       expect(options[1]).toHaveAttribute('data-active', 'true') // last enabled = opt-2
@@ -216,7 +232,7 @@ describe('Select Component', () => {
       const user = userEvent.setup()
       const onChange = vi.fn()
 
-      render(<Select options={mockOptions} multiple onChange={onChange} />)
+      render(<Select options={mockOptions} multiple onValueChange={onChange} />)
 
       const trigger = screen.getByRole('combobox')
       await user.click(trigger)
@@ -239,7 +255,7 @@ describe('Select Component', () => {
       const user = userEvent.setup()
       const onChange = vi.fn()
 
-      render(<Select options={mockOptions} multiple defaultValue={['opt-1', 'opt-2']} onChange={onChange} />)
+      render(<Select options={mockOptions} multiple defaultValue={['opt-1', 'opt-2']} onValueChange={onChange} />)
 
       const trigger = screen.getByRole('combobox')
       expect(trigger).toHaveTextContent('Option 1, Option 2')
@@ -256,7 +272,7 @@ describe('Select Component', () => {
       const user = userEvent.setup()
       const onChange = vi.fn()
 
-      const { rerender } = render(<Select options={mockOptions} multiple value={['opt-1']} onChange={onChange} />)
+      const { rerender } = render(<Select options={mockOptions} multiple value={['opt-1']} onValueChange={onChange} />)
 
       const trigger = screen.getByRole('combobox')
       expect(trigger).toHaveTextContent('Option 1')
@@ -267,7 +283,7 @@ describe('Select Component', () => {
       expect(onChange).toHaveBeenCalledWith(['opt-1', 'opt-2'], expect.anything())
       expect(trigger).toHaveTextContent('Option 1')
 
-      rerender(<Select options={mockOptions} multiple value={['opt-1', 'opt-2']} onChange={onChange} />)
+      rerender(<Select options={mockOptions} multiple value={['opt-1', 'opt-2']} onValueChange={onChange} />)
       expect(trigger).toHaveTextContent('Option 1, Option 2')
     })
   })
@@ -349,7 +365,7 @@ describe('Select Component', () => {
     it('should not throw error or trigger onChange when clicking empty state message', async () => {
       const user = userEvent.setup()
       const onChange = vi.fn()
-      render(<Select options={[]} onChange={onChange} />)
+      render(<Select options={[]} onValueChange={onChange} />)
 
       await user.click(screen.getByRole('combobox'))
       const emptyItem = screen.getByText('No options available')

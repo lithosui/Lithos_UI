@@ -145,7 +145,7 @@ export const ToastDoc = () => (
       title="Intents"
       description={
         <>
-          Toasts support multiple semantic intents (<Code text="success" />, <Code text="error" />,{' '}
+          Toasts support multiple semantic intents (<Code text="success" />, <Code text="danger" />,{' '}
           <Code text="warning" />, <Code text="info" />, <Code text="default" />, and <Code text="accent" />) which
           automatically map to specific background colors and guarantee perfect text/shadow contrast in both light and
           dark themes.

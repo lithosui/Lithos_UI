@@ -4,8 +4,13 @@
  */
 import type { ReactNode, RefObject, Dispatch, SetStateAction } from 'react'
 import type { PopoverProps, PopoverContentProps } from '../Popover'
-import type { LithosElementProps } from '../../../core/types'
+import type { LithosElementProps, PartialLabels } from '../../../core/types'
 import type { ReferenceType } from '@floating-ui/react'
+
+/** Overridable UI and screen-reader labels for `Dropdown`. */
+export interface DropdownLabels {
+  menu: string
+}
 
 /** Placement anchor configurations for dropdown menus relative to their trigger elements. */
 export type DropdownPlacement = 'bottom-start' | 'bottom-end'
@@ -14,6 +19,9 @@ export type DropdownPlacement = 'bottom-start' | 'bottom-end'
 export interface DropdownProps extends PopoverProps {
   /** Alignment placement configuration of the dropdown floating panel. */
   placement?: DropdownPlacement
+
+  /** Overridable accessibility labels. */
+  labels?: PartialLabels<DropdownLabels> | undefined
 }
 
 /** Props configuration interface for the `DropdownContent` component. */

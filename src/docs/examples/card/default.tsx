@@ -10,7 +10,7 @@ export const DefaultCardExample = () => (
       <CardDescription>I am the good shepherd: the good shepherd giveth his life for the sheep.</CardDescription>
     </CardContent>
     <CardFooter>
-      <Button variant="secondary" className="mr-3">
+      <Button variant="outlined" intent="default" className="mr-3">
         Cancel
       </Button>
       <Button>Confirm</Button>

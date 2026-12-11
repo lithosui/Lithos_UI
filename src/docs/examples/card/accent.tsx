@@ -2,7 +2,7 @@ import { Card, CardImage, CardContent, CardTitle, CardDescription } from '../../
 import card2 from '../../assets/images/card2.webp'
 
 export const AccentCardExample = () => (
-  <Card variant="accent" interactive className="max-w-sm">
+  <Card variant="outlined" intent="accent" interactive className="max-w-sm">
     <CardImage src={card2} alt="Preview" />
     <CardContent>
       <CardTitle>Accent Card</CardTitle>

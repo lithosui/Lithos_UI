@@ -13,6 +13,20 @@ import {
   DropdownSub,
   useDropdownNavigation,
 } from '../../../components/ui/Dropdown'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'DropdownContent',
+  renderComponent: (props) => (
+    <Dropdown defaultOpen>
+      <DropdownTrigger>Options</DropdownTrigger>
+      <DropdownContent portaled={false} {...props}>
+        <DropdownItem>Item 1</DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  ),
+  getPrimaryElement: (container) => container.querySelector('[role="menu"]') as HTMLDivElement,
+})
 
 const TestDropdown = ({ onSelectProfile = vi.fn(), onSelectSettings = vi.fn(), disabledItem = false }) => (
   <Dropdown>

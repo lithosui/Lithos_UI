@@ -13,7 +13,7 @@ const MOTION_ITEMS = [
 export const AnimationMotionsExample = () => (
   <div className="flex flex-wrap items-center">
     {MOTION_ITEMS.map(({ label, className }) => (
-      <Button key={label} variant="secondary" className={`mr-3 mb-3 px-4 py-2 ${className}`}>
+      <Button key={label} variant="outlined" intent="default" className={`mr-3 mb-3 px-4 py-2 ${className}`}>
         {label}
       </Button>
     ))}

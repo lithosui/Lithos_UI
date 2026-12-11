@@ -1,4 +1,5 @@
-import { useDatePicker, DatePickerContext } from './useDatePicker'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
+import { useDatePicker, DEFAULT_DATE_PICKER_LABELS, DatePickerContext } from './useDatePicker'
 import { DatePickerInput } from './DatePickerInput'
 import { DatePickerContent } from './DatePickerContent'
 import { DatePickerPresets } from './DatePickerPresets'
@@ -13,11 +14,12 @@ import type { CalendarProps, CalendarValue } from '../calendar/calendar.types'
 
 export const DatePicker = ({
   children,
-  variant = 'default',
+  display = 'single',
+  variant = 'outlined',
   mode: propMode,
   value,
   defaultValue,
-  onChange,
+  onValueChange,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -29,7 +31,8 @@ export const DatePicker = ({
   placeholder,
   disabled,
   invalid,
-  size = 'default',
+  required,
+  size = 'md',
   clearable = false,
   showPresets = false,
   presets,
@@ -45,13 +48,17 @@ export const DatePicker = ({
   defaultMonth,
   onMonthChange,
   yearRange,
+  labels: labelsProp,
   className,
   onApply,
   onCancel,
+  ref,
+  ...rest
 }: DatePickerProps) => {
-  const isDual = variant === 'dual'
+  const isDual = display === 'dual'
   const mode = propMode ?? (isDual ? 'range' : 'single')
   const closeOnSelect = propCloseOnSelect ?? (isDual ? false : undefined)
+  const mergedLabels = mergeLabels(DEFAULT_DATE_PICKER_LABELS, labelsProp)
 
   const datePicker = useDatePicker({
     mode,
@@ -62,18 +69,23 @@ export const DatePicker = ({
     dateFormat,
     ...(value !== undefined && { value }),
     ...(defaultValue !== undefined && { defaultValue }),
-    ...(onChange !== undefined && { onChange }),
+    ...(onValueChange !== undefined && { onValueChange }),
     ...(open !== undefined && { open }),
     ...(onOpenChange !== undefined && { onOpenChange }),
     ...(locale !== undefined && { locale }),
   })
 
   const calendarProps: CalendarProps = {
+    size,
     mode,
     value: datePicker.value as CalendarValue,
-    onChange: (next) => datePicker.setValue(next as CalendarValue),
+    onValueChange: (next) => datePicker.setValue(next as CalendarValue),
     bordered: false,
     className: 'w-full',
+    labels: {
+      previousMonth: mergedLabels.previousMonth,
+      nextMonth: mergedLabels.nextMonth,
+    },
     ...(locale !== undefined && { locale }),
     ...(minDate !== undefined && { minDate }),
     ...(maxDate !== undefined && { maxDate }),
@@ -97,18 +109,24 @@ export const DatePicker = ({
         maxDate,
         disabled,
         invalid: isInvalid,
+        required,
+        size,
+        variant,
+        labels: mergedLabels,
       }}
     >
-      <div className={cn('relative inline-block w-full', className)}>
+      <div ref={ref} className={cn('relative inline-block w-full', className)} {...rest}>
         {children ?? (
           <>
             <DatePickerInput
               size={size}
+              variant={variant}
               clearable={clearable}
               dateFormat={dateFormat}
               {...(placeholder !== undefined && { placeholder })}
               {...(disabled !== undefined && { disabled })}
               {...(invalid !== undefined && { invalid })}
+              {...(required !== undefined && { required })}
             />
             <DatePickerContent portaled={portaled}>
               {(isDual || showRangeInputs) && <DatePickerRangeInputs />}

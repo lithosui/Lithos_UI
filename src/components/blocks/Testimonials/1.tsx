@@ -37,7 +37,8 @@ const Testimonials1 = () => (
         {testimonials.map((testimonial) => (
           <Card
             key={testimonial.name}
-            variant="accent"
+            variant="outlined"
+            intent="accent"
             interactive="elevate"
             className="m-4 flex w-[calc(100%-2rem)] sm:w-[calc(50%-2rem)] lg:w-[calc(33.333%-2rem)] flex-col"
           >

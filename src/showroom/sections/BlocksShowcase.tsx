@@ -89,7 +89,7 @@ export const BlocksShowcase = () => {
 
               <div>
                 <Button
-                  variant="primary"
+                  variant="solid"
                   onClick={() => navigate(block.link)}
                   iconRight={<IconArrowRight size={14} />}
                   className="px-4 py-2 text-xs font-black uppercase tracking-wider"

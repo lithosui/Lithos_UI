@@ -43,7 +43,7 @@ export const DropdownItem = ({ children, disabled, onClick, onKeyDown, className
   return (
     <Button
       ref={ref}
-      variant="text"
+      variant="plain"
       role="menuitem"
       tabIndex={disabled ? -1 : 0}
       disabled={disabled}

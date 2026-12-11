@@ -1,7 +1,7 @@
 import { Marquee } from '../../../components/ui/Marquee'
 
 export const MarqueeWarningExample = () => (
-  <Marquee variant="warning">
+  <Marquee variant="solid" intent="warning">
     <span className="font-mono font-black text-sm uppercase tracking-wider">
       ⚠ CAUTION: ACTIVE SYSTEM MAINTENANCE · PACKAGES COMPILING · CHECK LOGS FOR STATUS ⚠
     </span>

@@ -5,10 +5,12 @@ export const InverseExample = () => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="inverse">Inverse</Button>
+        <Button variant="solid" intent="default">
+          Inverse
+        </Button>
       </TooltipTrigger>
-      <TooltipContent variant="inverse">
-        <p>Inverse variant</p>
+      <TooltipContent variant="solid">
+        <p>Solid high-contrast variant</p>
       </TooltipContent>
     </Tooltip>
   )

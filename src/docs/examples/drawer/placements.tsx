@@ -16,7 +16,7 @@ export const PlacementsDrawerExample = ({
       <div className="flex h-full w-full flex-col p-6">
         <div className="flex items-center justify-between border-b pb-4">
           <h2 className="text-lg font-semibold capitalize">{placement} Drawer</h2>
-          <Button variant="text" onClick={() => onOpenChange(false)} aria-label="Close drawer">
+          <Button variant="plain" onClick={() => onOpenChange(false)} aria-label="Close drawer">
             <IconClose aria-hidden="true" />
           </Button>
         </div>

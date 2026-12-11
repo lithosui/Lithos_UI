@@ -8,14 +8,23 @@ export const sidebarPropsData: PropItem[] = [
   {
     name: 'open',
     type: 'boolean',
-    defaultValue: 'true',
-    description: 'Controls whether the mini sidebar is expanded.',
+    description: 'Controlled open state of the mini sidebar.',
   },
   {
-    name: 'setOpen',
-    type: 'SidebarSetOpen',
-    defaultValue: '() => {}',
-    description: 'State updater callback for open state.',
+    name: 'defaultOpen',
+    type: 'boolean',
+    defaultValue: 'true',
+    description: 'Initial expansion state when uncontrolled.',
+  },
+  {
+    name: 'onOpenChange',
+    type: '(open: boolean) => void',
+    description: 'Callback fired when sidebar open state changes.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<SidebarLabels>',
+    description: 'Overridable accessibility strings ({ resizeHandle, expand, collapse }).',
   },
   {
     name: 'mode',

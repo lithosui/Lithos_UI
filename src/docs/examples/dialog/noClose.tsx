@@ -9,7 +9,7 @@ export const NoCloseDialogExample = () => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open</Button>
-      <Dialog open={open} onClose={onClose} variant="simple">
+      <Dialog open={open} onOpenChange={setOpen} variant="solid">
         <DialogHeader hideClose>
           <DialogTitle>No Close Icon</DialogTitle>
         </DialogHeader>

@@ -57,7 +57,7 @@ export const BlocksIndex = () => {
                           </div>
                         </div>
                       </div>
-                      <CardContent spacing="sm" className="grow flex flex-col justify-between bg-(--lithos-strata)">
+                      <CardContent size="sm" className="grow flex flex-col justify-between bg-(--lithos-strata)">
                         <h3 className="text-xl font-black tracking-tighter leading-none text-(--lithos-text)">
                           <Link
                             to={`/blocks/${category.slug}`}

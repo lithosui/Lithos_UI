@@ -163,7 +163,7 @@ export const useThemeHistory = () => {
           console.error('Failed to parse theme JSON:', err)
           addToast({
             message: 'Failed to import config. Invalid JSON.',
-            intent: 'error',
+            intent: 'danger',
             duration: 3000,
           })
         }

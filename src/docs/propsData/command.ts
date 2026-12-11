@@ -2,9 +2,22 @@ import type { PropItem } from '../../components/ui/PropsTable'
 
 export const commandPropsData: PropItem[] = [
   {
+    name: 'size',
+    type: 'LithosSize',
+    typeDefinition: "type LithosSize = 'sm' | 'md' | 'lg'",
+    defaultValue: "'md'",
+    description: 'Scale density for the command palette.',
+  },
+  {
     name: 'value',
     type: 'string',
     description: 'Controlled search query value.',
+  },
+  {
+    name: 'defaultValue',
+    type: 'string',
+    defaultValue: "''",
+    description: 'Initial search query value when uncontrolled.',
   },
   {
     name: 'onValueChange',
@@ -127,14 +140,20 @@ export const commandDialogPropsData: PropItem[] = [
   {
     name: 'open',
     type: 'boolean',
-    required: true,
+    required: false,
     description: 'Controls visibility of the command palette modal dialog.',
   },
   {
-    name: 'onClose',
-    type: '() => void',
-    required: true,
-    description: 'Callback invoked when Escape is pressed or the backdrop is clicked.',
+    name: 'defaultOpen',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Initial visibility state when uncontrolled.',
+  },
+  {
+    name: 'onOpenChange',
+    type: '(open: boolean) => void',
+    required: false,
+    description: 'Callback invoked when open state changes (Escape, backdrop click).',
   },
   {
     name: 'className',

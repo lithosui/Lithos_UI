@@ -4,24 +4,36 @@
  * - Specifies prop contracts for ToastProvider, individual ToastItem, and Context dispatchers.
  */
 import type { ReactNode } from 'react'
-import type { HexColor, LithosElementProps } from '../../../core/types'
+import type { HexColor, LithosElementProps, LithosIntent, LithosVariant, PartialLabels } from '../../../core/types'
 import type { LithosClass } from '../../../utils/cn'
 import type { IconProps } from '../icons/icons.types'
 
 /** Visual intent or status variant for a toast notification. */
-export type ToastIntent = 'success' | 'error' | 'warning' | 'info' | 'default' | 'accent'
+export type ToastIntent = LithosIntent
 
 /** @deprecated Use {@link ToastIntent}. */
 export type ToastType = ToastIntent
+
+/** Structural surface shell variant for toast notifications. */
+export type ToastVariant = Extract<LithosVariant, 'solid' | 'outlined'>
 
 /** Screen corner placement where toast notifications are positioned. */
 export type ToastPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
 
 /** Internal execution status of an asynchronous toast action. */
-export type ToastStatus = 'success' | 'error'
+export type ToastStatus = 'success' | 'danger'
 
 /** Supported entrance animation/transition variants. */
 export type ToastTransition = 'slide-up' | 'slide-down' | 'fade' | 'scale' | 'none'
+
+/** Overridable UI and screen-reader labels for `ToastProvider` and `ToastItem`. */
+export interface ToastLabels {
+  closeNotification: string
+  region: string
+  loading: string
+  success: string
+  error: string
+}
 
 /** Optional options that can be passed when aborting/cancelling an action */
 export interface ToastCancelOptions {
@@ -47,7 +59,7 @@ export type ToastIconConfig =
   | {
       default?: ReactNode | ((props: IconProps) => ReactNode)
       success?: ReactNode | ((props: IconProps) => ReactNode)
-      error?: ReactNode | ((props: IconProps) => ReactNode)
+      danger?: ReactNode | ((props: IconProps) => ReactNode)
       loading?: ReactNode | ((props: IconProps) => ReactNode)
       warning?: ReactNode | ((props: IconProps) => ReactNode)
       info?: ReactNode | ((props: IconProps) => ReactNode)
@@ -64,6 +76,12 @@ export interface ToastSharedOptions {
    * @default 'default'
    */
   intent?: ToastIntent | undefined
+
+  /**
+   * Structural surface shell variant.
+   * @default 'solid'
+   */
+  variant?: ToastVariant | undefined
 
   /** Global default icon configuration used by every toast. */
   icon?: ToastIconConfig
@@ -129,7 +147,7 @@ export interface ToastProps extends ToastSharedOptions {
   action?: ((context: ToastActionContext) => Promise<unknown>) | undefined
 
   /**
-   * When true, prevents the toast intent from changing to 'success' or 'error' automatically
+   * When true, prevents the toast intent from changing to 'success' or 'danger' automatically
    * when an asynchronous action finishes.
    * @default false
    */
@@ -163,7 +181,7 @@ export interface ToastItemProps {
 /** Custom auto-dismiss duration configuration mapped by toast intent. */
 export type ToastDurationMap = {
   success?: number
-  error?: number
+  danger?: number
   warning?: number
   info?: number
   default?: number
@@ -195,10 +213,13 @@ export interface ToastProviderProps extends ToastSharedOptions, LithosElementPro
 
   /** Custom renderer function for custom toast layouts across the provider. */
   renderToast?: ToastRender
+
+  /** Overridable UI and screen-reader labels. */
+  labels?: PartialLabels<ToastLabels> | undefined
 }
 
 /** Context payload contract for dispatching and removing toast notifications. */
-export interface ToastContextType extends Omit<ToastProviderProps, 'className' | 'children' | 'icon'> {
+export interface ToastContextType extends Omit<ToastProviderProps, 'className' | 'children' | 'icon' | 'labels'> {
   /** Dispatches a new toast notification and returns its unique generated ID. */
   addToast: (props: ToastProps) => string
 
@@ -207,4 +228,7 @@ export interface ToastContextType extends Omit<ToastProviderProps, 'className' |
 
   /** Updates an existing active toast notification by its unique ID. */
   updateToast: (id: string, newProps: Partial<Omit<ToastProps, 'action'>>) => void
+
+  /** Merged UI and screen-reader labels. */
+  labels?: ToastLabels
 }

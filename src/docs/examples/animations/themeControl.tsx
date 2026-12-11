@@ -15,7 +15,8 @@ export const AnimationThemeControlExample = () => {
           {MOTIONS.map((item) => (
             <Button
               key={item}
-              variant={motion === item ? 'primary' : 'secondary'}
+              variant={motion === item ? 'solid' : 'outlined'}
+              intent={motion === item ? 'accent' : 'default'}
               onClick={() => updateMotion(item)}
               className="mr-2 mb-2 px-3 py-1.5 text-xs uppercase"
             >
@@ -30,7 +31,8 @@ export const AnimationThemeControlExample = () => {
           {EFFECTS.map((item) => (
             <Button
               key={item}
-              variant={effect === item ? 'primary' : 'secondary'}
+              variant={effect === item ? 'solid' : 'outlined'}
+              intent={effect === item ? 'accent' : 'default'}
               onClick={() => updateEffect(item)}
               className="mr-2 mb-2 px-3 py-1.5 text-xs uppercase"
             >

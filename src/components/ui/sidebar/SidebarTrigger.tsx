@@ -44,7 +44,7 @@ export const SidebarTrigger = <T extends ElementType = 'button'>({
   shortcutKey = 'ctrl+b',
   ...rest
 }: SidebarTriggerProps<T>) => {
-  const { mode, open, setOpen, placement, setActiveWidth, breakpoints } = useSidebar()
+  const { mode, open, setOpen, placement, setActiveWidth, breakpoints, labels } = useSidebar()
   const isRight = placement === 'right'
 
   const computedTooltipPlacement = tooltipPlacement ?? (isRight ? 'left' : 'right')
@@ -96,7 +96,7 @@ export const SidebarTrigger = <T extends ElementType = 'button'>({
   }
 
   const defaultIcon = renderDefaultIcon()
-  const ariaLabel = label ?? (open ? 'Collapse sidebar' : 'Expand sidebar')
+  const ariaLabel = label ?? (open ? labels.collapse : labels.expand)
 
   const formattedKeys = shortcutKey ? getShortcutKeys(shortcutKey) : []
 
@@ -139,7 +139,7 @@ export const SidebarTrigger = <T extends ElementType = 'button'>({
   } else {
     triggerElement = (
       <Button
-        variant="text"
+        variant="plain"
         onClick={(e) => {
           ;(onClick as MouseEventHandler<HTMLButtonElement>)?.(e)
           toggleSidebar()

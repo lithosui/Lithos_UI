@@ -16,7 +16,7 @@ import { useCommand } from './CommandContext'
  * @returns Combobox wrapper input element.
  */
 export const CommandInput = ({
-  placeholder = 'Type a command or search...',
+  placeholder,
   value,
   onValueChange,
   icon,
@@ -25,7 +25,8 @@ export const CommandInput = ({
   'aria-label': ariaLabel,
   ...rest
 }: CommandInputProps) => {
-  const { search, setSearch, listId, setIsOpen } = useCommand()
+  const { search, setSearch, listId, setIsOpen, labels } = useCommand()
+  const resolvedPlaceholder = placeholder ?? labels.inputPlaceholder
   const inputValue = value !== undefined ? value : search
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -52,7 +53,7 @@ export const CommandInput = ({
         data-slot="command-input"
         type="text"
         role="combobox"
-        aria-label={ariaLabel || placeholder}
+        aria-label={ariaLabel || resolvedPlaceholder}
         aria-controls={listId}
         aria-expanded="true"
         aria-autocomplete="list"
@@ -60,7 +61,7 @@ export const CommandInput = ({
         onChange={handleChange}
         onFocus={() => setIsOpen(true)}
         onClick={() => setIsOpen(true)}
-        placeholder={placeholder}
+        placeholder={resolvedPlaceholder}
         className={cn(
           'w-full bg-transparent font-sans text-sm font-medium text-(--lithos-text) placeholder:text-(--lithos-text)/50 outline-none border-none p-0 focus:ring-0',
           className
@@ -71,7 +72,7 @@ export const CommandInput = ({
         <button
           type="button"
           data-slot="command-input-clear"
-          aria-label="Clear search"
+          aria-label={labels.clearSearch}
           onClick={handleClear}
           className="inline-flex shrink-0 items-center justify-center p-0.5 ml-1 text-(--lithos-text) opacity-50 hover:opacity-100 transition-opacity cursor-pointer focus:outline-none"
         >

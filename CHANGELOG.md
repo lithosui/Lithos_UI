@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **Component Standard (`COMPONENT_STANDARD.md`):** Established the unified Lithos UI `v0.2.0` component contract covering prop naming (`size`, `variant`, `intent`, `orientation`, `labels`, `OverlayProps`, `ControllableProps`, `CheckableProps`), TypeScript conventions (`exactOptionalPropertyTypes`), YIQ contrast, Zero-Gap layout, and PR review checklist (`CONTRIBUTING.md`, `.github/COMPONENT_REVIEW_CHECKLIST.md`).
+- **Core Primitives:** Added shared types in `src/core/types.ts`, `useControllableState` in `src/core/hooks/useControllableState.ts`, `mergeLabels` in `src/core/utils/mergeLabels.ts`, exit-lifecycle `usePresence` / `Presence` in `src/core/hooks/usePresence.ts` and `src/core/components/Presence.tsx`, and `Collapse` in `src/core/components/Collapse.tsx`.
+- **Shared Contract Test Suite:** Added `describeLithosContract` in `src/tests/helpers/componentContract.tsx` and attached it across component test suites.
+- **Shorthand + Compound Overlays:** Added progressive-disclosure shorthand props (`trigger`, `title`, `description`, `footer`, `content`) to `Dialog`, `Drawer`, `Popover`, `Dropdown`, and `Tooltip`, plus `labels` i18n overrides across interactive and overlay components.
+
+### Changed
+
+- **Unified Size Scale:** Standardized form and display controls (`Input`, `Textarea`, `Select`, `DatePicker`, `Badge`, `Alert`, `Button`, `Avatar`, `Card`, `Kbd`, `Label`, `Marquee`, `Skeleton`, `Tabs`, `Accordion`, `Pagination`, `Calendar`, `Breadcrumb`, `Command`, `Table`) onto `'sm' | 'md' | 'lg'` (`'md'` default), removing `'default'` where previously used (`Input`, `Textarea`, `Badge`, `DatePicker`).
+- **Unified Structural `variant` and Semantic `intent`:** Separated structural `variant` (`'solid' | 'outlined' | 'soft' | 'plain'`) from semantic `intent` (`'default' | 'accent' | 'success' | 'danger' | 'warning' | 'info'`) across `Button`, `Badge`, `Alert`, `Avatar`, `Card`, `Kbd`, `Marquee`, `Skeleton`, `Spinner`, `Pagination`, `Tabs`, `Accordion`, `Dialog`, `Drawer`, `Popover`, `Tooltip`, `Toast`, `TableHeader`, `Checkbox`, `Toggle`, `Slider`, `Input`, and `Select`.
+- **Unified State & Overlay Callbacks:** Standardized controlled/uncontrolled value props onto `value` / `defaultValue` / `onValueChange` (`Input`, `Textarea`, `Select`, `Slider`, `CheckboxGroup`, `Tabs`, `AccordionGroup`, `Pagination`, `Calendar`, `DatePicker`, `Carousel`, `Command`), checkable controls onto `checked` / `defaultChecked` / `onCheckedChange` (`Checkbox`, `Toggle`), and overlays onto `open` / `defaultOpen` / `onOpenChange` (`Dialog`, `CustomDialog`, `CommandDialog`, `Drawer`, `Popover`, `Dropdown`, `Tooltip`, `Sidebar`, `MiniThemeEngine`, `Select`, `Accordion`, `DatePicker`).
+- **Unified `orientation` & `display`:** Replaced layout `mode` / `variant` overloads with `orientation` (`ButtonGroup`, `CheckboxGroup`, `Slider`, `Tabs`, `Carousel`) and `display` (`Pagination`, `DatePicker`).
+- **Renamed `'error'` Intent to `'danger'`:** Unified error/destructive status intent naming onto `'danger'` across `colors`, `Alert`, `Badge`, `Dialog`, and `Toast`.
+
 ## [0.1.5]
 
 ### Added (0.1.5)

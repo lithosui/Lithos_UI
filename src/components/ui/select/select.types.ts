@@ -3,9 +3,18 @@
  * - Defines option structures, event payloads, and context shapes for single and multi-selection modes.
  * - Exports public component props interfaces for consumer typing.
  */
-import type { ReactNode, MouseEvent, KeyboardEvent, RefObject } from 'react'
+import type { ReactNode, MouseEvent, KeyboardEvent, Ref, RefObject } from 'react'
 import type { LithosClass } from '../../../utils/cn'
-import type { LithosElementProps } from '../../../core/types'
+import type { LithosElementProps, LithosSize, LithosVariant, OverlayProps, PartialLabels } from '../../../core/types'
+
+/** Structural visual shell variant supported by `Select`. */
+export type SelectVariant = Extract<LithosVariant, 'solid' | 'outlined' | 'soft' | 'plain'>
+
+/** Overridable UI and screen-reader labels for `Select`. */
+export interface SelectLabels {
+  placeholder: string
+  empty: string
+}
 
 /** Utility function type for registering element references by index. */
 export type RegisterElementProps = (index: number, node: HTMLElement | null) => void
@@ -119,66 +128,112 @@ export interface SelectContextType {
   /** Optional array of data-driven select options. */
   options?: SelectOption[] | undefined
 
+  /** Empty state content shown when no options exist. */
   emptyMessage?: ReactNode
+
+  /** Control size scale. @default 'md' */
+  size: LithosSize
+
+  /** Structural visual variant. @default 'outlined' */
+  variant: SelectVariant
+
+  /** Whether the select is in an invalid state. */
+  invalid: boolean
+
+  /** Whether the select is required. */
+  required: boolean
+
+  /** Merged UI labels. */
+  labels: SelectLabels
 }
 
 /** Event handler callback type for selection changes. */
-export type SelectOnChangeEvent<V = string, T extends HTMLElement = HTMLElement> = (
+export type SelectValueChangeEvent<V = string, T extends HTMLElement = HTMLElement> = (
   value: V,
-  event: MouseEvent<T> | KeyboardEvent<T>
+  event?: MouseEvent<T> | KeyboardEvent<T>
 ) => void
 
-// 'Select an option...'
-
 /** Props configuration interface for the root `Select` component, supporting single and multi-select overloads. */
-export type SelectProps = {
-  /** Optional array of data-driven select options to render automatically. */
-  options?: SelectOption[]
+export type SelectProps = Omit<LithosElementProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'color'> &
+  OverlayProps & {
+    /** Optional array of data-driven select options to render automatically. */
+    options?: SelectOption[]
 
-  /**
-   * Placeholder text string displayed when no option is selected.
-   * @default 'Select an option...'
-   */
-  placeholder?: string
+    /**
+     * Trigger size scale step.
+     * @default 'md'
+     */
+    size?: LithosSize | undefined
 
-  /** Custom CSS classes applied to the root select container. */
-  className?: LithosClass
+    /**
+     * Trigger structural variant.
+     * @default 'outlined'
+     */
+    variant?: SelectVariant | undefined
 
-  /** Disables interaction for the entire select component. */
-  disabled?: boolean
+    /**
+     * Marks the control as invalid with danger styling and `aria-invalid`.
+     * @default false
+     */
+    invalid?: boolean | undefined
 
-  /** Child nodes for custom composite subcomponent layouts. */
-  children?: ReactNode
+    /**
+     * Marks the control as required with `aria-required`.
+     * @default false
+     */
+    required?: boolean | undefined
 
-  /** Accessible label string. */
-  label?: string
+    /**
+     * Placeholder text string displayed when no option is selected.
+     * @default 'Select an option...'
+     */
+    placeholder?: string
 
-  emptyMessage?: ReactNode
-} & (
-  | {
-      /** Enforces single-selection mode. */
-      multiple?: false
+    /** Custom CSS classes applied to the trigger element. */
+    className?: LithosClass
 
-      /** Controlled selected value string. */
-      value?: string
+    /** Disables interaction for the entire select component. */
+    disabled?: boolean
 
-      /** Uncontrolled initial default selected value string. */
-      defaultValue?: string
+    /** Child nodes for custom composite subcomponent layouts. */
+    children?: ReactNode
 
-      /** Callback function triggered when the selection changes. */
-      onChange?: SelectOnChangeEvent
-    }
-  | {
-      /** Enables multi-selection mode. */
-      multiple: true
+    /** Accessible label string. */
+    label?: string
 
-      /** Controlled selected value array of strings. */
-      value?: string[]
+    /** Overridable UI and accessibility strings. */
+    labels?: PartialLabels<SelectLabels> | undefined
 
-      /** Uncontrolled initial default selected value array of strings. */
-      defaultValue?: string[]
+    /** Empty state content shown when no options exist (overrides `labels.empty`). */
+    emptyMessage?: ReactNode
 
-      /** Callback function triggered when selections change. */
-      onChange?: SelectOnChangeEvent<string[]>
-    }
-)
+    /** Forwarded ref to the turnkey trigger button element. */
+    ref?: Ref<HTMLButtonElement> | undefined
+  } & (
+    | {
+        /** Enforces single-selection mode. */
+        multiple?: false
+
+        /** Controlled selected value string. */
+        value?: string
+
+        /** Uncontrolled initial default selected value string. */
+        defaultValue?: string
+
+        /** Callback function triggered when the selection changes. */
+        onValueChange?: SelectValueChangeEvent
+      }
+    | {
+        /** Enables multi-selection mode. */
+        multiple: true
+
+        /** Controlled selected value array of strings. */
+        value?: string[]
+
+        /** Uncontrolled initial default selected value array of strings. */
+        defaultValue?: string[]
+
+        /** Callback function triggered when selections change. */
+        onValueChange?: SelectValueChangeEvent<string[]>
+      }
+  )

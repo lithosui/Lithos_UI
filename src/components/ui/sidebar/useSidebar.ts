@@ -4,7 +4,7 @@
  * - Exposes reactive state (`open`, `mode`, `role`, `activeBreakpointIndex`, `currentBreakpoint`) and dispatchers (`setOpen`, `setActiveWidth`) to nested sidebar primitives.
  */
 import { createContext, useContext } from 'react'
-import type { SidebarMode, SidebarRole, SidebarSetOpen, SidebarPlacement } from './sidebar.types'
+import type { SidebarMode, SidebarRole, SidebarSetOpen, SidebarPlacement, SidebarLabels } from './sidebar.types'
 
 /**
  * Context value structure for managing global Sidebar state and behavior.
@@ -72,6 +72,9 @@ export interface SidebarContextType {
 
   /** Updates the dragging state */
   setIsDragging: (isDragging: boolean) => void
+
+  /** Merged UI and screen-reader labels. */
+  labels: SidebarLabels
 }
 
 export const SidebarContext = createContext<SidebarContextType | null>(null)

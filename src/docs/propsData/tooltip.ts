@@ -2,10 +2,42 @@ import type { PropItem } from '../../components/ui/PropsTable'
 
 export const tooltipPropsData: PropItem[] = [
   {
+    name: 'content',
+    type: 'ReactNode',
+    description: 'Shorthand tooltip content. When supplied, children acts directly as the trigger.',
+  },
+  {
+    name: 'size',
+    type: 'LithosSize',
+    typeDefinition: "type LithosSize = 'sm' | 'md' | 'lg'",
+    defaultValue: '"md"',
+    description: 'Tooltip scale step.',
+  },
+  {
+    name: 'variant',
+    type: 'TooltipVariant',
+    typeDefinition: "type TooltipVariant = 'solid' | 'outlined'",
+    defaultValue: '"solid"',
+    description: 'Structural surface shell variant.',
+  },
+  {
+    name: 'intent',
+    type: 'TooltipIntent',
+    typeDefinition: "type TooltipIntent = 'default' | 'accent'",
+    defaultValue: '"default"',
+    description: 'Semantic color tone.',
+  },
+  {
+    name: 'defaultOpen',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Initial visibility state when uncontrolled.',
+  },
+  {
     name: '...props',
-    type: "Omit<PopoverOptions, 'modal'>",
+    type: "Omit<PopoverOptions, 'modal' | 'variant'>",
     description:
-      'Accepts all Popover configuration options (e.g., placement, offset, open, onOpenChange, hover, delay, etc.), excluding modal mode.',
+      'Accepts Popover configuration options (placement, offset, open, onOpenChange, hover, etc.), excluding modal mode.',
   },
 ]
 
@@ -22,9 +54,23 @@ export const tooltipContentPropsData: PropItem[] = [
   {
     name: 'variant',
     type: 'TooltipVariant',
-    typeDefinition: "type TooltipVariant = 'default' | 'primary' | 'inverse'",
+    typeDefinition: "type TooltipVariant = 'solid' | 'outlined'",
+    defaultValue: '"solid"',
+    description: 'The structural visual style variant of the tooltip surface.',
+  },
+  {
+    name: 'intent',
+    type: 'TooltipIntent',
+    typeDefinition: "type TooltipIntent = 'default' | 'accent'",
     defaultValue: '"default"',
-    description: 'The visual style variant of the tooltip surface.',
+    description: 'Semantic color tone for solid variant tooltips.',
+  },
+  {
+    name: 'size',
+    type: 'LithosSize',
+    typeDefinition: "type LithosSize = 'sm' | 'md' | 'lg'",
+    defaultValue: '"md"',
+    description: 'Scale density for tooltip padding and typography.',
   },
   {
     name: '...props',

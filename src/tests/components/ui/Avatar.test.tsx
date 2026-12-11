@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import { describe, it, expect } from 'vitest'
 import { Avatar, AvatarGroupCount, AvatarGroup } from '../../../components/ui/Avatar'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Avatar', () => {
   it('renders an image when src is provided', () => {
@@ -25,7 +26,7 @@ describe('Avatar', () => {
     expect(screen.getByText('JD')).toBeInTheDocument()
   })
 
-  it.each(['default', 'solid'] as const)('renders the %s variant', (variant) => {
+  it.each(['solid', 'outlined', 'soft'] as const)('renders the %s variant', (variant) => {
     render(<Avatar variant={variant} alt="Jane Doe" />)
     expect(screen.getByText('JD')).toBeInTheDocument()
   })
@@ -35,7 +36,7 @@ describe('Avatar', () => {
     expect(screen.getByText('JD')).toBeInTheDocument()
   })
 
-  it.each(['default', 'solid'] as const)('has no accessibility violations — %s variant', async (variant) => {
+  it.each(['solid', 'outlined', 'soft'] as const)('has no accessibility violations — %s variant', async (variant) => {
     const { container } = render(<Avatar variant={variant} src="https://picsum.photos/200" alt="Jane Doe" />)
     const results = await axe(container)
     expect(results).toHaveNoViolations()
@@ -49,6 +50,12 @@ describe('Avatar', () => {
     expect(root).toHaveClass('custom-class')
     expect(root).toHaveAttribute('id', 'custom-id')
     expect(root).toHaveAttribute('data-testid', 'custom-avatar')
+  })
+
+  describeLithosContract<HTMLSpanElement>({
+    name: 'Avatar',
+    renderComponent: (props) => <Avatar alt="Jane Doe" variant="solid" {...props} />,
+    contrastCheck: {},
   })
 })
 

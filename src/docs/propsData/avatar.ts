@@ -18,12 +18,12 @@ export const avatarPropsData: PropItem[] = [
   },
   {
     name: 'variant',
-    type: 'AvatarVariants',
-    typeDefinition: "type AvatarVariants = 'default' | 'solid'",
-    defaultValue: "'default'",
+    type: 'AvatarVariant',
+    typeDefinition: "type AvatarVariant = 'solid' | 'outlined'",
+    defaultValue: "'outlined'",
     required: false,
     description:
-      'default uses the neutral surface color; solid fills with the theme accent color with computed contrast text.',
+      'outlined uses the neutral surface color; solid fills with the theme accent color with computed contrast text.',
   },
   {
     name: 'size',

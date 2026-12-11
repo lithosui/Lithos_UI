@@ -31,6 +31,7 @@ export const ToastItem = ({ toast, renderToast, className }: ToastItemProps) => 
   const {
     message,
     intent = 'default',
+    variant: toastVariant,
     color,
     title,
     duration,
@@ -40,7 +41,8 @@ export const ToastItem = ({ toast, renderToast, className }: ToastItemProps) => 
     showProgress = false,
     transition,
   } = toast
-  const { position, removeToast } = useToast()
+  const { position, removeToast, variant: providerVariant, labels } = useToast()
+  const resolvedVariant = toastVariant ?? providerVariant ?? 'solid'
   const [isHovered, setIsHovered] = useState(false)
   const [animated, setAnimated] = useState(false)
   const toastRef = useRef<HTMLDivElement | null>(null)
@@ -48,7 +50,7 @@ export const ToastItem = ({ toast, renderToast, className }: ToastItemProps) => 
   const resolvedDuration = duration ?? DEFAULT_DURATION
 
   const [isTabHidden, setIsTabHidden] = useState(false)
-  const isError = intent === 'error'
+  const isDanger = intent === 'danger'
 
   const onRemove = () => removeToast(toast.id)
 
@@ -79,7 +81,7 @@ export const ToastItem = ({ toast, renderToast, className }: ToastItemProps) => 
   const isLoading = Boolean(action)
 
   useEffect(() => {
-    if (!isError || !toastRef.current) return
+    if (!isDanger || !toastRef.current) return
 
     // save previously focused element to restore it later
     const previousFocus = document.activeElement as HTMLElement | null
@@ -93,7 +95,7 @@ export const ToastItem = ({ toast, renderToast, className }: ToastItemProps) => 
         previousFocus.focus()
       }
     }
-  }, [isError])
+  }, [isDanger])
 
   const remainingTimeRef = useRef(resolvedDuration)
   const timerIdRef = useRef<number | null>(null)
@@ -131,21 +133,25 @@ export const ToastItem = ({ toast, renderToast, className }: ToastItemProps) => 
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isHovered, isError, resolvedDuration, action, isTabHidden])
+  }, [isHovered, isDanger, resolvedDuration, action, isTabHidden])
 
   const isAccent = intent === 'accent'
-  const bgColor = color || (isAccent ? 'var(--lithos-accent)' : colors[intent as keyof typeof colors]) || colors.default
-  const textColor =
-    isAccent && !color
+  const isOutlined = resolvedVariant === 'outlined'
+  const intentBg =
+    color || (isAccent ? 'var(--lithos-accent)' : colors[intent as keyof typeof colors]) || colors.default
+  const bgColor = isOutlined ? 'var(--lithos-surface)' : intentBg
+  const textColor = isOutlined
+    ? 'var(--lithos-text)'
+    : isAccent && !color
       ? 'var(--lithos-accent-text)'
       : isHexColor(bgColor)
         ? getContrastText(bgColor)
         : 'var(--lithos-text)'
 
-  const ariaLabel = label ?? 'Close notification'
+  const ariaLabel = label ?? labels?.closeNotification ?? 'Close notification'
 
-  const livePriority = isError ? 'assertive' : 'polite'
-  const role = isError ? 'alert' : 'status'
+  const livePriority = isDanger ? 'assertive' : 'polite'
+  const role = isDanger ? 'alert' : 'status'
 
   // default value should follow the 'bottom-right' position... so we set false
   // if not found
@@ -168,8 +174,8 @@ export const ToastItem = ({ toast, renderToast, className }: ToastItemProps) => 
                   currentState = 'success'
                   isFinishedAction = true
                 }
-                if (toast.status === 'error') {
-                  currentState = 'error'
+                if (toast.status === 'danger') {
+                  currentState = 'danger'
                   isFinishedAction = true
                 }
               }
@@ -254,7 +260,7 @@ export const ToastItem = ({ toast, renderToast, className }: ToastItemProps) => 
       ref={toastRef}
       role={role}
       aria-live={livePriority}
-      tabIndex={isError ? -1 : undefined}
+      tabIndex={isDanger ? -1 : undefined}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onAnimationEnd={() => setAnimated(true)}
@@ -270,6 +276,7 @@ export const ToastItem = ({ toast, renderToast, className }: ToastItemProps) => 
       style={{
         backgroundColor: bgColor,
         color: textColor,
+        ...(isOutlined ? { borderColor: intentBg } : {}),
         willChange: 'transform, opacity',
         backfaceVisibility: 'hidden',
         transform: 'translateZ(0)',

@@ -59,14 +59,15 @@ export const ComponentPlayground = () => {
               <div className="space-y-3">
                 <div className="flex flex-wrap -m-1">
                   <Button
-                    variant="primary"
+                    variant="solid"
                     onClick={() => setClickCount((c) => c + 1)}
                     className="m-1 text-xs font-black uppercase py-2 px-3"
                   >
                     Click Me ({clickCount})
                   </Button>
                   <Button
-                    variant="secondary"
+                    variant="outlined"
+                    intent="default"
                     onClick={() => setClickCount(0)}
                     className="m-1 text-xs font-bold uppercase py-2 px-3"
                     iconLeft={<IconRotateCcw size={12} />}
@@ -74,7 +75,8 @@ export const ComponentPlayground = () => {
                     Reset
                   </Button>
                   <Button
-                    variant="accent"
+                    variant="outlined"
+                    intent="accent"
                     onClick={() => setLiked(!liked)}
                     className="m-1 text-xs font-bold uppercase py-2 px-3"
                     iconLeft={<IconHeart size={12} />}
@@ -163,7 +165,8 @@ export const ComponentPlayground = () => {
                 <div className="border-2 border-dashed border-(--lithos-border) p-4 text-center rounded-(--lithos-radius)">
                   <p className="text-xs font-mono text-(--lithos-text) opacity-60 mb-2">Alert dismissed</p>
                   <Button
-                    variant="secondary"
+                    variant="outlined"
+                    intent="default"
                     onClick={() => setAlertDismissed(false)}
                     className="text-xs font-bold uppercase py-1 px-3"
                   >
@@ -195,8 +198,8 @@ export const ComponentPlayground = () => {
                   <span className="text-xs font-bold uppercase text-(--lithos-text)">Strict Layout Mode</span>
                   <Toggle
                     checked={toggleActive}
-                    onToggle={() => setToggleActive(!toggleActive)}
-                    label="Toggle layout mode"
+                    onCheckedChange={setToggleActive}
+                    labels={{ label: 'Toggle layout mode' }}
                   />
                 </div>
 
@@ -241,7 +244,7 @@ export const ComponentPlayground = () => {
                 <Badge intent="warning" className="m-1 font-mono text-xs uppercase font-black">
                   WARNING
                 </Badge>
-                <Badge intent="error" className="m-1 font-mono text-xs uppercase font-black">
+                <Badge intent="danger" className="m-1 font-mono text-xs uppercase font-black">
                   CRITICAL
                 </Badge>
                 <Badge intent="info" className="m-1 font-mono text-xs uppercase font-black">

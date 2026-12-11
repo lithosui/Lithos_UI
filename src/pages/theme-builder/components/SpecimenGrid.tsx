@@ -73,7 +73,8 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
           {/* 2. Actions (Mobile: Top Right | Desktop: Far Right) */}
           <div className="flex items-center space-x-2 @md:space-x-4 shrink-0 order-2 @md:order-3">
             <Button
-              variant="secondary"
+              variant="outlined"
+              intent="default"
               onClick={toggleFullscreen}
               className="p-2"
               aria-label={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
@@ -83,7 +84,7 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
             <div>
               <Popover modal={false}>
                 <PopoverTrigger asChild>
-                  <Button variant="primary" className="whitespace-nowrap shrink-0 space-x-2">
+                  <Button variant="solid" className="whitespace-nowrap shrink-0 space-x-2">
                     Actions
                     <IconChevronDown size={16} />
                   </Button>
@@ -92,11 +93,21 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
                   portaled={false}
                   className="p-2 w-48 shadow-[4px_4px_0_0_var(--lithos-shadow)] rounded-(--lithos-radius) theme-builder-floating"
                 >
-                  <ButtonGroup mode="vertical" className="w-full">
-                    <Button variant="secondary" fullWidth className="hover:bg-(--lithos-accent) justify-start">
+                  <ButtonGroup orientation="vertical" className="w-full">
+                    <Button
+                      variant="outlined"
+                      intent="default"
+                      fullWidth
+                      className="hover:bg-(--lithos-accent) justify-start"
+                    >
                       Settings
                     </Button>
-                    <Button variant="secondary" fullWidth className="hover:bg-(--lithos-accent) justify-start">
+                    <Button
+                      variant="outlined"
+                      intent="default"
+                      fullWidth
+                      className="hover:bg-(--lithos-accent) justify-start"
+                    >
                       Logout
                     </Button>
                   </ButtonGroup>
@@ -162,7 +173,8 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
               <Tooltip placement="top">
                 <TooltipTrigger asChild>
                   <Button
-                    variant="accent"
+                    variant="outlined"
+                    intent="accent"
                     className="flex-1 px-4 sm:px-8 py-3 sm:py-4 text-sm sm:text-lg font-bold shrink-0 whitespace-nowrap"
                     onClick={() => setIsDialogOpen(true)}
                   >
@@ -176,7 +188,8 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
             </div>
             <div className="p-2 w-full sm:w-auto flex">
               <Button
-                variant="secondary"
+                variant="outlined"
+                intent="default"
                 className="flex-1 px-4 sm:px-8 py-3 sm:py-4 text-sm sm:text-lg font-bold shrink-0 whitespace-nowrap"
               >
                 View Docs
@@ -215,7 +228,7 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
           <h2 className="text-2xl sm:text-3xl font-black uppercase border-b-4 border-(--lithos-border) self-start pb-2">
             Component Demo
           </h2>
-          <Tabs defaultValue="preview" variant="default" className="w-full min-w-0">
+          <Tabs defaultValue="preview" variant="outlined" className="w-full min-w-0">
             <TabsList className="w-full flex-wrap space-x-2 sm:space-x-0 [&>*:not(:first-child)]:ml-0 sm:[&>*:not(:first-child)]:ml-4">
               <TabsTrigger value="preview" className="flex-1 sm:flex-none">
                 Live Preview
@@ -233,7 +246,7 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
                 interactive
                 className="w-full max-w-full sm:max-w-sm relative z-10 sm:rotate-1 sm:hover:rotate-0 transition-transform duration-300 shadow-[6px_6px_0_0_var(--lithos-shadow)] sm:shadow-[8px_8px_0_0_var(--lithos-shadow)] bg-(--lithos-surface) rounded-(--lithos-radius)"
               >
-                <CardContent spacing="md" className="p-5">
+                <CardContent size="md" className="p-5">
                   <div className="flex flex-col space-y-4 mb-6 w-full">
                     <div className="flex justify-between items-center w-full">
                       <Badge
@@ -296,7 +309,7 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
 
                   <div className="pt-8 w-full">
                     <Button
-                      variant="primary"
+                      variant="solid"
                       fullWidth
                       className="group relative overflow-hidden text-base sm:text-lg font-black py-4 sm:py-6 border-[3px] border-(--lithos-border) rounded-(--lithos-radius)"
                     >
@@ -320,7 +333,7 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
                     language="tsx"
                     className="border-none shadow-none rounded-none w-full"
                     code={`<Card interactive className="w-full max-w-sm rotate-1 hover:rotate-0 transition-transform shadow-[8px_8px_0_0_var(--lithos-shadow)]">
-  <CardContent spacing="md" className="p-5">
+  <CardContent size="md" className="p-5">
     <div className="flex flex-col space-y-4 mb-6 w-full">
       <div className="flex justify-between items-center w-full">
         <Badge intent="accent" className="font-black tracking-widest text-[10px] px-2 py-1 shadow-none border-[3px]">
@@ -347,7 +360,7 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
     </div>
 
     <div className="pt-8">
-      <Button variant="primary" fullWidth className="text-lg font-black py-6 border-[3px]">
+      <Button variant="solid" fullWidth className="text-lg font-black py-6 border-[3px]">
         START BUILDING
       </Button>
     </div>
@@ -366,7 +379,7 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
             Configuration
           </h2>
           <Card interactive className="w-full rounded-(--lithos-radius) shadow-[4px_4px_0_0_var(--lithos-shadow)]">
-            <CardContent spacing="lg" className="p-6 sm:p-8">
+            <CardContent size="lg" className="p-6 sm:p-8">
               <CardTitle className="text-xl sm:text-2xl">System Settings</CardTitle>
               <CardDescription className="text-(--lithos-muted)">Interactive state demonstration.</CardDescription>
 
@@ -376,8 +389,8 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
                   <div className="shrink-0">
                     <Toggle
                       checked={yearlyBilling}
-                      onToggle={() => setYearlyBilling(!yearlyBilling)}
-                      label="Toggle yearly billing"
+                      onCheckedChange={setYearlyBilling}
+                      labels={{ label: 'Toggle yearly billing' }}
                     />
                   </div>
                 </div>
@@ -388,7 +401,8 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
                     {['Developer', 'Designer', 'Manager'].map((r) => (
                       <div key={r} className="p-1 flex-1 sm:flex-none">
                         <Button
-                          variant={role === r ? 'primary' : 'secondary'}
+                          variant={role === r ? 'solid' : 'outlined'}
+                          intent={role === r ? 'accent' : 'default'}
                           onClick={() => setRole(r)}
                           className="w-full text-xs sm:text-sm py-2 px-4 rounded-(--lithos-radius)"
                         >
@@ -489,7 +503,7 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
             </div>
             <div className="p-2 flex-auto min-w-[150px]">
               <Button
-                variant="primary"
+                variant="solid"
                 onClick={handleSubscribe}
                 fullWidth
                 className="px-8 py-3 font-bold rounded-(--lithos-radius)"
@@ -504,7 +518,7 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
       {/* Dialog overlay */}
       <Dialog
         open={isDialogOpen}
-        onClose={() => setIsDialogOpen(false)}
+        onOpenChange={setIsDialogOpen}
         size="md"
         style={style}
         className="theme-builder-floating"
@@ -522,14 +536,14 @@ const LandingPageContent = ({ style }: { style?: React.CSSProperties }) => {
         </DialogBody>
         <DialogFooter className="flex-col sm:flex-row space-y-3 sm:space-x-3 sm:space-y-0">
           <Button
-            variant="text"
+            variant="plain"
             onClick={() => setIsDialogOpen(false)}
             className="w-full sm:w-auto rounded-(--lithos-radius)"
           >
             Cancel
           </Button>
           <Button
-            variant="primary"
+            variant="solid"
             onClick={() => setIsDialogOpen(false)}
             className="w-full sm:w-auto rounded-(--lithos-radius)"
           >

@@ -1,21 +1,26 @@
 /**
  * @fileoverview Lithos UI tooltip primitive.
  * - Wraps Popover to reuse floating placement, hover delay, and overlay state management.
- * - Injects custom middlewares (`flip`, `arrow`) and passes an internal `arrowRef` via context.
- * - Defaults `role='tooltip'` and sets `matchTriggerWidth={false}` to maintain a compact overlay.
+ * - Supports both compound `TooltipTrigger`/`TooltipContent` and shorthand `content` prop.
  */
-import { useRef, useMemo, type ReactNode, type RefObject } from 'react'
+import { isValidElement, useRef, useMemo, type ReactNode, type RefObject } from 'react'
 import { Popover, usePopoverContext } from '../Popover'
 import { TooltipContext } from './useTooltip'
+import { TooltipTrigger } from './TooltipTrigger'
+import { TooltipContent } from './TooltipContent'
 import { flip, arrow } from '@floating-ui/react'
-import type { TooltipProps } from './tooltip.types'
+import type { TooltipIntent, TooltipProps, TooltipVariant } from './tooltip.types'
+import type { LithosSize } from '../../../core/types'
 
 interface TooltipProviderProps {
   arrowRef: RefObject<SVGSVGElement | null>
+  size: LithosSize
+  variant: TooltipVariant
+  intent: TooltipIntent
   children: ReactNode
 }
 
-const TooltipProvider = ({ arrowRef, children }: TooltipProviderProps) => {
+const TooltipProvider = ({ arrowRef, size, variant, intent, children }: TooltipProviderProps) => {
   const { open, setOpen } = usePopoverContext()
 
   const value = useMemo(
@@ -23,8 +28,11 @@ const TooltipProvider = ({ arrowRef, children }: TooltipProviderProps) => {
       open,
       setOpen,
       arrowRef,
+      size,
+      variant,
+      intent,
     }),
-    [open, setOpen, arrowRef]
+    [open, setOpen, arrowRef, size, variant, intent]
   )
 
   return <TooltipContext.Provider value={value}>{children}</TooltipContext.Provider>
@@ -32,6 +40,10 @@ const TooltipProvider = ({ arrowRef, children }: TooltipProviderProps) => {
 
 const TooltipRoot = ({
   children,
+  content,
+  size = 'md',
+  variant = 'solid',
+  intent = 'default',
   offset: consumerOffset = 4,
   placement = 'top',
   click = false,
@@ -53,11 +65,22 @@ const TooltipRoot = ({
       middlewares={tooltipMiddlewares}
       click={click}
       dismiss={dismiss}
+      size={size}
+      variant={variant}
       {...rest}
       hover={{ move: false }}
       role="tooltip"
     >
-      <TooltipProvider arrowRef={arrowRef}>{children}</TooltipProvider>
+      <TooltipProvider arrowRef={arrowRef} size={size} variant={variant} intent={intent}>
+        {content !== undefined ? (
+          <>
+            <TooltipTrigger asChild={isValidElement(children)}>{children}</TooltipTrigger>
+            <TooltipContent>{content}</TooltipContent>
+          </>
+        ) : (
+          children
+        )}
+      </TooltipProvider>
     </Popover>
   )
 }

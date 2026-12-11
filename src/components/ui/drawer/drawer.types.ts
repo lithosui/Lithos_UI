@@ -4,7 +4,22 @@
  */
 import type { ReactNode } from 'react'
 import type { LithosClass } from '../../../utils/cn'
-import type { LithosElementProps, SurfaceGestureHandlers } from '../../../core/types'
+import type {
+  LithosElementProps,
+  LithosSize,
+  LithosVariant,
+  OverlayProps,
+  PartialLabels,
+  SurfaceGestureHandlers,
+} from '../../../core/types'
+
+/** Structural visual shell variant supported by `Drawer`. */
+export type DrawerVariant = Extract<LithosVariant, 'solid' | 'outlined'>
+
+/** Overridable UI and screen-reader labels for `Drawer`. */
+export interface DrawerLabels {
+  indicator: string
+}
 
 /**
  * Horizontal placement edge configurations for the drawer container.
@@ -84,99 +99,106 @@ export interface DrawerContextValue {
 /**
  * Props configuration interface for the root `Drawer` component.
  */
-export type DrawerProps = AccessibleNameProps & {
-  /**
-   * Controls the open state of the drawer.
-   */
-  open: boolean
+export type DrawerProps = AccessibleNameProps &
+  OverlayProps &
+  Omit<LithosElementProps<'div'>, 'title' | 'className'> & {
+    /** Scale step for panel sizing. @default 'md' */
+    size?: LithosSize | undefined
 
-  /**
-   * Callback fired when the drawer open state changes.
-   */
-  onOpenChange: (open: boolean) => void
+    /** Structural surface shell variant. @default 'outlined' */
+    variant?: DrawerVariant | undefined
 
-  /**
-   * Transition effect applied when opening or closing the drawer.
-   * @default 'slide'
-   */
-  transition?: DrawerTransition
+    /** Optional shorthand header title. */
+    title?: ReactNode | undefined
 
-  /**
-   * Origin point for CSS transform animations.
-   * @default 'center'
-   */
-  transformOrigin?: DrawerTransformOrigin
+    /** Optional shorthand description text. */
+    description?: ReactNode | undefined
 
-  /** Content to render inside the drawer. */
-  children: ReactNode
+    /** Overridable UI and screen-reader labels. */
+    labels?: PartialLabels<DrawerLabels> | undefined
 
-  /** Callback fired when the enter transition starts. */
-  onEnter?: () => void
+    /**
+     * Transition effect applied when opening or closing the drawer.
+     * @default 'slide'
+     */
+    transition?: DrawerTransition
 
-  /** Callback fired when the exit transition ends. */
-  onExit?: () => void
+    /**
+     * Origin point for CSS transform animations.
+     * @default 'center'
+     */
+    transformOrigin?: DrawerTransformOrigin
 
-  /** Additional CSS classes for the drawer main panel container. */
-  className?: LithosClass
+    /** Content to render inside the drawer. */
+    children: ReactNode
 
-  /**
-   * Additional CSS classes for the backdrop overlay.
-   * @default 'bg-black/50'
-   */
-  backdropClass?: LithosClass
+    /** Callback fired when the enter transition starts. */
+    onEnter?: () => void
 
-  /** ID of the element that describes the drawer content for screen readers. */
-  'aria-describedby'?: string
+    /** Callback fired when the exit transition ends. */
+    onExit?: () => void
 
-  /**
-   * Transition duration in milliseconds. Can be a single number or an object with `enter` and `exit` values.
-   * @default 150
-   */
-  transitionDuration?: DrawerTransitionDuration
+    /** Additional CSS classes for the drawer main panel container. */
+    className?: LithosClass
 
-  /**
-   * Whether to display a visual swipe handle indicator.
-   * @default placement === 'bottom' || placement === 'top'
-   */
-  indicator?: boolean
+    /**
+     * Additional CSS classes for the backdrop overlay.
+     * @default 'bg-black/50'
+     */
+    backdropClass?: LithosClass
 
-  /** Accessible label for the swipe handle indicator. */
-  indicatorLabel?: string
+    /** ID of the element that describes the drawer content for screen readers. */
+    'aria-describedby'?: string
 
-  /**
-   * If `true`, drag/swipe gestures will only trigger when dragging directly from the handle indicator.
-   * @default false
-   */
-  swipeOnlyOnIndicator?: boolean
+    /**
+     * Transition duration in milliseconds. Can be a single number or an object with `enter` and `exit` values.
+     * @default 150
+     */
+    transitionDuration?: DrawerTransitionDuration
 
-  /**
-   * Whether swipe/drag gesture is allowed directly on the drawer content.
-   * If set to `false`, interactive elements won't capture pointer drag events.
-   * @default true
-   */
-  allowSwipeOnContent?: boolean
+    /**
+     * Whether to display a visual swipe handle indicator.
+     * @default placement === 'bottom' || placement === 'top'
+     */
+    indicator?: boolean
 
-  /**
-   * Minimum swipe distance in pixels required to trigger the close action.
-   * @default 100
-   */
-  threshold?: number
+    /** Accessible label for the swipe handle indicator. */
+    indicatorLabel?: string
 
-  /**
-   * Drawer rendering mode. Responsive mode automatically converts to a Dialog on desktop.
-   * @default 'default'
-   */
-  mode?: DrawerMode
+    /**
+     * If `true`, drag/swipe gestures will only trigger when dragging directly from the handle indicator.
+     * @default false
+     */
+    swipeOnlyOnIndicator?: boolean
 
-  /**
-   * Placement edge where the drawer enters from.
-   * @default mode === 'responsive' ? 'bottom' : 'right'
-   */
-  placement?: DrawerPlacement
+    /**
+     * Whether swipe/drag gesture is allowed directly on the drawer content.
+     * If set to `false`, interactive elements won't capture pointer drag events.
+     * @default true
+     */
+    allowSwipeOnContent?: boolean
 
-  /** Trigger element used to open the drawer. */
-  trigger?: ReactNode
-}
+    /**
+     * Minimum swipe distance in pixels required to trigger the close action.
+     * @default 100
+     */
+    threshold?: number
+
+    /**
+     * Drawer rendering mode. Responsive mode automatically converts to a Dialog on desktop.
+     * @default 'default'
+     */
+    mode?: DrawerMode
+
+    /**
+     * Placement edge where the drawer enters from.
+     * @default mode === 'responsive' ? 'bottom' : 'right'
+     */
+    placement?: DrawerPlacement
+
+    /** Trigger element used to open the drawer. */
+    trigger?: ReactNode
+  }
 
 /**
  * Props configuration interface for the `DrawerHeader` component.

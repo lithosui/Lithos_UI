@@ -5,6 +5,7 @@ import { hydrateRoot } from 'react-dom/client'
 import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { Skeleton, SkeletonText } from '../../../components/ui/Skeleton'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Skeleton', () => {
   it('shimmers the entire placeholder and removes its mask when switching animations', () => {
@@ -27,7 +28,7 @@ describe('Skeleton', () => {
     render(<Skeleton data-testid="placeholder" animation="pulse" />)
     const element = screen.getByTestId('placeholder')
     expect(element).toHaveAttribute('data-variant', 'text')
-    expect(element).toHaveAttribute('data-tone', 'neutral')
+    expect(element).toHaveAttribute('data-intent', 'default')
     expect(element).toHaveAttribute('data-animation', 'pulse')
     expect(element).toHaveClass('animate-pulse', '[animation-duration:1s]')
     expect(element).not.toHaveClass('after:animate-pulse', 'animate-none')
@@ -109,26 +110,25 @@ describe('Skeleton', () => {
     expect(element).not.toHaveClass('[animation-duration:1s]')
   })
 
-  it.each([true, 'shimmer', 'pulse'] as const)('animates %s and supports reduced-motion opt-in', (animation) => {
+  it.each([true, 'shimmer', 'pulse'] as const)('animates %s and supports reduced-motion opt-out', (animation) => {
     const { rerender } = render(<Skeleton data-testid="placeholder" animation={animation} />)
     const element = screen.getByTestId('placeholder')
-    expect(element).not.toHaveClass('motion-reduce:animate-none')
-    expect(element).not.toHaveClass('motion-reduce:[mask-image:none]')
+    expect(element).toHaveClass('motion-reduce:animate-none')
     expect(element).not.toHaveAttribute('respectReducedMotion')
     expect(element).toHaveClass('forced-colors:animate-none')
     if (animation === true || animation === 'shimmer') {
       expect(element).toHaveClass(
         '[mask-image:linear-gradient(to_right,#0006_35%,#000_50%,#0006_65%)]',
-        'forced-colors:[mask-image:none]'
+        'forced-colors:[mask-image:none]',
+        'motion-reduce:[mask-image:none]'
       )
     }
+    rerender(<Skeleton data-testid="placeholder" animation={animation} respectReducedMotion={false} />)
+    expect(element).not.toHaveClass('motion-reduce:animate-none', 'motion-reduce:[mask-image:none]')
     rerender(<Skeleton data-testid="placeholder" animation={false} respectReducedMotion={false} />)
     expect(element).toHaveClass('animate-none')
     expect(element).not.toHaveClass('animate-pulse')
     expect(element).not.toHaveClass('animate-[lithos-shimmer_1.5s_linear_infinite]')
-    rerender(<Skeleton data-testid="placeholder" animation={animation} respectReducedMotion />)
-    expect(element).toHaveClass('motion-reduce:animate-none')
-    if (animation === true || animation === 'shimmer') expect(element).toHaveClass('motion-reduce:[mask-image:none]')
   })
 
   it('supports replacing loading placeholders with accessible content', async () => {
@@ -162,7 +162,7 @@ describe('SkeletonText', () => {
       expect(line).toHaveAttribute('aria-hidden', 'true')
       expect(line).toHaveAttribute('inert')
       expect(line).toHaveAttribute('data-animation', 'shimmer')
-      expect(line).not.toHaveClass('motion-reduce:animate-none')
+      expect(line).toHaveClass('motion-reduce:animate-none')
     }
     expect(element.children[2]).toHaveStyle({ width: '65%' })
   })
@@ -207,13 +207,13 @@ describe('SkeletonText', () => {
     expect(screen.getByTestId('text').children).toHaveLength(expected)
   })
 
-  it('forwards its ref and applies animation and tone to every line', () => {
+  it('forwards its ref and applies animation and intent to every line', () => {
     const ref = createRef<HTMLDivElement>()
-    render(<SkeletonText data-testid="text" ref={ref} tone="accent" animation={false} />)
+    render(<SkeletonText data-testid="text" ref={ref} intent="accent" animation={false} />)
     expect(ref.current).toBe(screen.getByTestId('text'))
     expect(ref.current).toHaveAttribute('inert')
     for (const line of ref.current!.children) {
-      expect(line).toHaveAttribute('data-tone', 'accent')
+      expect(line).toHaveAttribute('data-intent', 'accent')
       expect(line).toHaveAttribute('data-animation', 'none')
       expect(line).toHaveClass('animate-none')
       expect(line).not.toHaveClass('animate-pulse')
@@ -246,5 +246,10 @@ describe('SkeletonText', () => {
       await act(async () => root?.unmount())
       host.remove()
     }
+  })
+
+  describeLithosContract<HTMLSpanElement>({
+    name: 'Skeleton',
+    renderComponent: (props) => <Skeleton {...props} />,
   })
 })

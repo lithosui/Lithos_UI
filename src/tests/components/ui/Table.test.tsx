@@ -24,6 +24,25 @@ import { DropdownActionsTable } from '../../../docs/examples/table/DropdownActio
 import { ResponsiveTable } from '../../../docs/examples/table/ResponsiveTable'
 import { SortableTable } from '../../../docs/examples/table/SortableTable'
 import { GroupedHeadersTable } from '../../../docs/examples/table/GroupedHeaders'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLTableElement>({
+  name: 'Table',
+  renderComponent: (props) => (
+    <Table {...props}>
+      <TableHeader>
+        <TableRow>
+          <TableHead scope="col">Column</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Cell</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  ),
+})
 
 const render = (ui: ReactElement) =>
   renderWithProvider(ui, {
@@ -42,7 +61,7 @@ describe('Table primitives', () => {
     const ref = createRef<HTMLTableSectionElement>()
     const { rerender } = render(
       <Table>
-        <TableHeader ref={ref} variant="accent">
+        <TableHeader ref={ref} intent="accent">
           <TableRow>
             <TableHead>Invoice</TableHead>
           </TableRow>
@@ -50,10 +69,10 @@ describe('Table primitives', () => {
       </Table>
     )
     expect(ref.current).toHaveClass('bg-(--lithos-accent)', 'text-(--lithos-accent-text)')
-    expect(ref.current).not.toHaveAttribute('variant')
+    expect(ref.current).not.toHaveAttribute('intent')
     rerender(
       <Table>
-        <TableHeader ref={ref} variant="accent" className="bg-red-500 text-white">
+        <TableHeader ref={ref} intent="accent" className="bg-red-500 text-white">
           <TableRow>
             <TableHead>Invoice</TableHead>
           </TableRow>

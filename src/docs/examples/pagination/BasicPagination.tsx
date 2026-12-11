@@ -25,8 +25,8 @@ export const BasicPagination = () => {
       </ul>
       <Pagination
         count={12}
-        page={page}
-        onPageChange={setPage}
+        value={page}
+        onValueChange={setPage}
         aria-label="Project pages"
         aria-controls="pagination-projects"
       />

@@ -3,7 +3,9 @@
  * - Supports default, collapsible, and icon variants with custom separators and automated active state handling.
  */
 import { Fragment, useState } from 'react'
-import type { BreadcrumbItemData, BreadcrumbProps } from './breadcrumb.types'
+import type { BreadcrumbItemData, BreadcrumbLabels, BreadcrumbProps } from './breadcrumb.types'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
+import type { LithosSize } from '../../../core/types'
 import { IconHome } from '../icons/IconHome'
 import { IconBreadcrumbSeparator } from '../icons/IconBreadcrumbSeparator'
 import { cn } from '../../../utils/cn'
@@ -14,6 +16,19 @@ import { BreadcrumbPage } from './BreadcrumbPage'
 import { BreadcrumbSeparator } from './BreadcrumbSeparator'
 import { BreadcrumbEllipsis } from './BreacrumbEllipsis'
 
+const DEFAULT_LABELS: BreadcrumbLabels = {
+  nav: 'Breadcrumb',
+  expand: 'Expand breadcrumb steps',
+  collapse: 'Collapse breadcrumb steps',
+  expandTitle: (count) => `Show ${count} hidden steps`,
+}
+
+const breadcrumbSizeStyles: Record<LithosSize, string> = {
+  sm: 'text-xs',
+  md: 'text-sm',
+  lg: 'text-base',
+}
+
 /**
  * Accessible breadcrumb navigation component supporting structured data arrays,
  * collapsible truncation, custom separators, and automated active page styling.
@@ -23,6 +38,7 @@ import { BreadcrumbEllipsis } from './BreacrumbEllipsis'
  */
 export const Breadcrumb = ({
   items,
+  size = 'md',
   mode = 'default',
   separator = <IconBreadcrumbSeparator />,
   showHomeIcon = true,
@@ -30,17 +46,19 @@ export const Breadcrumb = ({
   maxItems = 4,
   itemsBeforeCollapse = 1,
   itemsAfterCollapse = 1,
+  labels: labelsProp,
   className,
   children,
   ...rest
 }: BreadcrumbProps) => {
   const [isExpanded, setIsExpanded] = useState(false)
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labelsProp)
 
-  const classes = cn('relative inline-flex items-center flex-wrap', className)
+  const classes = cn('relative inline-flex items-center flex-wrap', breadcrumbSizeStyles[size], className)
 
   if (!items || items.length === 0) {
     return (
-      <nav aria-label="Breadcrumb" className={classes} {...rest}>
+      <nav aria-label={mergedLabels.nav} className={classes} {...rest}>
         {humanPrefix}
         <BreadcrumbList>{children}</BreadcrumbList>
       </nav>
@@ -85,7 +103,7 @@ export const Breadcrumb = ({
   }
 
   return (
-    <nav aria-label="Breadcrumb" className={classes} {...rest}>
+    <nav aria-label={mergedLabels.nav} className={classes} {...rest}>
       {humanPrefix}
       <BreadcrumbList>
         {renderedEntries.map((entry, index) => {
@@ -98,7 +116,8 @@ export const Breadcrumb = ({
                   <BreadcrumbEllipsis
                     isExpanded={isExpanded}
                     onClick={() => setIsExpanded(!isExpanded)}
-                    title={isExpanded ? 'Collapse breadcrumb steps' : `Show ${entry.count} hidden steps`}
+                    labels={{ expand: mergedLabels.expand, collapse: mergedLabels.collapse }}
+                    title={isExpanded ? mergedLabels.collapse : mergedLabels.expandTitle(entry.count)}
                   />
 
                   {!isLastEntry && <BreadcrumbSeparator>{separator}</BreadcrumbSeparator>}

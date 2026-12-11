@@ -3,6 +3,22 @@ import { axe } from 'jest-axe'
 import { describe, it, expect, vi } from 'vitest'
 import { Tooltip, TooltipTrigger, TooltipContent, type TooltipProps } from '../../../components/ui/Tooltip'
 import { ThemeProvider } from '../../../core/ThemeProvider'
+import { describeLithosContract } from '../../helpers/componentContract'
+
+describeLithosContract<HTMLDivElement>({
+  name: 'TooltipContent',
+  renderComponent: (props) => (
+    <ThemeProvider>
+      <Tooltip defaultOpen>
+        <TooltipTrigger>Hover me</TooltipTrigger>
+        <TooltipContent portaled={false} {...props}>
+          Tooltip content
+        </TooltipContent>
+      </Tooltip>
+    </ThemeProvider>
+  ),
+  getPrimaryElement: (container) => container.querySelector('[role="tooltip"]') as HTMLDivElement,
+})
 
 const render = (children: React.ReactNode) => testRender(<ThemeProvider>{children}</ThemeProvider>)
 
@@ -90,7 +106,7 @@ describe('Tooltip Component', () => {
   })
 
   it('shows tooltip content on focus', async () => {
-    renderTooltip({ initialOpen: true })
+    renderTooltip({ defaultOpen: true })
 
     fireEvent.focus(screen.getByText('Hover me'))
 
@@ -99,8 +115,8 @@ describe('Tooltip Component', () => {
     })
   })
 
-  it('supports initialOpen prop', () => {
-    renderTooltip({ initialOpen: true })
+  it('supports defaultOpen prop', () => {
+    renderTooltip({ defaultOpen: true })
 
     expect(screen.getByText('Tooltip content')).toBeInTheDocument()
   })
@@ -130,11 +146,13 @@ describe('Tooltip Component', () => {
     expect(screen.queryByText('Tooltip content')).not.toBeInTheDocument()
   })
 
-  it('applies variant styles correctly', () => {
+  it('applies variant and intent styles correctly', () => {
     render(
-      <Tooltip initialOpen={true}>
+      <Tooltip defaultOpen={true}>
         <TooltipTrigger>Hover me</TooltipTrigger>
-        <TooltipContent variant="primary">Tooltip content</TooltipContent>
+        <TooltipContent variant="solid" intent="accent">
+          Tooltip content
+        </TooltipContent>
       </Tooltip>
     )
 
@@ -156,7 +174,7 @@ describe('Tooltip Component', () => {
   })
 
   it('should have no accessibility violations', async () => {
-    const { container } = renderTooltip({ initialOpen: true })
+    const { container } = renderTooltip({ defaultOpen: true })
     const results = await axe(container, {
       rules: {
         // ignore the invisible focus guards of Floating UI

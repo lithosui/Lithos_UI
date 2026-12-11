@@ -9,6 +9,13 @@ export const tablePropsData: PropItem[] = [
     description: 'Cell padding density. Individual cells can override padding with className.',
   },
   {
+    name: 'variant',
+    type: 'TableVariant',
+    typeDefinition: "type TableVariant = 'outlined' | 'plain'",
+    defaultValue: "'outlined'",
+    description: 'Cell border treatment variant.',
+  },
+  {
     name: 'striped',
     type: 'boolean',
     defaultValue: 'false',
@@ -60,9 +67,9 @@ export const tableContainerPropsData: PropItem[] = [
 ]
 export const tablePartsPropsData: PropItem[] = [
   {
-    name: 'TableHeader.variant',
-    type: 'TableHeaderVariant',
-    typeDefinition: "type TableHeaderVariant = 'default' | 'accent'",
+    name: 'TableHeader.intent',
+    type: 'TableHeaderIntent',
+    typeDefinition: "type TableHeaderIntent = 'default' | 'accent'",
     defaultValue: "'default'",
     description:
       'Default uses inverse theme colors. Accent uses the current accent color and its YIQ-derived text color.',

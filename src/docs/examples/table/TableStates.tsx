@@ -29,10 +29,10 @@ export const TableStates = () => {
         </span>
         <Select
           value={state}
-          onChange={(value) => {
+          onValueChange={(value) => {
             setState(value)
             if (value === 'error')
-              addToast({ title: 'Load failed', message: 'Inventory could not be loaded.', intent: 'error' })
+              addToast({ title: 'Load failed', message: 'Inventory could not be loaded.', intent: 'danger' })
           }}
         >
           <SelectTrigger aria-labelledby={id} className="px-3 py-2">

@@ -3,7 +3,7 @@ import { Button } from '../../../components/ui/Button'
 
 export const AllIntentsToast = () => {
   const toast = useToast()
-  const intents: ToastType[] = ['default', 'success', 'error', 'warning', 'info', 'accent']
+  const intents: ToastType[] = ['default', 'success', 'danger', 'warning', 'info', 'accent']
 
   return (
     <div className="-mb-4 -mr-4 flex flex-wrap">

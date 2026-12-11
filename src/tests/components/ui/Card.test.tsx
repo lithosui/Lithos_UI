@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import { describe, it, expect } from 'vitest'
 import { Card, CardImage, CardContent, CardTitle, CardDescription, CardFooter } from '../../../components/ui/Card'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Card Component', () => {
   it('renders children correctly', () => {
@@ -25,9 +26,9 @@ describe('Card Component', () => {
     expect(screen.getByTestId('card')).toHaveClass('bg-(--lithos-surface)', 'text-(--lithos-text)')
   })
 
-  it('applies solid variant styles', () => {
+  it('applies solid accent variant styles', () => {
     render(
-      <Card variant="solid" data-testid="card">
+      <Card variant="solid" intent="accent" data-testid="card">
         Content
       </Card>
     )
@@ -35,9 +36,9 @@ describe('Card Component', () => {
     expect(screen.getByTestId('card')).toHaveClass('bg-(--lithos-accent)', 'text-(--lithos-accent-text)')
   })
 
-  it('applies accent variant hover styles', () => {
+  it('applies accent intent hover styles', () => {
     render(
-      <Card variant="accent" data-testid="card">
+      <Card intent="accent" data-testid="card">
         Content
       </Card>
     )
@@ -45,9 +46,9 @@ describe('Card Component', () => {
     expect(screen.getByTestId('card')).toHaveClass('hover:bg-(--lithos-accent)')
   })
 
-  it('applies image variant layout and overlay', () => {
+  it('applies imageOverlay layout and overlay', () => {
     const { container } = render(
-      <Card variant="image" data-testid="card">
+      <Card imageOverlay data-testid="card">
         <CardImage src="/photo.jpg" alt="Photo" isBackground />
       </Card>
     )
@@ -68,32 +69,32 @@ describe('Card Component', () => {
     expect(screen.getByTestId('card')).toHaveClass('hover:-translate-y-1')
   })
 
-  it('CardContent applies spacing scale', () => {
+  it('CardContent applies size scale', () => {
     const { rerender } = render(
-      <CardContent spacing="sm" data-testid="content">
+      <CardContent size="sm" data-testid="content">
         Body
       </CardContent>
     )
     expect(screen.getByTestId('content')).toHaveClass('p-3')
 
     rerender(
-      <CardContent spacing="lg" data-testid="content">
+      <CardContent size="lg" data-testid="content">
         Body
       </CardContent>
     )
     expect(screen.getByTestId('content')).toHaveClass('p-9')
   })
 
-  it('CardFooter applies spacing scale', () => {
+  it('CardFooter applies size scale', () => {
     const { rerender } = render(
-      <CardFooter spacing="sm" data-testid="footer">
+      <CardFooter size="sm" data-testid="footer">
         Actions
       </CardFooter>
     )
     expect(screen.getByTestId('footer')).toHaveClass('px-3', 'pt-2', 'pb-3')
 
     rerender(
-      <CardFooter spacing="lg" data-testid="footer">
+      <CardFooter size="lg" data-testid="footer">
         Actions
       </CardFooter>
     )
@@ -191,5 +192,16 @@ describe('Card Component', () => {
     const results = await axe(container)
 
     expect(results).toHaveNoViolations()
+  })
+
+  describeLithosContract<HTMLDivElement>({
+    name: 'Card',
+    renderComponent: (props) => (
+      <Card {...props}>
+        <CardContent>
+          <CardTitle>Title</CardTitle>
+        </CardContent>
+      </Card>
+    ),
   })
 })

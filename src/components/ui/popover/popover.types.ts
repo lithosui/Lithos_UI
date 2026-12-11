@@ -3,7 +3,7 @@
  * - Exports TypeScript types, configuration options, return signatures, and component props for popover elements.
  */
 import type { ReactNode } from 'react'
-import type { LithosElementProps } from '../../../core/types'
+import type { LithosElementProps, LithosSize, LithosVariant } from '../../../core/types'
 import {
   useInteractions,
   type ElementProps,
@@ -16,12 +16,21 @@ import {
   type UseDismissProps,
 } from '@floating-ui/react'
 
+/** Structural visual shell variant supported by `Popover`. */
+export type PopoverVariant = Extract<LithosVariant, 'solid' | 'outlined'>
+
 /**
  * Configuration options for initializing floating popover behaviors and state.
  */
 export interface PopoverOptions {
-  /** Initial open state when uncontrolled. */
-  initialOpen?: boolean
+  /** Initial open state when uncontrolled. @default false */
+  defaultOpen?: boolean
+
+  /** Scale step for floating panel spacing. @default 'md' */
+  size?: LithosSize | undefined
+
+  /** Structural visual surface shell. @default 'outlined' */
+  variant?: PopoverVariant | undefined
 
   /** Floating alignment placement relative to the reference trigger element. */
   placement?: Placement
@@ -75,6 +84,12 @@ export type PopoverReturn = {
 
   /** Unique HTML identifier associated with accessible descriptions. */
   descriptionId: string
+
+  /** Scale step for floating panel spacing. */
+  size: LithosSize
+
+  /** Structural visual shell variant. */
+  variant: PopoverVariant
 } & ReturnType<typeof useInteractions> &
   UseFloatingReturn
 
@@ -82,7 +97,10 @@ export type PopoverReturn = {
  * Props configuration interface for the root `Popover` component.
  */
 export interface PopoverProps extends PopoverOptions {
-  /** Child nodes wrapped inside the popover provider context. */
+  /** Optional shorthand trigger element for turnkey rendering without `<PopoverTrigger>`. */
+  trigger?: ReactNode | undefined
+
+  /** Child nodes wrapped inside the popover provider context (or panel body when `trigger` is provided). */
   children: ReactNode
 }
 

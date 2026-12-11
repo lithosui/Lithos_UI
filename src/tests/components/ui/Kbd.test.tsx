@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import { describe, it, expect } from 'vitest'
 import { Kbd, KbdGroup } from '../../../components/ui/Kbd'
+import { describeLithosContract } from '../../helpers/componentContract'
 
 describe('Kbd Component', () => {
   it('renders children correctly', () => {
@@ -41,16 +42,24 @@ describe('Kbd Component', () => {
   })
 
   it('renders variant styles correctly', () => {
-    const { rerender } = render(<Kbd variant="accent">Accent</Kbd>)
+    const { rerender } = render(
+      <Kbd variant="solid" intent="accent">
+        Accent
+      </Kbd>
+    )
     expect(screen.getByText('Accent')).toHaveClass('bg-(--lithos-accent)', 'text-(--lithos-accent-text)')
 
-    rerender(<Kbd variant="outline">Outline</Kbd>)
-    expect(screen.getByText('Outline')).toHaveClass('bg-transparent', 'text-(--lithos-text)', 'shadow-none')
+    rerender(
+      <Kbd variant="outlined" intent="accent">
+        Outline
+      </Kbd>
+    )
+    expect(screen.getByText('Outline')).toHaveClass('bg-transparent', 'border-(--lithos-accent)', 'shadow-none')
 
-    rerender(<Kbd variant="subtle">Subtle</Kbd>)
+    rerender(<Kbd variant="soft">Subtle</Kbd>)
     expect(screen.getByText('Subtle')).toHaveClass('bg-(--lithos-surface)', 'border-(--lithos-border)/50')
 
-    rerender(<Kbd variant="inverse">Inverse</Kbd>)
+    rerender(<Kbd variant="solid">Inverse</Kbd>)
     expect(screen.getByText('Inverse')).toHaveClass('bg-(--lithos-text)', 'text-(--lithos-bg)')
   })
 
@@ -106,6 +115,12 @@ describe('Kbd Component', () => {
 
     expect(results).toHaveNoViolations()
   })
+
+  describeLithosContract<HTMLElement>({
+    name: 'Kbd',
+    renderComponent: (props) => <Kbd {...props}>⌘K</Kbd>,
+    contrastCheck: {},
+  })
 })
 
 describe('KbdGroup Component', () => {
@@ -157,5 +172,11 @@ describe('KbdGroup Component', () => {
     const results = await axe(container)
 
     expect(results).toHaveNoViolations()
+  })
+
+  describeLithosContract<HTMLElement>({
+    name: 'Kbd',
+    renderComponent: (props) => <Kbd {...props}>⌘K</Kbd>,
+    contrastCheck: {},
   })
 })

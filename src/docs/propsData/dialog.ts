@@ -6,32 +6,39 @@ export const dialogPropsData: PropItem[] = [
   {
     name: 'open',
     type: 'boolean',
-    required: true,
-    description: 'Controls whether the overlay is mounted and visible. Dialog renders nothing when false.',
+    required: false,
+    description: 'Controlled open state. When omitted, use defaultOpen and trigger for uncontrolled disclosure.',
   },
   {
-    name: 'onClose',
-    type: '() => void',
-    required: true,
-    description: 'Called on Escape, backdrop click, and the header close button.',
+    name: 'defaultOpen',
+    type: 'boolean',
+    defaultValue: 'false',
+    required: false,
+    description: 'Initial open state when uncontrolled.',
+  },
+  {
+    name: 'onOpenChange',
+    type: '(open: boolean) => void',
+    required: false,
+    description: 'Called when open state changes via Escape, backdrop click, trigger, or close button.',
   },
   {
     name: 'variant',
     type: 'DialogVariant',
-    typeDefinition: "type DialogVariant = 'default' | 'simple' | 'bare'",
-    defaultValue: "'default'",
+    typeDefinition: "type DialogVariant = 'solid' | 'outlined' | 'plain'",
+    defaultValue: "'outlined'",
     required: false,
     description:
-      "Visual style. 'default' is bordered with the hard offset shadow. 'simple' keeps the border and --lithos-radius but drops the shadow. 'bare' strips all chrome for fully custom content.",
+      "Visual style. 'outlined' is bordered with the hard offset shadow. 'solid' keeps the border without offset shadow. 'plain' strips chrome for custom layouts.",
   },
   {
     name: 'intent',
     type: 'DialogIntent',
-    typeDefinition: "type DialogIntent = 'default' | 'success' | 'error' | 'warning' | 'info'",
+    typeDefinition: "type DialogIntent = 'default' | 'accent' | 'success' | 'danger' | 'warning' | 'info'",
     defaultValue: "'default'",
     required: false,
     description:
-      "Semantic status color for the panel border/shadow. 'error' also switches the ARIA role to alertdialog.",
+      "Semantic status color for the panel border/shadow. 'danger' also switches the ARIA role to alertdialog.",
   },
   {
     name: 'size',
@@ -57,6 +64,36 @@ export const dialogPropsData: PropItem[] = [
       'Element to focus on open instead of the first focusable child (e.g. a "Cancel" button in a destructive dialog).',
   },
   {
+    name: 'trigger',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand trigger element for uncontrolled disclosure.',
+  },
+  {
+    name: 'title',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand title rendered in a DialogHeader.',
+  },
+  {
+    name: 'description',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand description rendered inside DialogBody.',
+  },
+  {
+    name: 'footer',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand actions rendered in DialogFooter.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<DialogLabels>',
+    required: false,
+    description: 'Overridable UI and screen-reader labels (closeDialog).',
+  },
+  {
     name: 'children',
     type: 'ReactNode',
     required: true,
@@ -65,6 +102,36 @@ export const dialogPropsData: PropItem[] = [
 ]
 
 export const dialogHeaderPropsData: PropItem[] = [
+  {
+    name: 'trigger',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand trigger element for uncontrolled disclosure.',
+  },
+  {
+    name: 'title',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand title rendered in a DialogHeader.',
+  },
+  {
+    name: 'description',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand description rendered inside DialogBody.',
+  },
+  {
+    name: 'footer',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand actions rendered in DialogFooter.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<DialogLabels>',
+    required: false,
+    description: 'Overridable UI and screen-reader labels (closeDialog).',
+  },
   {
     name: 'children',
     type: 'ReactNode',
@@ -94,6 +161,36 @@ export const dialogHeaderPropsData: PropItem[] = [
 
 export const dialogTitlePropsData: PropItem[] = [
   {
+    name: 'trigger',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand trigger element for uncontrolled disclosure.',
+  },
+  {
+    name: 'title',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand title rendered in a DialogHeader.',
+  },
+  {
+    name: 'description',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand description rendered inside DialogBody.',
+  },
+  {
+    name: 'footer',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand actions rendered in DialogFooter.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<DialogLabels>',
+    required: false,
+    description: 'Overridable UI and screen-reader labels (closeDialog).',
+  },
+  {
     name: 'children',
     type: 'ReactNode',
     required: true,
@@ -109,6 +206,36 @@ export const dialogTitlePropsData: PropItem[] = [
 
 export const dialogBodyPropsData: PropItem[] = [
   {
+    name: 'trigger',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand trigger element for uncontrolled disclosure.',
+  },
+  {
+    name: 'title',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand title rendered in a DialogHeader.',
+  },
+  {
+    name: 'description',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand description rendered inside DialogBody.',
+  },
+  {
+    name: 'footer',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand actions rendered in DialogFooter.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<DialogLabels>',
+    required: false,
+    description: 'Overridable UI and screen-reader labels (closeDialog).',
+  },
+  {
     name: 'children',
     type: 'ReactNode',
     required: true,
@@ -123,6 +250,36 @@ export const dialogBodyPropsData: PropItem[] = [
 ]
 
 export const dialogFooterPropsData: PropItem[] = [
+  {
+    name: 'trigger',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand trigger element for uncontrolled disclosure.',
+  },
+  {
+    name: 'title',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand title rendered in a DialogHeader.',
+  },
+  {
+    name: 'description',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand description rendered inside DialogBody.',
+  },
+  {
+    name: 'footer',
+    type: 'ReactNode',
+    required: false,
+    description: 'Shorthand actions rendered in DialogFooter.',
+  },
+  {
+    name: 'labels',
+    type: 'Partial<DialogLabels>',
+    required: false,
+    description: 'Overridable UI and screen-reader labels (closeDialog).',
+  },
   {
     name: 'children',
     type: 'ReactNode',
@@ -142,21 +299,28 @@ export const customDialogPropsData: PropItem[] = [
   {
     name: 'open',
     type: 'boolean',
-    required: true,
-    description: 'Controls whether the dialog is mounted and visible.',
+    required: false,
+    description: 'Controlled open state of the dialog.',
   },
   {
-    name: 'onClose',
-    type: '() => void',
-    required: true,
-    description: 'Called on Escape, backdrop click, the header close button, and the Cancel button.',
+    name: 'defaultOpen',
+    type: 'boolean',
+    defaultValue: 'false',
+    required: false,
+    description: 'Initial open state when uncontrolled.',
+  },
+  {
+    name: 'onOpenChange',
+    type: '(open: boolean) => void',
+    required: false,
+    description: 'Called when open state changes on Escape, backdrop click, header close, or Cancel.',
   },
   {
     name: 'onAction',
     type: '() => void',
     required: true,
     description:
-      'Called when the action button is clicked. Does not also call onClose — call it yourself if the action should close the dialog.',
+      'Called when the action button is clicked. Call onOpenChange(false) yourself if the action should close the dialog.',
   },
   {
     name: 'title',
@@ -171,18 +335,10 @@ export const customDialogPropsData: PropItem[] = [
     description: 'Body content. Strings are wrapped in a styled paragraph automatically.',
   },
   {
-    name: 'actionLabel',
-    type: 'string',
-    defaultValue: "'Confirm'",
+    name: 'labels',
+    type: 'Partial<CustomDialogLabels>',
     required: false,
-    description: 'Label for the action button.',
-  },
-  {
-    name: 'cancelLabel',
-    type: 'string',
-    defaultValue: "'Cancel'",
-    required: false,
-    description: 'Label for the cancel action button.',
+    description: 'Overrides action and cancel button text ({ action, cancel }).',
   },
   {
     name: 'buttonVariant',

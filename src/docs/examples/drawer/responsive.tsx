@@ -22,7 +22,7 @@ export const ResponsiveDrawerExample = () => {
         <input type="email" placeholder="Email" className="mt-3 w-full rounded-md border p-2 text-sm" />
       </DrawerBody>
       <DrawerFooter className="space-x-2">
-        <Button variant="text" onClick={() => onOpenChange(false)}>
+        <Button variant="plain" onClick={() => onOpenChange(false)}>
           Cancel
         </Button>
         <Button onClick={() => onOpenChange(false)}>Save Changes</Button>

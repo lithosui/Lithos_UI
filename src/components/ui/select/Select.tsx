@@ -5,6 +5,8 @@
  * - Integrates popover positioning and overlay controls for accessible dropdown behaviors.
  */
 import { useState, useRef, useMemo } from 'react'
+import { mergeLabels } from '../../../core/utils/mergeLabels'
+import { useControllableState } from '../../../core/hooks/useControllableState'
 import { cn } from '../../../utils/cn'
 import { Popover } from '../popover/Popover'
 import { IconChevronDown } from '../icons/IconChevronDown'
@@ -13,7 +15,18 @@ import { SelectContext } from './useSelect'
 import { SelectItem } from './SelectItem'
 import { SelectContent } from './SelectContent'
 import { useFloating, useListNavigation, useTypeahead } from '@floating-ui/react'
-import type { RegisterElementProps, SelectOption, SelectOnChangeEvent, SelectProps } from './select.types'
+import type {
+  RegisterElementProps,
+  SelectLabels,
+  SelectOption,
+  SelectProps,
+  SelectValueChangeEvent,
+} from './select.types'
+
+const DEFAULT_LABELS: SelectLabels = {
+  placeholder: 'Select an option...',
+  empty: 'No options available',
+}
 
 const getOptionIndex = (options: SelectOption[] | undefined, val: string | number | undefined | null) => {
   if (val === undefined || val === null || val === '') return null
@@ -36,30 +49,42 @@ export const Select = ({
   options,
   value: controlledValue,
   defaultValue,
-  onChange,
-  placeholder = 'Select an option...',
+  onValueChange,
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+  size = 'md',
+  variant = 'outlined',
+  invalid = false,
+  required = false,
+  placeholder,
   className,
   disabled = false,
   children,
   multiple = false,
   label = undefined,
-  emptyMessage = 'No options available',
+  labels: labelsProp,
+  emptyMessage,
+  ref,
+  ...rest
 }: SelectProps) => {
+  const mergedLabels = mergeLabels(DEFAULT_LABELS, labelsProp)
+  const resolvedPlaceholder = placeholder ?? mergedLabels.placeholder
+
   const [uncontrolledValue, setUncontrolledValue] = useState<string | string[]>(() => {
     if (Array.isArray(defaultValue)) return defaultValue
     if (defaultValue) return defaultValue
 
     return multiple ? [] : ''
   })
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useControllableState({
+    value: controlledOpen,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
+  })
   const elementsRef = useRef<Array<HTMLElement | null>>([])
 
-  const selectedValue =
-    controlledValue === undefined
-      ? uncontrolledValue
-      : Array.isArray(controlledValue)
-        ? controlledValue
-        : controlledValue
+  const selectedValue = controlledValue === undefined ? uncontrolledValue : controlledValue
 
   const targetValue = Array.isArray(selectedValue) ? selectedValue.at(-1) : selectedValue
 
@@ -88,7 +113,7 @@ export const Select = ({
     onMatch: open ? setActiveIndex : setSelectedIndex,
   })
 
-  const handleSelect: SelectOnChangeEvent<string> = (optionValue, e) => {
+  const handleSelect: SelectValueChangeEvent<string> = (optionValue, e) => {
     const strValue = optionValue
 
     if (multiple) {
@@ -98,7 +123,8 @@ export const Select = ({
       const nextValues = exists ? currentValues.filter((val) => val !== strValue) : [...currentValues, strValue]
 
       if (controlledValue === undefined) setUncontrolledValue(nextValues)
-      ;(onChange as SelectOnChangeEvent<string[]>)?.(nextValues, e)
+
+      ;(onValueChange as SelectValueChangeEvent<string[]>)?.(nextValues, e)
 
       const lastOption = nextValues.at(-1)
       const nextIndex = getOptionIndex(options, lastOption)
@@ -108,7 +134,7 @@ export const Select = ({
     } else {
       if (controlledValue === undefined) setUncontrolledValue(optionValue)
 
-      ;(onChange as SelectOnChangeEvent<string>)?.(optionValue, e)
+      ;(onValueChange as SelectValueChangeEvent<string>)?.(optionValue, e)
       setOpen(false)
 
       const targetIndex = getOptionIndex(options, strValue)
@@ -126,11 +152,11 @@ export const Select = ({
     if (multiple) {
       const selectedArray = Array.isArray(selectedValue) ? selectedValue : []
 
-      if (selectedArray.length === 0) return placeholder
+      if (selectedArray.length === 0) return resolvedPlaceholder
 
       const matchedLabels = options?.filter((opt) => selectedArray.includes(opt.value))?.map((opt) => opt.label)
 
-      return matchedLabels?.length ? matchedLabels.join(', ') : placeholder
+      return matchedLabels?.length ? matchedLabels.join(', ') : resolvedPlaceholder
     }
 
     return (
@@ -138,12 +164,12 @@ export const Select = ({
         {selectedOption?.icon ? (
           <>
             {selectedOption?.icon && <span className="shrink-0">{selectedOption.icon}</span>}
-            <span>{selectedOption ? selectedOption.label : placeholder}</span>
+            <span>{selectedOption ? selectedOption.label : resolvedPlaceholder}</span>
           </>
         ) : selectedOption ? (
           selectedOption.label
         ) : (
-          placeholder
+          resolvedPlaceholder
         )}
       </span>
     )
@@ -187,6 +213,11 @@ export const Select = ({
           registerElement,
           options,
           emptyMessage,
+          size,
+          variant,
+          invalid,
+          required,
+          labels: mergedLabels,
         }}
       >
         {children ? (
@@ -194,10 +225,12 @@ export const Select = ({
         ) : (
           <>
             <SelectTrigger
+              ref={ref}
               disabled={disabled}
               className={cn('w-full justify-between', className)}
               label={label}
-              placeholder={typeof placeholder === 'string' ? placeholder : undefined}
+              placeholder={typeof resolvedPlaceholder === 'string' ? resolvedPlaceholder : undefined}
+              {...rest}
             >
               <span className="min-w-0 truncate leading-[1.15]">{renderTriggerContent()}</span>
               <IconChevronDown className="ml-2 shrink-0 opacity-60" />
