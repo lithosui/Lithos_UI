@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0]
+
 ### Added
 
 - **Component Standard (`COMPONENT_STANDARD.md`):** Established the unified Lithos UI `v0.2.0` component contract covering prop naming (`size`, `variant`, `intent`, `orientation`, `labels`, `OverlayProps`, `ControllableProps`, `CheckableProps`), TypeScript conventions (`exactOptionalPropertyTypes`), YIQ contrast, Zero-Gap layout, and PR review checklist (`CONTRIBUTING.md`, `.github/COMPONENT_REVIEW_CHECKLIST.md`).
