@@ -15,7 +15,8 @@
 @theme {
   /* Set Inter as the global default sans-serif font */
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-hero: 'Faster One', ui-sans-serif, system-ui, sans-serif;
+  --font-hero: 'Anton', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-hero-accent: 'Instrument Serif', Georgia, serif;
   --font-docs: 'Playwrite DE Grund', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Fragment Mono', ui-monospace, monospace;
   --font-code: 'Inconsolata', ui-monospace, monospace;
