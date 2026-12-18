@@ -154,6 +154,7 @@ describe('Select Component', () => {
       const trigger = screen.getByRole('combobox')
 
       await user.click(trigger)
+      await waitFor(() => expect(screen.getByRole('listbox').contains(document.activeElement)).toBe(true))
       const options = screen.getAllByRole('option')
 
       await user.keyboard('{ArrowDown}')
