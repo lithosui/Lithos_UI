@@ -59,7 +59,7 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* - Obsidian Mode: Inverts the environmental tokens with layered obsidian surface and pitch-black physical mass. */
+/* - Obsidian Mode: Inverts the environmental tokens with layered obsidian surface and muted steel-grey offset shadows. */
 .obsidian,
 body.obsidian {
   --lithos-bg: #0a0a0a;
@@ -69,7 +69,7 @@ body.obsidian {
   --lithos-surface-hover: color-mix(in srgb, var(--lithos-surface), #ffffff 8%);
   --lithos-strata: color-mix(in srgb, var(--lithos-accent) 7%, #0a0a0a);
   --lithos-muted: rgba(255, 255, 255, 0.4);
-  --lithos-shadow: rgba(0, 0, 0, 1);
+  --lithos-shadow: #3f3f46;
   color-scheme: dark;
 }
 
