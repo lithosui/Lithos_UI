@@ -37,33 +37,44 @@ export const Hero = () => {
       <KineticGrid baseOpacity="opacity-10" className="pt-20 pb-12 md:pt-28 md:pb-24 w-full">
         <div className="mx-auto max-w-7xl px-6 w-full flex flex-col lg:flex-row items-center lg:items-start lg:justify-between">
           {/* Left Column: Copy & CTAs */}
-          <div className="w-full lg:w-[55%] text-center lg:text-left flex flex-col items-center lg:items-start">
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-(--lithos-text) opacity-60">
-              MIT LICENSED · ZERO DEPENDENCIES ON GAP
-            </p>
+          <div className="w-full min-w-0 lg:flex-1 lg:mr-10 text-center lg:text-left flex flex-col items-center lg:items-start">
+            <div className="mb-5 flex items-center space-x-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-(--lithos-text) opacity-70">
+              <span className="w-2 h-2 bg-(--lithos-accent) border border-(--lithos-border) inline-block animate-pulse" />
+              <span>MIT LICENSED · ZERO-GAP ARCHITECTURE</span>
+            </div>
 
-            <h1 className="text-4xl sm:text-5xl font-hero uppercase tracking-tighter leading-none md:text-7xl lg:text-8xl">
-              BUILD FRONTENDS THAT REFUSE TO BREAK
+            <h1 className="font-hero font-normal uppercase tracking-[0.01em] leading-[0.9] text-[clamp(3.25rem,8vw,6.25rem)] text-(--lithos-text) select-none max-w-full">
+              <span className="block">BUILD FRONTENDS</span>
+              <span className="block">
+                THAT{' '}
+                <span className="text-(--lithos-accent) [text-shadow:3px_3px_0px_var(--lithos-border)]">REFUSE</span> TO{' '}
+                <span className="inline-block decoration-(--lithos-border) decoration-[5px] underline-offset-[6px]">
+                  BREAK
+                </span>
+              </span>
             </h1>
 
-            <h2 className="mt-4 text-3xl sm:text-4xl font-docs md:text-5xl italic font-medium text-(--lithos-accent)">
-              Free Forever
-            </h2>
+            <div className="mt-5 flex items-center space-x-3 justify-center lg:justify-start">
+              <span className="h-[2px] w-8 bg-(--lithos-border) hidden sm:inline-block" />
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-hero-accent italic font-normal tracking-tight text-(--lithos-text) leading-none">
+                Free Forever.
+              </h2>
+            </div>
 
-            <p className="mt-6 text-xl sm:text-2xl font-normal leading-tight text-(--lithos-text) md:text-3xl font-body max-w-2xl mx-auto lg:mx-0">
+            <p className="mt-6 text-lg sm:text-xl md:text-[1.35rem] font-normal leading-relaxed text-(--lithos-text) font-body max-w-xl mx-auto lg:mx-0">
               No layout shift. No unreadable text on a bad accent color. No CSS specificity fights. Four systems{' '}
               <Typography variant="mark">built into every component</Typography>, working automatically — so the UI you
               shipped is still standing next quarter.
             </p>
 
-            <p className="mt-4 text-sm sm:text-base font-bold text-(--lithos-text) opacity-50">
+            <p className="mt-4 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-(--lithos-text) opacity-55">
               Zero-Gap · YIQ Contrast Engine · Specificity Overrides · Physics Tokens
             </p>
 
-            <div className="mt-10 flex flex-col items-center lg:items-start sm:flex-row flex-wrap">
+            <div className="mt-9 flex flex-col items-center lg:items-start sm:flex-row flex-wrap">
               <RouteButton
                 to="/docs"
-                className="mb-4 sm:mb-0 sm:mr-6 px-4 py-2"
+                className="mb-4 sm:mb-0 sm:mr-4 px-6 py-3 text-sm font-bold"
                 variant="solid"
                 importRoute={() => import('../../docs/pages/Introduction')}
               >
@@ -73,7 +84,7 @@ export const Hero = () => {
                 variant="outlined"
                 intent="default"
                 onClick={() => window.open('https://github.com/lithosui/Lithos_UI', '_blank')}
-                className="mb-4 sm:mb-0 px-4 py-2"
+                className="mb-4 sm:mb-0 px-6 py-3 text-sm font-bold"
               >
                 GitHub
               </Button>
@@ -81,7 +92,7 @@ export const Hero = () => {
           </div>
 
           {/* Right Column: Bauhaus / Swiss Blueprint Live Theme Engine */}
-          <div className="w-full lg:w-[42%] mt-12 lg:mt-24 flex justify-center lg:justify-end">
+          <div className="w-full lg:w-[400px] lg:shrink-0 mt-12 lg:mt-10 flex justify-center lg:justify-end">
             <div className="relative border-4 border-(--lithos-border) bg-(--lithos-surface) p-5 sm:p-6 w-full max-w-md shadow-[8px_8px_0px_0px_var(--lithos-shadow)] rounded-(--lithos-radius) select-none">
               {/* Blueprint Header */}
               <div className="flex justify-between items-center mb-5 border-b-2 border-(--lithos-border) pb-3">
