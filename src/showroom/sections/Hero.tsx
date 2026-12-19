@@ -40,7 +40,7 @@ export const Hero = () => {
           <div className="w-full min-w-0 lg:flex-1 lg:mr-10 text-center lg:text-left flex flex-col items-center lg:items-start">
             <div className="mb-5 flex items-center space-x-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-(--lithos-text) opacity-70">
               <span className="w-2 h-2 bg-(--lithos-accent) border border-(--lithos-border) inline-block animate-pulse" />
-              <span>01 // MIT LICENSED · ZERO-GAP ARCHITECTURE</span>
+              <span>MIT LICENSED · ZERO-GAP ARCHITECTURE</span>
             </div>
 
             <h1 className="font-hero font-normal uppercase tracking-[0.01em] leading-[0.9] text-[clamp(3.25rem,8vw,6.25rem)] text-(--lithos-text) select-none max-w-full">
@@ -48,7 +48,7 @@ export const Hero = () => {
               <span className="block">
                 THAT{' '}
                 <span className="text-(--lithos-accent) [text-shadow:3px_3px_0px_var(--lithos-border)]">REFUSE</span> TO{' '}
-                <span className="inline-block underline decoration-(--lithos-border) decoration-[5px] underline-offset-[6px]">
+                <span className="inline-block decoration-(--lithos-border) decoration-[5px] underline-offset-[6px]">
                   BREAK
                 </span>
               </span>
