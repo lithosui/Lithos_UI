@@ -12,7 +12,11 @@ export const DatePickerTrigger = ({
   ...props
 }: DatePickerTriggerProps & { ref?: Ref<HTMLButtonElement> | undefined }) => {
   const { open, triggerRef, getReferenceProps, disabled } = useDatePickerContext()
-  const ref = useMergeRefs([triggerRef, propRef])
+  const childRef =
+    asChild && isValidElement(children)
+      ? ((children.props as Record<string, unknown>)['ref'] as Ref<HTMLButtonElement> | undefined)
+      : undefined
+  const ref = useMergeRefs([triggerRef, propRef, childRef])
 
   const normalizedClass = cn(className)
 
@@ -22,13 +26,13 @@ export const DatePickerTrigger = ({
     return cloneElement(
       children,
       getReferenceProps({
-        ref,
         disabled,
         'data-state': open ? 'open' : 'closed',
         'aria-haspopup': 'dialog',
         'aria-expanded': open,
         ...props,
         ...childProps,
+        ref,
         className: cn(normalizedClass, childProps['className'] as string),
       } as Record<string, unknown>)
     )

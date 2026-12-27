@@ -3,7 +3,7 @@
  * - Attaches reference refs and accessibility attributes (`data-state`) to open or close the popover.
  * - Supports `asChild` composition via React `cloneElement` to forward props to custom children.
  */
-import { cloneElement, isValidElement, type HTMLProps } from 'react'
+import { cloneElement, isValidElement, type HTMLProps, type Ref } from 'react'
 import { useMergeRefs } from '@floating-ui/react'
 import { usePopoverContext } from './usePopover'
 import { cn } from '../../../utils/cn'
@@ -23,7 +23,11 @@ export const PopoverTrigger = ({
   ...props
 }: PopoverTriggerProps) => {
   const { context, refs, getReferenceProps } = usePopoverContext()
-  const ref = useMergeRefs([refs.setReference, propRef])
+  const childRef =
+    asChild && isValidElement(children)
+      ? ((children.props as Record<string, unknown>)['ref'] as Ref<HTMLElement> | undefined)
+      : undefined
+  const ref = useMergeRefs([refs.setReference, propRef, childRef])
 
   const normalizedClass = cn(className)
 
@@ -33,9 +37,9 @@ export const PopoverTrigger = ({
     return cloneElement(
       children,
       getReferenceProps({
-        ref,
         ...props,
         ...childProps,
+        ref,
         className: cn(normalizedClass, childProps['className'] as string),
         'data-state': context.open ? 'open' : 'closed',
       } as HTMLProps<HTMLButtonElement> & { 'data-state'?: string })

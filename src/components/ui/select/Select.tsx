@@ -14,7 +14,6 @@ import { SelectTrigger } from './SelectTrigger'
 import { SelectContext } from './useSelect'
 import { SelectItem } from './SelectItem'
 import { SelectContent } from './SelectContent'
-import { useFloating, useListNavigation, useTypeahead } from '@floating-ui/react'
 import type {
   RegisterElementProps,
   SelectLabels,
@@ -97,22 +96,6 @@ export const Select = ({
   const labelsRef = useRef(optionsLabels)
   labelsRef.current = optionsLabels
 
-  const { context } = useFloating()
-
-  const listNav = useListNavigation(context, {
-    listRef: elementsRef,
-    activeIndex,
-    selectedIndex,
-    scrollItemIntoView: false,
-  })
-
-  const typeahead = useTypeahead(context, {
-    listRef: labelsRef,
-    activeIndex,
-    selectedIndex,
-    onMatch: open ? setActiveIndex : setSelectedIndex,
-  })
-
   const handleSelect: SelectValueChangeEvent<string> = (optionValue, e) => {
     const strValue = optionValue
 
@@ -193,10 +176,8 @@ export const Select = ({
     }
   }
 
-  const interactions = useMemo(() => [listNav, typeahead], [listNav, typeahead])
-
   return (
-    <Popover open={open} onOpenChange={handleOpenChange} role="select" interactions={interactions}>
+    <Popover open={open} onOpenChange={handleOpenChange} role="select">
       <SelectContext.Provider
         value={{
           open,
