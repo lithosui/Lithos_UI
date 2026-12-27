@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0]
+
+### Fixed
+
+- **Floating Trigger Ref Preservation (`PopoverTrigger`, `DatePickerTrigger`):** Merged `childProps.ref` into `useMergeRefs` and applied `ref` after `...childProps` so `asChild` triggers with `ref: undefined` in React 19 no longer overwrite Floating UI's `refs.setReference` (fixes `Calendar` month/year selects, `Select`, `Popover`, `Dropdown`, and `DatePicker` pinning to `(0, 0)`).
+- **`Select` Cleanup:** Removed the unused standalone `useFloating()` instance and disconnected `useListNavigation` / `useTypeahead` hooks from `src/components/ui/select/Select.tsx`.
+
 ## [0.2.0]
 
 ### Added
